@@ -1,5 +1,10 @@
 # 05 — Asset 與資料格式 / 相依
 
+> **2026-12-16 更新**：完整 client 檔案已靜態解析驗證，見
+> `08-client-files-validation.md`。本文中「沒有 .idx 樣本」、對齊 unknown、
+> 名稱大小寫（`XML/init`、`MP3/Prepare`）、未記載 entry（`Attr/MapGroup`、
+> `ClientData/ClientString`）等處以 08 為準。
+
 來源：`CA.exe`（PE32 x86）與 Hex-Rays 匯出 `CA.exe_0_y06j.c`（714,339 行）。
 證據索引見 `evidence/assets-evidence.md`；機器可讀萃取見
 `analysis/assets.json`、`analysis/asset_strings.csv`（`scripts/extract_assets.py` 可重跑）。

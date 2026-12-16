@@ -1,0 +1,1220 @@
+{
+  "packs": {
+    "Fx.idx": {
+      "file": "Fx.idx",
+      "file_size": 159897,
+      "idx_key": "0x719cab30",
+      "header": {
+        "first_u32": 0,
+        "version": 15,
+        "count": 3948
+      },
+      "parse_consumed_exactly": true,
+      "trailing_bytes": 0,
+      "entry_count": 3948,
+      "name_len_min": 7,
+      "name_len_max": 39,
+      "all_names_ascii": true,
+      "duplicate_names": 0,
+      "duplicate_names_case_insensitive": 0,
+      "sorted_case_insensitive": true,
+      "sorted_ascii": false,
+      "names_with_extension": [],
+      "mask_nonzero": 323,
+      "crc_nonzero": 323,
+      "mask_crc_mismatch": 0,
+      "masked_prefixes": {
+        "Attr": 3,
+        "Map": 319,
+        "ObjectTable": 1
+      },
+      "masked_sample": [
+        {
+          "name": "Attr/BomberAttr",
+          "size": 627
+        },
+        {
+          "name": "Attr/ItemAttr",
+          "size": 9533
+        },
+        {
+          "name": "Attr/MapGroup",
+          "size": 663
+        },
+        {
+          "name": "Map/Bonus01",
+          "size": 5133
+        },
+        {
+          "name": "Map/Bonus02",
+          "size": 5067
+        },
+        {
+          "name": "Map/Bonus03",
+          "size": 6420
+        },
+        {
+          "name": "Map/Bonus04",
+          "size": 6420
+        },
+        {
+          "name": "Map/Bonus05",
+          "size": 6480
+        },
+        {
+          "name": "Map/Bonus06",
+          "size": 6468
+        },
+        {
+          "name": "Map/Bonus07",
+          "size": 6582
+        }
+      ],
+      "size_min": 87,
+      "size_max": 1077815,
+      "size_total": 92957278,
+      "inferred_idd_size": 92957278,
+      "offset_order_equals_entry_order": true,
+      "contiguous_pairs": 3947,
+      "gap_pairs": 0,
+      "overlap_pairs": 0,
+      "prefix_counts": {
+        "Character": 839,
+        "Etc": 395,
+        "Map": 319,
+        "Item": 209,
+        "Shop": 184,
+        "Wave": 157,
+        "Monster": 141,
+        "Tile10": 115,
+        "Game": 103,
+        "Tile09": 83,
+        "Tile07": 77,
+        "MyInfo": 62,
+        "Tile05": 62,
+        "Tile08": 60,
+        "Tile12": 56,
+        "Tile04": 54,
+        "Ship": 53,
+        "Tile16": 50,
+        "MP3": 47,
+        "NM": 45,
+        "Tile03": 45,
+        "Lobby": 44,
+        "Tile18": 44,
+        "Theme": 41,
+        "Tile17": 41,
+        "Tile01": 39,
+        "Tile19": 39,
+        "Prepare": 38,
+        "Tile02": 38,
+        "Tile06": 38,
+        "SelectServerStage": 37,
+        "Tutorial": 35,
+        "Tile15": 31,
+        "GlobalUI": 28,
+        "Tile00": 24,
+        "UserMarket": 22,
+        "LoginStage": 21,
+        "Couple": 17,
+        "Dialog": 17,
+        "Tile11": 16,
+        "Tile13": 16,
+        "TileConv": 16,
+        "Exchange": 13,
+        "Bonus": 12,
+        "Icon": 12,
+        "SItem": 11,
+        "StageClear": 11,
+        "crocodile": 10,
+        "StaticChar": 10,
+        "Bomb": 9,
+        "Level": 9,
+        "StageCredit": 8,
+        "Ladder": 7,
+        "MotionBlur": 6,
+        "Speaker": 5,
+        "Chatting": 4,
+        "MultiServer": 4,
+        "Attr": 3,
+        "PraticePrepare": 3,
+        "WhisperLog": 3,
+        "AIaider": 1,
+        "Banner": 1,
+        "ClientData": 1,
+        "ExtensionShadow": 1,
+        "Help": 1,
+        "NoticeImg": 1,
+        "ObjectTable": 1,
+        "Shadow": 1,
+        "TileInfo": 1,
+        "XML": 1
+      },
+      "prefix_bytes": {
+        "MP3": 17075854,
+        "Monster": 8423465,
+        "Wave": 6948615,
+        "Character": 6824574,
+        "Map": 6803463,
+        "Shop": 5521510,
+        "Etc": 3333466,
+        "Tutorial": 2952872,
+        "Lobby": 2690919,
+        "Prepare": 1851993,
+        "MyInfo": 1813550,
+        "SelectServerStage": 1607884,
+        "Theme": 1585415,
+        "Game": 1429273,
+        "Tile09": 1176076,
+        "LoginStage": 1171808,
+        "Item": 1110243,
+        "Tile12": 1005160,
+        "Couple": 963475,
+        "UserMarket": 941933,
+        "Tile17": 932989,
+        "ClientData": 918406,
+        "Tile18": 858190,
+        "Tile10": 850713,
+        "Dialog": 715928,
+        "Bomb": 688568,
+        "Tile02": 672459,
+        "Tile03": 652027,
+        "Tile07": 650342,
+        "Tile06": 634010,
+        "Tile08": 575707,
+        "Tile16": 562375,
+        "Tile05": 553595,
+        "Tile11": 525083,
+        "MotionBlur": 500873,
+        "Exchange": 499606,
+        "StageCredit": 491241,
+        "Ship": 470239,
+        "Tile13": 424028,
+        "Tile04": 407391,
+        "StageClear": 405469,
+        "Tile19": 401692,
+        "NM": 392323,
+        "Bonus": 384538,
+        "Tile01": 375442,
+        "Tile00": 370473,
+        "ObjectTable": 342369,
+        "Level": 307296,
+        "Chatting": 271069,
+        "StaticChar": 260438,
+        "MultiServer": 205045,
+        "SItem": 180834,
+        "TileConv": 173444,
+        "crocodile": 157569,
+        "Speaker": 155192,
+        "Tile15": 153297,
+        "TileInfo": 140210,
+        "GlobalUI": 138960,
+        "Banner": 122280,
+        "Ladder": 109805,
+        "Icon": 28998,
+        "Shadow": 23377,
+        "NoticeImg": 11434,
+        "Attr": 10823,
+        "WhisperLog": 5009,
+        "PraticePrepare": 4724,
+        "AIaider": 4613,
+        "ExtensionShadow": 3004,
+        "Help": 2116,
+        "XML": 117
+      },
+      "keyword_hits": {
+        "xml": {
+          "count": 1,
+          "sample": [
+            "XML/init"
+          ]
+        },
+        "ini": {
+          "count": 1,
+          "sample": [
+            "XML/init"
+          ]
+        },
+        "stock": {
+          "count": 0,
+          "sample": []
+        },
+        "package": {
+          "count": 1,
+          "sample": [
+            "Shop/S_DlgBuyPackage"
+          ]
+        },
+        "string": {
+          "count": 1,
+          "sample": [
+            "ClientData/ClientString"
+          ]
+        },
+        "shop": {
+          "count": 187,
+          "sample": [
+            "Etc/BtVisitshop",
+            "GlobalUI/BtShop",
+            "Shop/btApply",
+            "Shop/btReset",
+            "Shop/btShopOrderSel",
+            "Shop/btSoldout",
+            "Shop/btUpdate",
+            "Shop/btZOrder"
+          ]
+        },
+        "attr": {
+          "count": 3,
+          "sample": [
+            "Attr/BomberAttr",
+            "Attr/ItemAttr",
+            "Attr/MapGroup"
+          ]
+        },
+        "objecttable": {
+          "count": 1,
+          "sample": [
+            "ObjectTable/ObjectTable"
+          ]
+        },
+        "clientdata": {
+          "count": 1,
+          "sample": [
+            "ClientData/ClientString"
+          ]
+        },
+        "map/": {
+          "count": 319,
+          "sample": [
+            "Map/Bonus01",
+            "Map/Bonus02",
+            "Map/Bonus03",
+            "Map/Bonus04",
+            "Map/Bonus05",
+            "Map/Bonus06",
+            "Map/Bonus07",
+            "Map/Bula00"
+          ]
+        },
+        "item": {
+          "count": 264,
+          "sample": [
+            "Attr/ItemAttr",
+            "Etc/ItemBox",
+            "Etc/ItemBoxCursor",
+            "Game/GameStageItem",
+            "Game/ItemBox00",
+            "Game/ItemBox01",
+            "Game/ItemCount",
+            "Game/Queryitem_eff"
+          ]
+        },
+        "script": {
+          "count": 0,
+          "sample": []
+        }
+      },
+      "mm_entries": {
+        "count": 319,
+        "masked": 0,
+        "prefixes": {
+          "Etc": 319
+        },
+        "bases_matching_map_names": 319,
+        "map_names_total": 319
+      },
+      "special_entries": [
+        {
+          "name": "Attr/BomberAttr",
+          "offset": 4613,
+          "size": 627,
+          "masked": true
+        },
+        {
+          "name": "Attr/ItemAttr",
+          "offset": 5240,
+          "size": 9533,
+          "masked": true
+        },
+        {
+          "name": "Attr/MapGroup",
+          "offset": 14773,
+          "size": 663,
+          "masked": true
+        },
+        {
+          "name": "ClientData/ClientString",
+          "offset": 8306465,
+          "size": 918406,
+          "masked": false
+        },
+        {
+          "name": "ObjectTable/ObjectTable",
+          "offset": 57113344,
+          "size": 342369,
+          "masked": true
+        },
+        {
+          "name": "XML/init",
+          "offset": 92957161,
+          "size": 117,
+          "masked": false
+        }
+      ],
+      "map_sample": [
+        {
+          "name": "Map/Bonus01",
+          "offset": 21887337,
+          "size": 5133,
+          "masked": true
+        },
+        {
+          "name": "Map/Bonus02",
+          "offset": 21892470,
+          "size": 5067,
+          "masked": true
+        },
+        {
+          "name": "Map/Bonus03",
+          "offset": 21897537,
+          "size": 6420,
+          "masked": true
+        },
+        {
+          "name": "Map/Bonus04",
+          "offset": 21903957,
+          "size": 6420,
+          "masked": true
+        },
+        {
+          "name": "Map/Bonus05",
+          "offset": 21910377,
+          "size": 6480,
+          "masked": true
+        },
+        {
+          "name": "Map/Bonus06",
+          "offset": 21916857,
+          "size": 6468,
+          "masked": true
+        },
+        {
+          "name": "Map/Bonus07",
+          "offset": 21923325,
+          "size": 6582,
+          "masked": true
+        },
+        {
+          "name": "Map/Bula00",
+          "offset": 21929907,
+          "size": 2108,
+          "masked": true
+        },
+        {
+          "name": "Map/Bula01",
+          "offset": 21932015,
+          "size": 2240,
+          "masked": true
+        },
+        {
+          "name": "Map/Bula02",
+          "offset": 21934255,
+          "size": 2304,
+          "masked": true
+        }
+      ],
+      "shop_sample": [
+        {
+          "name": "Shop/btApply",
+          "offset": 61413930,
+          "size": 3709,
+          "masked": false
+        },
+        {
+          "name": "Shop/btReset",
+          "offset": 61417639,
+          "size": 3581,
+          "masked": false
+        },
+        {
+          "name": "Shop/btShopOrderSel",
+          "offset": 61421220,
+          "size": 2134,
+          "masked": false
+        },
+        {
+          "name": "Shop/btSoldout",
+          "offset": 61423354,
+          "size": 473,
+          "masked": false
+        },
+        {
+          "name": "Shop/btUpdate",
+          "offset": 61423827,
+          "size": 4541,
+          "masked": false
+        },
+        {
+          "name": "Shop/btZOrder",
+          "offset": 61428368,
+          "size": 473,
+          "masked": false
+        },
+        {
+          "name": "Shop/EmotAngry",
+          "offset": 61428841,
+          "size": 2385,
+          "masked": false
+        },
+        {
+          "name": "Shop/EmotDance",
+          "offset": 61431226,
+          "size": 3189,
+          "masked": false
+        },
+        {
+          "name": "Shop/EmotGreet",
+          "offset": 61434415,
+          "size": 2555,
+          "masked": false
+        },
+        {
+          "name": "Shop/EmotLove",
+          "offset": 61436970,
+          "size": 2619,
+          "masked": false
+        }
+      ],
+      "item_sample": [
+        {
+          "name": "Item/AdvMotionBlur",
+          "offset": 16497266,
+          "size": 2003,
+          "masked": false
+        },
+        {
+          "name": "Item/Airship",
+          "offset": 16499269,
+          "size": 2142,
+          "masked": false
+        },
+        {
+          "name": "Item/AirshipBroken",
+          "offset": 16501411,
+          "size": 2142,
+          "masked": false
+        },
+        {
+          "name": "Item/Alphabet_01",
+          "offset": 16503553,
+          "size": 16629,
+          "masked": false
+        },
+        {
+          "name": "Item/Alphabet_02",
+          "offset": 16520182,
+          "size": 16550,
+          "masked": false
+        },
+        {
+          "name": "Item/Alphabet_03",
+          "offset": 16536732,
+          "size": 16915,
+          "masked": false
+        },
+        {
+          "name": "Item/Alphabet_04",
+          "offset": 16553647,
+          "size": 16826,
+          "masked": false
+        },
+        {
+          "name": "Item/Alphabet_05",
+          "offset": 16570473,
+          "size": 14762,
+          "masked": false
+        },
+        {
+          "name": "Item/Alphabet_06",
+          "offset": 16585235,
+          "size": 16978,
+          "masked": false
+        },
+        {
+          "name": "Item/Alphabet_07",
+          "offset": 16602213,
+          "size": 16217,
+          "masked": false
+        }
+      ],
+      "first_entries": [
+        {
+          "name": "AIaider/RedZone",
+          "offset": 0,
+          "size": 4613,
+          "masked": false
+        },
+        {
+          "name": "Attr/BomberAttr",
+          "offset": 4613,
+          "size": 627,
+          "masked": true
+        },
+        {
+          "name": "Attr/ItemAttr",
+          "offset": 5240,
+          "size": 9533,
+          "masked": true
+        }
+      ],
+      "last_entries": [
+        {
+          "name": "WhisperLog/BtWhisperLogBottom",
+          "offset": 92954783,
+          "size": 1199,
+          "masked": false
+        },
+        {
+          "name": "WhisperLog/BtWhisperLogMiddle",
+          "offset": 92955982,
+          "size": 1179,
+          "masked": false
+        },
+        {
+          "name": "XML/init",
+          "offset": 92957161,
+          "size": 117,
+          "masked": false
+        }
+      ],
+      "largest_entries": [
+        {
+          "name": "MP3/M_S_NormalStage",
+          "size": 1077815
+        },
+        {
+          "name": "MP3/MonSeal",
+          "size": 1026824
+        },
+        {
+          "name": "MP3/Rabbit",
+          "size": 1026824
+        },
+        {
+          "name": "MP3/M_S_BossStage",
+          "size": 962458
+        },
+        {
+          "name": "MP3/Carol03",
+          "size": 920660
+        }
+      ]
+    },
+    "CharTE.idx": {
+      "file": "CharTE.idx",
+      "file_size": 153659,
+      "idx_key": "0x5b201fc",
+      "header": {
+        "first_u32": 0,
+        "version": 15,
+        "count": 3046
+      },
+      "parse_consumed_exactly": true,
+      "trailing_bytes": 0,
+      "entry_count": 3046,
+      "name_len_min": 11,
+      "name_len_max": 45,
+      "all_names_ascii": true,
+      "duplicate_names": 0,
+      "duplicate_names_case_insensitive": 0,
+      "sorted_case_insensitive": true,
+      "sorted_ascii": false,
+      "names_with_extension": [
+        "Icon/SetCharDeco_0082icon.",
+        "Icon/SetCharDeco_0083icon."
+      ],
+      "mask_nonzero": 1,
+      "crc_nonzero": 1,
+      "mask_crc_mismatch": 0,
+      "masked_prefixes": {
+        "ObjectTable": 1
+      },
+      "masked_sample": [
+        {
+          "name": "ObjectTable/CharTEObjectTable",
+          "size": 186756
+        }
+      ],
+      "size_min": 76,
+      "size_max": 2428416,
+      "size_total": 51144913,
+      "inferred_idd_size": 51144913,
+      "offset_order_equals_entry_order": true,
+      "contiguous_pairs": 3045,
+      "gap_pairs": 0,
+      "overlap_pairs": 0,
+      "prefix_counts": {
+        "AvatarDeco": 1204,
+        "Icon": 762,
+        "CharDeco": 597,
+        "CharDecoAdj": 338,
+        "GradeDeco": 84,
+        "BombDeco": 36,
+        "IDDX": 12,
+        "LadderDeco": 10,
+        "Item": 2,
+        "ObjectTable": 1
+      },
+      "prefix_bytes": {
+        "AvatarDeco": 36924877,
+        "CharDeco": 6194368,
+        "Icon": 3659580,
+        "CharDecoAdj": 2282033,
+        "GradeDeco": 1109034,
+        "BombDeco": 489095,
+        "ObjectTable": 186756,
+        "Item": 121787,
+        "IDDX": 96940,
+        "LadderDeco": 80443
+      },
+      "keyword_hits": {
+        "xml": {
+          "count": 0,
+          "sample": []
+        },
+        "ini": {
+          "count": 0,
+          "sample": []
+        },
+        "stock": {
+          "count": 0,
+          "sample": []
+        },
+        "package": {
+          "count": 0,
+          "sample": []
+        },
+        "string": {
+          "count": 0,
+          "sample": []
+        },
+        "shop": {
+          "count": 4,
+          "sample": [
+            "GradeDeco/Shop_GradeDeco_S001",
+            "GradeDeco/Shop_GradeDeco_S002",
+            "GradeDeco/Shop_GradeDeco_S003",
+            "GradeDeco/Shop_GradeDeco_S004"
+          ]
+        },
+        "attr": {
+          "count": 0,
+          "sample": []
+        },
+        "objecttable": {
+          "count": 1,
+          "sample": [
+            "ObjectTable/CharTEObjectTable"
+          ]
+        },
+        "clientdata": {
+          "count": 0,
+          "sample": []
+        },
+        "map/": {
+          "count": 0,
+          "sample": []
+        },
+        "item": {
+          "count": 2,
+          "sample": [
+            "Item/EventItem04",
+            "Item/Thumbs"
+          ]
+        },
+        "script": {
+          "count": 0,
+          "sample": []
+        }
+      },
+      "mm_entries": {
+        "count": 0,
+        "masked": 0,
+        "prefixes": {},
+        "bases_matching_map_names": 0,
+        "map_names_total": 0
+      },
+      "special_entries": [
+        {
+          "name": "ObjectTable/CharTEObjectTable",
+          "offset": 50958157,
+          "size": 186756,
+          "masked": true
+        }
+      ],
+      "map_sample": [],
+      "shop_sample": [],
+      "item_sample": [
+        {
+          "name": "Item/EventItem04",
+          "offset": 50755927,
+          "size": 10171,
+          "masked": false
+        },
+        {
+          "name": "Item/Thumbs",
+          "offset": 50766098,
+          "size": 111616,
+          "masked": false
+        }
+      ],
+      "first_entries": [
+        {
+          "name": "AvatarDeco/A02_10_0001_0LayerAdjust",
+          "offset": 0,
+          "size": 3459,
+          "masked": false
+        },
+        {
+          "name": "AvatarDeco/A02_10_0001_0LayerStatic",
+          "offset": 3459,
+          "size": 21795,
+          "masked": false
+        },
+        {
+          "name": "AvatarDeco/A02_10_0001_1LayerAdjust",
+          "offset": 25254,
+          "size": 3744,
+          "masked": false
+        }
+      ],
+      "last_entries": [
+        {
+          "name": "LadderDeco/LadderDeco_A007",
+          "offset": 50935877,
+          "size": 11140,
+          "masked": false
+        },
+        {
+          "name": "LadderDeco/LadderDeco_A008",
+          "offset": 50947017,
+          "size": 11140,
+          "masked": false
+        },
+        {
+          "name": "ObjectTable/CharTEObjectTable",
+          "offset": 50958157,
+          "size": 186756,
+          "masked": true
+        }
+      ],
+      "largest_entries": [
+        {
+          "name": "Icon/Thumbs",
+          "size": 2428416
+        },
+        {
+          "name": "AvatarDeco/Thumbs",
+          "size": 2186752
+        },
+        {
+          "name": "CharDeco/Thumbs",
+          "size": 1470464
+        },
+        {
+          "name": "ObjectTable/CharTEObjectTable",
+          "size": 186756
+        },
+        {
+          "name": "AvatarDeco/A02_41_0006_0LayerStatic",
+          "size": 178121
+        }
+      ]
+    },
+    "EmoTE.idx": {
+      "file": "EmoTE.idx",
+      "file_size": 134829,
+      "idx_key": "0x5b201fc",
+      "header": {
+        "first_u32": 0,
+        "version": 15,
+        "count": 3005
+      },
+      "parse_consumed_exactly": true,
+      "trailing_bytes": 0,
+      "entry_count": 3005,
+      "name_len_min": 11,
+      "name_len_max": 36,
+      "all_names_ascii": true,
+      "duplicate_names": 0,
+      "duplicate_names_case_insensitive": 0,
+      "sorted_case_insensitive": true,
+      "sorted_ascii": false,
+      "names_with_extension": [],
+      "mask_nonzero": 1,
+      "crc_nonzero": 1,
+      "mask_crc_mismatch": 0,
+      "masked_prefixes": {
+        "ObjectTable": 1
+      },
+      "masked_sample": [
+        {
+          "name": "ObjectTable/EmoTEObjectTable",
+          "size": 404648
+        }
+      ],
+      "size_min": 976,
+      "size_max": 2829522,
+      "size_total": 74310744,
+      "inferred_idd_size": 74310744,
+      "offset_order_equals_entry_order": true,
+      "contiguous_pairs": 3004,
+      "gap_pairs": 0,
+      "overlap_pairs": 0,
+      "prefix_counts": {
+        "Character": 1110,
+        "Icon": 917,
+        "Slot": 767,
+        "IDDeco": 187,
+        "Fanfare": 12,
+        "Wave": 11,
+        "ObjectTable": 1
+      },
+      "prefix_bytes": {
+        "Character": 31294031,
+        "Slot": 28502757,
+        "IDDeco": 6330881,
+        "Icon": 4678173,
+        "Fanfare": 2005550,
+        "Wave": 1094704,
+        "ObjectTable": 404648
+      },
+      "keyword_hits": {
+        "xml": {
+          "count": 0,
+          "sample": []
+        },
+        "ini": {
+          "count": 0,
+          "sample": []
+        },
+        "stock": {
+          "count": 0,
+          "sample": []
+        },
+        "package": {
+          "count": 0,
+          "sample": []
+        },
+        "string": {
+          "count": 0,
+          "sample": []
+        },
+        "shop": {
+          "count": 62,
+          "sample": [
+            "IDDeco/Shop_IDDeco_C001",
+            "IDDeco/Shop_IDDeco_C0010",
+            "IDDeco/Shop_IDDeco_C002",
+            "IDDeco/Shop_IDDeco_C003",
+            "IDDeco/Shop_IDDeco_C004",
+            "IDDeco/Shop_IDDeco_C005",
+            "IDDeco/Shop_IDDeco_C006",
+            "IDDeco/Shop_IDDeco_C007"
+          ]
+        },
+        "attr": {
+          "count": 0,
+          "sample": []
+        },
+        "objecttable": {
+          "count": 1,
+          "sample": [
+            "ObjectTable/EmoTEObjectTable"
+          ]
+        },
+        "clientdata": {
+          "count": 0,
+          "sample": []
+        },
+        "map/": {
+          "count": 0,
+          "sample": []
+        },
+        "item": {
+          "count": 60,
+          "sample": [
+            "Icon/ItemIDdeco_C001",
+            "Icon/ItemIDdeco_C002",
+            "Icon/ItemIDdeco_C003",
+            "Icon/ItemIDdeco_C004",
+            "Icon/ItemIDdeco_C005",
+            "Icon/ItemIDdeco_C006",
+            "Icon/ItemIDdeco_C007",
+            "Icon/ItemIDdeco_C008"
+          ]
+        },
+        "script": {
+          "count": 0,
+          "sample": []
+        }
+      },
+      "mm_entries": {
+        "count": 0,
+        "masked": 0,
+        "prefixes": {},
+        "bases_matching_map_names": 0,
+        "map_names_total": 0
+      },
+      "special_entries": [
+        {
+          "name": "ObjectTable/EmoTEObjectTable",
+          "offset": 44308635,
+          "size": 404648,
+          "masked": true
+        }
+      ],
+      "map_sample": [],
+      "shop_sample": [],
+      "item_sample": [],
+      "first_entries": [
+        {
+          "name": "Character/C00-EmotionA000LayerAdjust",
+          "offset": 0,
+          "size": 2235,
+          "masked": false
+        },
+        {
+          "name": "Character/C00-EmotionA000LayerStatic",
+          "offset": 2235,
+          "size": 1468,
+          "masked": false
+        },
+        {
+          "name": "Character/C00-EmotionA001LayerAdjust",
+          "offset": 3703,
+          "size": 16688,
+          "masked": false
+        }
+      ],
+      "last_entries": [
+        {
+          "name": "Wave/Fanfare008",
+          "offset": 73951496,
+          "size": 92352,
+          "masked": false
+        },
+        {
+          "name": "Wave/Fanfare009",
+          "offset": 74043848,
+          "size": 153142,
+          "masked": false
+        },
+        {
+          "name": "Wave/Fanfare010",
+          "offset": 74196990,
+          "size": 113754,
+          "masked": false
+        }
+      ],
+      "largest_entries": [
+        {
+          "name": "Icon/Thumbs",
+          "size": 2829522
+        },
+        {
+          "name": "Slot/Thumbs",
+          "size": 2754070
+        },
+        {
+          "name": "IDDeco/Thumbs",
+          "size": 509440
+        },
+        {
+          "name": "Fanfare/Fanfare009",
+          "size": 415453
+        },
+        {
+          "name": "ObjectTable/EmoTEObjectTable",
+          "size": 404648
+        }
+      ]
+    }
+  },
+  "smartstream": {
+    "csysstr.ssd": {
+      "file": "csysstr.ssd",
+      "file_size": 82481,
+      "magic": "ssi1",
+      "stored_adler": "0xc240d0ce",
+      "adler_init0_matches": true,
+      "adler_standard_matches": false,
+      "magic_byte": 24,
+      "body_len_field": 82468,
+      "body_len_actual": 82468,
+      "compression_flag": 1,
+      "raw_len_field": 226599,
+      "raw_len_actual": 226599,
+      "record_shape": "u16 count + (string key, string value)*",
+      "count": 5335,
+      "consumed_exactly": true,
+      "duplicate_keys": 0,
+      "keys_printable_ascii": 5334,
+      "sample_keys": [
+        "?ChangeUserTitleFail",
+        "?UserTitleDlgExplain",
+        "?UserTitleDlgUserTitle",
+        "2FreeNiddle",
+        "2PCannotEnterTournament",
+        "713",
+        "714",
+        "Above",
+        "AcceptFriend",
+        "Accounting_Request_Processing"
+      ],
+      "key_len_min": 2,
+      "key_len_max": 37,
+      "value_len_min": 0,
+      "value_len_max": 252,
+      "empty_values": 128,
+      "value_decode_ok": {
+        "big5": 5334,
+        "utf-8": 275,
+        "cp949": 2549,
+        "gbk": 1262
+      }
+    },
+    "esfn.ssd": {
+      "file": "esfn.ssd",
+      "file_size": 39,
+      "magic": "ssi1",
+      "stored_adler": "0x4f120754",
+      "adler_init0_matches": true,
+      "adler_standard_matches": false,
+      "magic_byte": 24,
+      "body_len_field": 26,
+      "body_len_actual": 26,
+      "compression_flag": 0,
+      "raw_len_field": null,
+      "raw_len_actual": 25,
+      "record_shape": "u8 count + (string name, opaque tail)* (tentative)",
+      "count": 1,
+      "consumed_exactly": true,
+      "records": [
+        {
+          "name": "Basket00",
+          "tail_len": 12,
+          "tail_hex": "2003ffff010000003fffff00",
+          "tail_as_u16": [
+            800,
+            65535,
+            1,
+            0,
+            65343,
+            255
+          ],
+          "tail_as_u32": [
+            4294902560,
+            1,
+            16777023
+          ]
+        }
+      ]
+    },
+    "filterstr.ssd": {
+      "file": "filterstr.ssd",
+      "file_size": 173,
+      "magic": "ssi1",
+      "stored_adler": "0x76064a25",
+      "adler_init0_matches": true,
+      "adler_standard_matches": false,
+      "magic_byte": 24,
+      "body_len_field": 160,
+      "body_len_actual": 160,
+      "compression_flag": 1,
+      "raw_len_field": 410,
+      "raw_len_actual": 410,
+      "record_shape": "u16 count + (u8, string, u32)* (roles inferred)",
+      "count": 30,
+      "consumed_exactly": true,
+      "flag_values": {
+        "0": 30
+      },
+      "tail_values": {
+        "0": 30
+      },
+      "word_len_min": 2,
+      "word_len_max": 6,
+      "word_decode_ok": {
+        "big5": 30,
+        "utf-8": 0,
+        "cp949": 27,
+        "gbk": 13
+      }
+    },
+    "stringtable.ini": {
+      "file": "stringtable.ini",
+      "file_size": 3961,
+      "magic": "ssi1",
+      "stored_adler": "0x4463b8c9",
+      "adler_init0_matches": true,
+      "adler_standard_matches": false,
+      "magic_byte": 24,
+      "body_len_field": 3948,
+      "body_len_actual": 3948,
+      "compression_flag": 1,
+      "raw_len_field": 9801,
+      "raw_len_actual": 9801,
+      "record_shape": "u16 count + (u32 id, string)*",
+      "count": 114,
+      "consumed_exactly": true,
+      "id_min": 1,
+      "id_max": 115,
+      "ids_unique": 114,
+      "ids_sorted": true,
+      "missing_ids_in_range": [
+        50
+      ],
+      "sample_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "text_len_min": 1,
+      "text_len_max": 248,
+      "text_bytes_total": 8887,
+      "text_decode_ok": {
+        "big5": 114,
+        "utf-8": 3,
+        "cp949": 11,
+        "gbk": 3
+      }
+    }
+  },
+  "cross_pack_duplicate_names": {
+    "icon/fanfare000": [
+      "Fx.idx",
+      "EmoTE.idx"
+    ],
+    "icon/set_defaulticon": [
+      "Fx.idx",
+      "EmoTE.idx"
+    ],
+    "icon/superuni": [
+      "CharTE.idx",
+      "EmoTE.idx"
+    ],
+    "icon/thumbs": [
+      "CharTE.idx",
+      "EmoTE.idx"
+    ]
+  }
+}

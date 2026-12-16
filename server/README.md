@@ -1,12 +1,12 @@
 # BnB Server (core skeleton)
 
-TypeScript + Bun + SQLite (`bun:sqlite`) server skeleton for the BnB client,
+TypeScript + Bun + SQLite (`bun:sqlite`) server for the BnB client,
 built from the reverse-engineering docs in `~/workspace/bnb-reverse/`.
-Scope: **login → channel → lobby → room → game start**, using the
-ready-with-assumptions subset after the user relaxed the original
-"understand almost all packet semantics first" gate. Every assumption is
-recorded in [ASSUMPTIONS.md](./ASSUMPTIONS.md) for later correction against
-a real client.
+Scope: **full implementation pass** — login/channel, lobby/room,
+authoritative in-game simulation, shop/avatar/inventory/market,
+chat/SMS/guild-emblem/couple, system packets; every client->server
+registry opcode has a handler. Assumptions are recorded in
+[ASSUMPTIONS.md](./ASSUMPTIONS.md) for correction against a real client.
 
 ## Versions
 
@@ -115,33 +115,55 @@ sequenceDiagram
 
 ## Implemented opcodes (client → server)
 
-Login/channel: 2, 11, 31 (login), 6 (enter channel), 9 (channel adler),
-0 (cache sync), 5 (select channel), 276/278/281 (three tables),
-14 (ping → 18).
-Lobby/room: 13, 64, 80, 67, 75, 79, 76, 77, 81, 84, 86, 87, 88, 89, 90,
-93, 98, 83, 16/22 (chat).
-Game start: 129/130 (acks), 113 (bomber sync echo → 144), 146 (timebomb
-→ 183), 149 (peer register → 125).
-UDP: type-0 register, type-1 relay forwarding.
-Everything else: logged with registry name/readiness and safely ignored
-(never crashes the connection). Disconnect cleans up room/slot/session.
+**All 184 registry rows (181 distinct opcodes) have a dedicated handler**
+(module-first dispatch with fall-through; unknown opcodes are logged,
+counted, and safely ignored):
+
+- Core (`handlers.ts`): login 2/11/31, enter channel 6, channel adler 9,
+  cache sync 0, select channel 5, lobby/room 13/64/67/75–90/93/98/83,
+  chat 16/22.
+- Game (`handlers-game.ts` + `game/simulation.ts`): authoritative
+  simulation — movement/bomber sync 113 (variant-aware →144), bombs
+  109/121/132, tile events 107–112/118/120/123/125/131/134/138/139/142,
+  items 122/133/143, death/rescue 127/128/144, NPC/script/sync-object
+  114–117/119/136/137, timebomb 146, peer 147/149, desync NACK 148,
+  start ack 129/130, stageclear 153, kick 105, admin 104, signals
+  106/135/140/141/145/150. Win/lose settlement (recv 167+148), trap/
+  rescue/death state machine, chain explosions, drops.
+- Shop (`handlers-shop.ts` + `db/shop-db.ts`): three tables generated
+  from DB seed (276→193 fxstock 21-field ShopItem, 278→200 stringtable,
+  281→210 packagemap), buy/gift/coupon/gacha/basket, user market
+  (list/search/register/buy/bank), inventory/equip/deco, avatar/user
+  info queries, exchange. All money movement is transactional.
+- Social (`handlers-social.ts`): register/check-id/find-id/change
+  password, already-login confirm (send 10) and ban reply, invite/
+  kick/ban-vote, user list (64→69 real entries), whisper/shout/SMS
+  (DB-persisted)/couple/guild emblem, slash commands, block/curse
+  filtering. Friend/session/guild-management/report are nmco3-boundary
+  stubs (no main-socket packets invented).
+- System (`handlers-system.ts`): crash report/dump intake with size
+  caps, ping 14, permission 40, quest 44, event 303, user-map 311,
+  feature-flag report 332 (validates Taiwan value 22), resync signals.
+- UDP: type-0 register, type-1 relay forwarding (all 5 send_udp
+  opcodes payload-preserved, UDP2 nibble untouched).
+
+Coverage vs the 434-row registry: C2S 184/184 rows handled; S2C 114/245
+distinct recv opcodes emitted by some code path (rest are untriggered
+server pushes, nmco3 traffic, or dead variants); UDP 5/5 forwarded.
 
 ## Not implemented / known gaps
 
-- Real table contents (fxstock/stringtable/packagemap are empty),
-  user-list entries, shop/avatar/inventory/guild/friend (nmco3) flows,
-  in-game authoritative simulation (bomb/water/item/result), UDP peer
-  address assignment/NAT, registration/account recovery, anti-cheat.
+- Real fxstock/packagemap *contents* (seed-minimal; `fxstock.ini` /
+  `packagemap.ini` caches are absent from the client repo and packs —
+  stringtable source identified as client `stringtable.ini`, 114 Big5
+  entries, not copied for copyright), real map data (default generated
+  15x13 map; real maps live masked in Fx pack `Map/*` + `Etc/*_mm`),
+  UDP peer address assignment/NAT, nmco3 friend/session flows (proved
+  IPC-bound, no socket in nmco3.dll), anti-cheat, public-deployment
+  hardening (A-ENTER-TRUST token).
 - Taiwan v22 region/feature layouts are implemented (profile in
-  `src/profile.ts`); remaining risks are field *values* (recv 4 record,
-  feature-9/15 tails, recv 11 mode), empty tables, and map loading.
-- Enter-channel credential replay is trusted (A-ENTER-TRUST); add a
-  one-time token before any public deployment.
-
-See [ASSUMPTIONS.md](./ASSUMPTIONS.md) for the full list with risk and
-verification steps, and `~/workspace/bnb-reverse/docs/07-…md` §6 for the
-readiness numbers behind this skeleton (core flow: ready 1 /
-ready-with-assumptions 125 / blocked 48 of 174).
+  `src/profile.ts`); remaining risks are field *values* recorded in
+  ASSUMPTIONS.md (A-GAME-*/A-SHOP-*/A-SOCIAL-*/A-SYS-* in-code lists).
 
 ## 接真 client（台版 v22、同機）
 

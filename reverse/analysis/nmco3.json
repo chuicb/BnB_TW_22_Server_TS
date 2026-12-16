@@ -1,0 +1,2416 @@
+{
+  "file": {
+    "path": "/home/hatch/workspace/bnb-client/nmco3.dll",
+    "size_bytes": 458752,
+    "sha256": "000a46e5dc12fee9f82df25a9216009faafe6cbbd79b27a7b8c67a92a450b567",
+    "md5": "8bd9b67d6b6c00bc7a34b67d4c674690",
+    "machine": "0x14c",
+    "is_dll": true,
+    "characteristics": "0x210e",
+    "timestamp_unix": 1211341198,
+    "timestamp_utc": "2008-05-21T03:39:58+00:00",
+    "linker_version": "7.10",
+    "image_base": "0x10000000",
+    "entry_rva": "0x462b3",
+    "size_of_image": 1056768,
+    "subsystem": 2,
+    "dll_characteristics": "0x0"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_size": 363036,
+      "virtual_address": "0x1000",
+      "raw_size": 364544,
+      "raw_ptr": 4096,
+      "characteristics": "0x60000020"
+    },
+    {
+      "name": ".rdata",
+      "virtual_size": 60293,
+      "virtual_address": "0x5a000",
+      "raw_size": 61440,
+      "raw_ptr": 368640,
+      "characteristics": "0x40000040"
+    },
+    {
+      "name": ".data",
+      "virtual_size": 605532,
+      "virtual_address": "0x69000",
+      "raw_size": 8192,
+      "raw_ptr": 430080,
+      "characteristics": "0xc0000040"
+    },
+    {
+      "name": ".rsrc",
+      "virtual_size": 880,
+      "virtual_address": "0xfd000",
+      "raw_size": 4096,
+      "raw_ptr": 438272,
+      "characteristics": "0x40000040"
+    },
+    {
+      "name": ".reloc",
+      "virtual_size": 16108,
+      "virtual_address": "0xfe000",
+      "raw_size": 16384,
+      "raw_ptr": 442368,
+      "characteristics": "0x42000040"
+    }
+  ],
+  "data_directories": [
+    {
+      "index": 0,
+      "rva": "0x67ae0",
+      "size": 4261
+    },
+    {
+      "index": 1,
+      "rva": "0x66b3c",
+      "size": 160
+    },
+    {
+      "index": 2,
+      "rva": "0xfd000",
+      "size": 880
+    },
+    {
+      "index": 3,
+      "rva": "0x0",
+      "size": 0
+    },
+    {
+      "index": 4,
+      "rva": "0x0",
+      "size": 0
+    },
+    {
+      "index": 5,
+      "rva": "0xfe000",
+      "size": 12868
+    },
+    {
+      "index": 6,
+      "rva": "0x5a2c0",
+      "size": 28
+    },
+    {
+      "index": 7,
+      "rva": "0x0",
+      "size": 0
+    },
+    {
+      "index": 8,
+      "rva": "0x0",
+      "size": 0
+    },
+    {
+      "index": 9,
+      "rva": "0x0",
+      "size": 0
+    },
+    {
+      "index": 10,
+      "rva": "0x0",
+      "size": 0
+    },
+    {
+      "index": 11,
+      "rva": "0x0",
+      "size": 0
+    },
+    {
+      "index": 12,
+      "rva": "0x5a000",
+      "size": 692
+    },
+    {
+      "index": 13,
+      "rva": "0x0",
+      "size": 0
+    },
+    {
+      "index": 14,
+      "rva": "0x0",
+      "size": 0
+    },
+    {
+      "index": 15,
+      "rva": "0x0",
+      "size": 0
+    }
+  ],
+  "imports": [
+    {
+      "dll": "KERNEL32.dll",
+      "functions": [
+        {
+          "ordinal": null,
+          "name": "CompareStringA",
+          "hint": 52
+        },
+        {
+          "ordinal": null,
+          "name": "lstrlenW",
+          "hint": 957
+        },
+        {
+          "ordinal": null,
+          "name": "GetVersionExA",
+          "hint": 479
+        },
+        {
+          "ordinal": null,
+          "name": "GetACP",
+          "hint": 245
+        },
+        {
+          "ordinal": null,
+          "name": "GetLocaleInfoA",
+          "hint": 364
+        },
+        {
+          "ordinal": null,
+          "name": "GetThreadLocale",
+          "hint": 464
+        },
+        {
+          "ordinal": null,
+          "name": "GetStringTypeExW",
+          "hint": 436
+        },
+        {
+          "ordinal": null,
+          "name": "GetStringTypeExA",
+          "hint": 435
+        },
+        {
+          "ordinal": null,
+          "name": "WideCharToMultiByte",
+          "hint": 903
+        },
+        {
+          "ordinal": null,
+          "name": "lstrcmpiW",
+          "hint": 948
+        },
+        {
+          "ordinal": null,
+          "name": "lstrcmpiA",
+          "hint": 947
+        },
+        {
+          "ordinal": null,
+          "name": "lstrlenA",
+          "hint": 956
+        },
+        {
+          "ordinal": null,
+          "name": "CloseHandle",
+          "hint": 46
+        },
+        {
+          "ordinal": null,
+          "name": "CreateEventA",
+          "hint": 73
+        },
+        {
+          "ordinal": null,
+          "name": "TerminateThread",
+          "hint": 848
+        },
+        {
+          "ordinal": null,
+          "name": "WaitForSingleObject",
+          "hint": 899
+        },
+        {
+          "ordinal": null,
+          "name": "SetEvent",
+          "hint": 777
+        },
+        {
+          "ordinal": null,
+          "name": "SetEndOfFile",
+          "hint": 771
+        },
+        {
+          "ordinal": null,
+          "name": "SetFileTime",
+          "hint": 786
+        },
+        {
+          "ordinal": null,
+          "name": "WriteFile",
+          "hint": 916
+        },
+        {
+          "ordinal": null,
+          "name": "SystemTimeToFileTime",
+          "hint": 844
+        },
+        {
+          "ordinal": null,
+          "name": "GetFileInformationByHandle",
+          "hint": 346
+        },
+        {
+          "ordinal": null,
+          "name": "CreateFileA",
+          "hint": 77
+        },
+        {
+          "ordinal": null,
+          "name": "CreateDirectoryA",
+          "hint": 69
+        },
+        {
+          "ordinal": null,
+          "name": "GetLastError",
+          "hint": 361
+        },
+        {
+          "ordinal": null,
+          "name": "FindResourceA",
+          "hint": 218
+        },
+        {
+          "ordinal": null,
+          "name": "SizeofResource",
+          "hint": 838
+        },
+        {
+          "ordinal": null,
+          "name": "LockResource",
+          "hint": 603
+        },
+        {
+          "ordinal": null,
+          "name": "LoadResource",
+          "hint": 589
+        },
+        {
+          "ordinal": null,
+          "name": "FindResourceExA",
+          "hint": 219
+        },
+        {
+          "ordinal": null,
+          "name": "GetTickCount",
+          "hint": 469
+        },
+        {
+          "ordinal": null,
+          "name": "GetCurrentProcessId",
+          "hint": 315
+        },
+        {
+          "ordinal": null,
+          "name": "GetModuleFileNameA",
+          "hint": 373
+        },
+        {
+          "ordinal": null,
+          "name": "GetWindowsDirectoryA",
+          "hint": 489
+        },
+        {
+          "ordinal": null,
+          "name": "FindClose",
+          "hint": 197
+        },
+        {
+          "ordinal": null,
+          "name": "FindNextFileA",
+          "hint": 211
+        },
+        {
+          "ordinal": null,
+          "name": "DeleteFileA",
+          "hint": 124
+        },
+        {
+          "ordinal": null,
+          "name": "RemoveDirectoryA",
+          "hint": 696
+        },
+        {
+          "ordinal": null,
+          "name": "SetFileAttributesA",
+          "hint": 780
+        },
+        {
+          "ordinal": null,
+          "name": "FindFirstFileA",
+          "hint": 201
+        },
+        {
+          "ordinal": null,
+          "name": "CompareFileTime",
+          "hint": 51
+        },
+        {
+          "ordinal": null,
+          "name": "CompareStringW",
+          "hint": 53
+        },
+        {
+          "ordinal": null,
+          "name": "GetExitCodeProcess",
+          "hint": 338
+        },
+        {
+          "ordinal": null,
+          "name": "CreateProcessA",
+          "hint": 96
+        },
+        {
+          "ordinal": null,
+          "name": "Sleep",
+          "hint": 839
+        },
+        {
+          "ordinal": null,
+          "name": "ResetEvent",
+          "hint": 706
+        },
+        {
+          "ordinal": null,
+          "name": "SetCurrentDirectoryA",
+          "hint": 765
+        },
+        {
+          "ordinal": null,
+          "name": "GetCurrentDirectoryA",
+          "hint": 312
+        },
+        {
+          "ordinal": null,
+          "name": "OutputDebugStringA",
+          "hint": 641
+        },
+        {
+          "ordinal": null,
+          "name": "InterlockedDecrement",
+          "hint": 542
+        },
+        {
+          "ordinal": null,
+          "name": "UnmapViewOfFile",
+          "hint": 867
+        },
+        {
+          "ordinal": null,
+          "name": "OpenProcess",
+          "hint": 634
+        },
+        {
+          "ordinal": null,
+          "name": "MapViewOfFile",
+          "hint": 606
+        },
+        {
+          "ordinal": null,
+          "name": "CreateFileMappingA",
+          "hint": 78
+        },
+        {
+          "ordinal": null,
+          "name": "OpenEventA",
+          "hint": 625
+        },
+        {
+          "ordinal": null,
+          "name": "HeapAlloc",
+          "hint": 518
+        },
+        {
+          "ordinal": null,
+          "name": "GetProcessHeap",
+          "hint": 411
+        },
+        {
+          "ordinal": null,
+          "name": "HeapFree",
+          "hint": 524
+        },
+        {
+          "ordinal": null,
+          "name": "InitializeCriticalSection",
+          "hint": 537
+        },
+        {
+          "ordinal": null,
+          "name": "DeleteCriticalSection",
+          "hint": 122
+        },
+        {
+          "ordinal": null,
+          "name": "RaiseException",
+          "hint": 667
+        },
+        {
+          "ordinal": null,
+          "name": "GetSystemInfo",
+          "hint": 443
+        },
+        {
+          "ordinal": null,
+          "name": "InterlockedIncrement",
+          "hint": 546
+        },
+        {
+          "ordinal": null,
+          "name": "GetCurrentThreadId",
+          "hint": 318
+        },
+        {
+          "ordinal": null,
+          "name": "InterlockedCompareExchange",
+          "hint": 540
+        },
+        {
+          "ordinal": null,
+          "name": "FormatMessageA",
+          "hint": 234
+        },
+        {
+          "ordinal": null,
+          "name": "ReadFile",
+          "hint": 681
+        },
+        {
+          "ordinal": null,
+          "name": "DuplicateHandle",
+          "hint": 140
+        },
+        {
+          "ordinal": null,
+          "name": "GetCurrentProcess",
+          "hint": 314
+        },
+        {
+          "ordinal": null,
+          "name": "SetFilePointer",
+          "hint": 782
+        },
+        {
+          "ordinal": null,
+          "name": "GetLocalTime",
+          "hint": 363
+        },
+        {
+          "ordinal": null,
+          "name": "GetLocaleInfoW",
+          "hint": 365
+        },
+        {
+          "ordinal": null,
+          "name": "GetTimeZoneInformation",
+          "hint": 472
+        },
+        {
+          "ordinal": null,
+          "name": "SetStdHandle",
+          "hint": 810
+        },
+        {
+          "ordinal": null,
+          "name": "LoadLibraryA",
+          "hint": 584
+        },
+        {
+          "ordinal": null,
+          "name": "IsValidCodePage",
+          "hint": 565
+        },
+        {
+          "ordinal": null,
+          "name": "IsValidLocale",
+          "hint": 567
+        },
+        {
+          "ordinal": null,
+          "name": "EnumSystemLocalesA",
+          "hint": 165
+        },
+        {
+          "ordinal": null,
+          "name": "GetUserDefaultLCID",
+          "hint": 473
+        },
+        {
+          "ordinal": null,
+          "name": "SetEnvironmentVariableA",
+          "hint": 774
+        },
+        {
+          "ordinal": null,
+          "name": "GetDateFormatA",
+          "hint": 319
+        },
+        {
+          "ordinal": null,
+          "name": "GetTimeFormatA",
+          "hint": 470
+        },
+        {
+          "ordinal": null,
+          "name": "InterlockedExchange",
+          "hint": 543
+        },
+        {
+          "ordinal": null,
+          "name": "GetEnvironmentVariableA",
+          "hint": 336
+        },
+        {
+          "ordinal": null,
+          "name": "MultiByteToWideChar",
+          "hint": 619
+        },
+        {
+          "ordinal": null,
+          "name": "GetVersion",
+          "hint": 478
+        },
+        {
+          "ordinal": null,
+          "name": "GetFileAttributesA",
+          "hint": 342
+        },
+        {
+          "ordinal": null,
+          "name": "GetEnvironmentVariableW",
+          "hint": 337
+        },
+        {
+          "ordinal": null,
+          "name": "IsBadCodePtr",
+          "hint": 550
+        },
+        {
+          "ordinal": null,
+          "name": "IsBadReadPtr",
+          "hint": 553
+        },
+        {
+          "ordinal": null,
+          "name": "SetConsoleCtrlHandler",
+          "hint": 737
+        },
+        {
+          "ordinal": null,
+          "name": "FlushFileBuffers",
+          "hint": 229
+        },
+        {
+          "ordinal": null,
+          "name": "GetSystemTimeAsFileTime",
+          "hint": 448
+        },
+        {
+          "ordinal": null,
+          "name": "QueryPerformanceCounter",
+          "hint": 663
+        },
+        {
+          "ordinal": null,
+          "name": "GetEnvironmentStringsW",
+          "hint": 335
+        },
+        {
+          "ordinal": null,
+          "name": "FreeEnvironmentStringsW",
+          "hint": 238
+        },
+        {
+          "ordinal": null,
+          "name": "GetEnvironmentStrings",
+          "hint": 333
+        },
+        {
+          "ordinal": null,
+          "name": "FreeEnvironmentStringsA",
+          "hint": 237
+        },
+        {
+          "ordinal": null,
+          "name": "GetStartupInfoA",
+          "hint": 431
+        },
+        {
+          "ordinal": null,
+          "name": "GetFileType",
+          "hint": 350
+        },
+        {
+          "ordinal": null,
+          "name": "GetStdHandle",
+          "hint": 433
+        },
+        {
+          "ordinal": null,
+          "name": "SetHandleCount",
+          "hint": 791
+        },
+        {
+          "ordinal": null,
+          "name": "LCMapStringW",
+          "hint": 571
+        },
+        {
+          "ordinal": null,
+          "name": "LCMapStringA",
+          "hint": 570
+        },
+        {
+          "ordinal": null,
+          "name": "GetStringTypeW",
+          "hint": 437
+        },
+        {
+          "ordinal": null,
+          "name": "GetStringTypeA",
+          "hint": 434
+        },
+        {
+          "ordinal": null,
+          "name": "GetCPInfo",
+          "hint": 252
+        },
+        {
+          "ordinal": null,
+          "name": "HeapDestroy",
+          "hint": 522
+        },
+        {
+          "ordinal": null,
+          "name": "HeapReAlloc",
+          "hint": 528
+        },
+        {
+          "ordinal": null,
+          "name": "HeapSize",
+          "hint": 530
+        },
+        {
+          "ordinal": null,
+          "name": "EnterCriticalSection",
+          "hint": 143
+        },
+        {
+          "ordinal": null,
+          "name": "LeaveCriticalSection",
+          "hint": 583
+        },
+        {
+          "ordinal": null,
+          "name": "RtlUnwind",
+          "hint": 714
+        },
+        {
+          "ordinal": null,
+          "name": "VirtualProtect",
+          "hint": 889
+        },
+        {
+          "ordinal": null,
+          "name": "VirtualAlloc",
+          "hint": 883
+        },
+        {
+          "ordinal": null,
+          "name": "VirtualQuery",
+          "hint": 891
+        },
+        {
+          "ordinal": null,
+          "name": "ExitThread",
+          "hint": 176
+        },
+        {
+          "ordinal": null,
+          "name": "CreateThread",
+          "hint": 105
+        },
+        {
+          "ordinal": null,
+          "name": "ExitProcess",
+          "hint": 175
+        },
+        {
+          "ordinal": null,
+          "name": "GetProcAddress",
+          "hint": 408
+        },
+        {
+          "ordinal": null,
+          "name": "GetModuleHandleA",
+          "hint": 375
+        },
+        {
+          "ordinal": null,
+          "name": "TerminateProcess",
+          "hint": 847
+        },
+        {
+          "ordinal": null,
+          "name": "GetCommandLineA",
+          "hint": 264
+        },
+        {
+          "ordinal": null,
+          "name": "TlsAlloc",
+          "hint": 852
+        },
+        {
+          "ordinal": null,
+          "name": "SetLastError",
+          "hint": 795
+        },
+        {
+          "ordinal": null,
+          "name": "GetCurrentThread",
+          "hint": 317
+        },
+        {
+          "ordinal": null,
+          "name": "TlsFree",
+          "hint": 853
+        },
+        {
+          "ordinal": null,
+          "name": "TlsSetValue",
+          "hint": 855
+        },
+        {
+          "ordinal": null,
+          "name": "TlsGetValue",
+          "hint": 854
+        },
+        {
+          "ordinal": null,
+          "name": "FatalAppExitA",
+          "hint": 183
+        },
+        {
+          "ordinal": null,
+          "name": "SetUnhandledExceptionFilter",
+          "hint": 827
+        },
+        {
+          "ordinal": null,
+          "name": "UnhandledExceptionFilter",
+          "hint": 864
+        },
+        {
+          "ordinal": null,
+          "name": "HeapCreate",
+          "hint": 520
+        },
+        {
+          "ordinal": null,
+          "name": "VirtualFree",
+          "hint": 886
+        },
+        {
+          "ordinal": null,
+          "name": "IsBadWritePtr",
+          "hint": 556
+        },
+        {
+          "ordinal": null,
+          "name": "GetOEMCP",
+          "hint": 395
+        }
+      ]
+    },
+    {
+      "dll": "USER32.dll",
+      "functions": [
+        {
+          "ordinal": null,
+          "name": "CharUpperA",
+          "hint": 52
+        },
+        {
+          "ordinal": null,
+          "name": "PostMessageA",
+          "hint": 513
+        },
+        {
+          "ordinal": null,
+          "name": "GetWindowThreadProcessId",
+          "hint": 379
+        },
+        {
+          "ordinal": null,
+          "name": "CharUpperW",
+          "hint": 55
+        },
+        {
+          "ordinal": null,
+          "name": "MessageBoxA",
+          "hint": 478
+        },
+        {
+          "ordinal": null,
+          "name": "wsprintfA",
+          "hint": 726
+        },
+        {
+          "ordinal": null,
+          "name": "CharLowerA",
+          "hint": 38
+        },
+        {
+          "ordinal": null,
+          "name": "CharLowerW",
+          "hint": 41
+        },
+        {
+          "ordinal": null,
+          "name": "GetForegroundWindow",
+          "hint": 279
+        },
+        {
+          "ordinal": null,
+          "name": "UnregisterClassA",
+          "hint": 691
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "functions": [
+        {
+          "ordinal": null,
+          "name": "RegSetValueExA",
+          "hint": 505
+        },
+        {
+          "ordinal": null,
+          "name": "RegOpenKeyExA",
+          "hint": 482
+        },
+        {
+          "ordinal": null,
+          "name": "RegQueryValueExA",
+          "hint": 492
+        },
+        {
+          "ordinal": null,
+          "name": "RegCloseKey",
+          "hint": 457
+        },
+        {
+          "ordinal": null,
+          "name": "RegCreateKeyExA",
+          "hint": 461
+        }
+      ]
+    },
+    {
+      "dll": "SHELL32.dll",
+      "functions": [
+        {
+          "ordinal": null,
+          "name": "SHGetSpecialFolderPathA",
+          "hint": 195
+        }
+      ]
+    },
+    {
+      "dll": "SHLWAPI.dll",
+      "functions": [
+        {
+          "ordinal": null,
+          "name": "UrlEscapeA",
+          "hint": 278
+        }
+      ]
+    },
+    {
+      "dll": "WININET.dll",
+      "functions": [
+        {
+          "ordinal": null,
+          "name": "HttpOpenRequestA",
+          "hint": 85
+        },
+        {
+          "ordinal": null,
+          "name": "HttpQueryInfoA",
+          "hint": 87
+        },
+        {
+          "ordinal": null,
+          "name": "InternetOpenA",
+          "hint": 146
+        },
+        {
+          "ordinal": null,
+          "name": "HttpSendRequestA",
+          "hint": 89
+        },
+        {
+          "ordinal": null,
+          "name": "InternetReadFile",
+          "hint": 154
+        },
+        {
+          "ordinal": null,
+          "name": "InternetGetLastResponseInfoA",
+          "hint": 136
+        },
+        {
+          "ordinal": null,
+          "name": "InternetCloseHandle",
+          "hint": 105
+        },
+        {
+          "ordinal": null,
+          "name": "InternetQueryDataAvailable",
+          "hint": 150
+        },
+        {
+          "ordinal": null,
+          "name": "InternetConnectA",
+          "hint": 111
+        },
+        {
+          "ordinal": null,
+          "name": "InternetSetFilePointer",
+          "hint": 166
+        }
+      ]
+    },
+    {
+      "dll": "VERSION.dll",
+      "functions": [
+        {
+          "ordinal": null,
+          "name": "GetFileVersionInfoA",
+          "hint": 0
+        },
+        {
+          "ordinal": null,
+          "name": "VerQueryValueA",
+          "hint": 10
+        },
+        {
+          "ordinal": null,
+          "name": "GetFileVersionInfoSizeA",
+          "hint": 1
+        }
+      ]
+    }
+  ],
+  "import_summary": {
+    "KERNEL32.dll": 136,
+    "USER32.dll": 10,
+    "ADVAPI32.dll": 5,
+    "SHELL32.dll": 1,
+    "SHLWAPI.dll": 1,
+    "WININET.dll": 10,
+    "VERSION.dll": 3
+  },
+  "exports": {
+    "dll_name": "nmco3.dll",
+    "timestamp": 1211341198,
+    "ordinal_base": 1,
+    "num_functions": 144,
+    "num_names": 144,
+    "functions": [
+      {
+        "ordinal": 1,
+        "name": "NMCOAcceptSession",
+        "rva": 143664,
+        "forwarder": null
+      },
+      {
+        "ordinal": 2,
+        "name": "NMCOAddNewCategory",
+        "rva": 139888,
+        "forwarder": null
+      },
+      {
+        "ordinal": 3,
+        "name": "NMCOAddNewFriend",
+        "rva": 139696,
+        "forwarder": null
+      },
+      {
+        "ordinal": 4,
+        "name": "NMCOAddToMyGame",
+        "rva": 144480,
+        "forwarder": null
+      },
+      {
+        "ordinal": 5,
+        "name": "NMCOBlockUser",
+        "rva": 140160,
+        "forwarder": null
+      },
+      {
+        "ordinal": 6,
+        "name": "NMCOChangeCategoryName",
+        "rva": 139952,
+        "forwarder": null
+      },
+      {
+        "ordinal": 7,
+        "name": "NMCOChangeMyInfo",
+        "rva": 139824,
+        "forwarder": null
+      },
+      {
+        "ordinal": 8,
+        "name": "NMCOChangeUserAlias",
+        "rva": 140352,
+        "forwarder": null
+      },
+      {
+        "ordinal": 9,
+        "name": "NMCOCheckPwd",
+        "rva": 139632,
+        "forwarder": null
+      },
+      {
+        "ordinal": 10,
+        "name": "NMCOConfirmAddFriend",
+        "rva": 139760,
+        "forwarder": null
+      },
+      {
+        "ordinal": 11,
+        "name": "NMCOCreateChatRoom",
+        "rva": 145008,
+        "forwarder": null
+      },
+      {
+        "ordinal": 12,
+        "name": "NMCOCreateChatSession",
+        "rva": 140416,
+        "forwarder": null
+      },
+      {
+        "ordinal": 13,
+        "name": "NMCOCreateFileUploadSession",
+        "rva": 140544,
+        "forwarder": null
+      },
+      {
+        "ordinal": 14,
+        "name": "NMCOCreateMultiChatSession",
+        "rva": 140480,
+        "forwarder": null
+      },
+      {
+        "ordinal": 15,
+        "name": "NMCOCreateWBSession",
+        "rva": 140624,
+        "forwarder": null
+      },
+      {
+        "ordinal": 16,
+        "name": "NMCODeleteCategory",
+        "rva": 140016,
+        "forwarder": null
+      },
+      {
+        "ordinal": 17,
+        "name": "NMCODeleteFindUserResult",
+        "rva": 142704,
+        "forwarder": null
+      },
+      {
+        "ordinal": 18,
+        "name": "NMCODeleteFromMyGame",
+        "rva": 144544,
+        "forwarder": null
+      },
+      {
+        "ordinal": 19,
+        "name": "NMCODeletePatcher",
+        "rva": 138464,
+        "forwarder": null
+      },
+      {
+        "ordinal": 20,
+        "name": "NMCODeleteUser",
+        "rva": 140224,
+        "forwarder": null
+      },
+      {
+        "ordinal": 21,
+        "name": "NMCODownloadAvatarImage",
+        "rva": 144000,
+        "forwarder": null
+      },
+      {
+        "ordinal": 22,
+        "name": "NMCODownloadBannerImage",
+        "rva": 144144,
+        "forwarder": null
+      },
+      {
+        "ordinal": 23,
+        "name": "NMCODownloadPatcher",
+        "rva": 138528,
+        "forwarder": null
+      },
+      {
+        "ordinal": 24,
+        "name": "NMCOExecuteLauncher",
+        "rva": 138752,
+        "forwarder": null
+      },
+      {
+        "ordinal": 25,
+        "name": "NMCOExecutePatcher",
+        "rva": 138592,
+        "forwarder": null
+      },
+      {
+        "ordinal": 26,
+        "name": "NMCOExecutePatcher2",
+        "rva": 138672,
+        "forwarder": null
+      },
+      {
+        "ordinal": 27,
+        "name": "NMCOFindUser",
+        "rva": 142352,
+        "forwarder": null
+      },
+      {
+        "ordinal": 28,
+        "name": "NMCOGetAddFriendConfirmMessage",
+        "rva": 140816,
+        "forwarder": null
+      },
+      {
+        "ordinal": 29,
+        "name": "NMCOGetAndSetSADomain",
+        "rva": 137856,
+        "forwarder": null
+      },
+      {
+        "ordinal": 30,
+        "name": "NMCOGetAvatarFileName",
+        "rva": 143936,
+        "forwarder": null
+      },
+      {
+        "ordinal": 31,
+        "name": "NMCOGetAvatarFullImage",
+        "rva": 143728,
+        "forwarder": null
+      },
+      {
+        "ordinal": 32,
+        "name": "NMCOGetAvatarHeadImage",
+        "rva": 143808,
+        "forwarder": null
+      },
+      {
+        "ordinal": 33,
+        "name": "NMCOGetAvatarIconImage",
+        "rva": 143872,
+        "forwarder": null
+      },
+      {
+        "ordinal": 34,
+        "name": "NMCOGetAvatarPath",
+        "rva": 138336,
+        "forwarder": null
+      },
+      {
+        "ordinal": 35,
+        "name": "NMCOGetBannerFileName",
+        "rva": 144080,
+        "forwarder": null
+      },
+      {
+        "ordinal": 36,
+        "name": "NMCOGetBlackList",
+        "rva": 141008,
+        "forwarder": null
+      },
+      {
+        "ordinal": 37,
+        "name": "NMCOGetCommonPath",
+        "rva": 138272,
+        "forwarder": null
+      },
+      {
+        "ordinal": 38,
+        "name": "NMCOGetConfig",
+        "rva": 143152,
+        "forwarder": null
+      },
+      {
+        "ordinal": 39,
+        "name": "NMCOGetDllSessionVal",
+        "rva": 143408,
+        "forwarder": null
+      },
+      {
+        "ordinal": 40,
+        "name": "NMCOGetDllVersion",
+        "rva": 139008,
+        "forwarder": null
+      },
+      {
+        "ordinal": 41,
+        "name": "NMCOGetDomain",
+        "rva": 139136,
+        "forwarder": null
+      },
+      {
+        "ordinal": 42,
+        "name": "NMCOGetFindUserResult",
+        "rva": 142640,
+        "forwarder": null
+      },
+      {
+        "ordinal": 43,
+        "name": "NMCOGetFriendInfo",
+        "rva": 141136,
+        "forwarder": null
+      },
+      {
+        "ordinal": 44,
+        "name": "NMCOGetFriendList",
+        "rva": 140880,
+        "forwarder": null
+      },
+      {
+        "ordinal": 45,
+        "name": "NMCOGetGameGroupList",
+        "rva": 144416,
+        "forwarder": null
+      },
+      {
+        "ordinal": 46,
+        "name": "NMCOGetIdCodeFromIdx",
+        "rva": 141072,
+        "forwarder": null
+      },
+      {
+        "ordinal": 47,
+        "name": "NMCOGetLoginDirectURL",
+        "rva": 144880,
+        "forwarder": null
+      },
+      {
+        "ordinal": 48,
+        "name": "NMCOGetLoginDirectURL2",
+        "rva": 144944,
+        "forwarder": null
+      },
+      {
+        "ordinal": 49,
+        "name": "NMCOGetMessengerPath",
+        "rva": 138400,
+        "forwarder": null
+      },
+      {
+        "ordinal": 50,
+        "name": "NMCOGetMyAge",
+        "rva": 141728,
+        "forwarder": null
+      },
+      {
+        "ordinal": 51,
+        "name": "NMCOGetMyAreaCode",
+        "rva": 141856,
+        "forwarder": null
+      },
+      {
+        "ordinal": 52,
+        "name": "NMCOGetMyAvatarInfo",
+        "rva": 142160,
+        "forwarder": null
+      },
+      {
+        "ordinal": 53,
+        "name": "NMCOGetMyBirthDay",
+        "rva": 141984,
+        "forwarder": null
+      },
+      {
+        "ordinal": 54,
+        "name": "NMCOGetMyClubList",
+        "rva": 140944,
+        "forwarder": null
+      },
+      {
+        "ordinal": 55,
+        "name": "NMCOGetMyEmotion",
+        "rva": 142224,
+        "forwarder": null
+      },
+      {
+        "ordinal": 56,
+        "name": "NMCOGetMyGameList",
+        "rva": 144288,
+        "forwarder": null
+      },
+      {
+        "ordinal": 57,
+        "name": "NMCOGetMyGameListSize",
+        "rva": 144352,
+        "forwarder": null
+      },
+      {
+        "ordinal": 58,
+        "name": "NMCOGetMyIdCode",
+        "rva": 141600,
+        "forwarder": null
+      },
+      {
+        "ordinal": 59,
+        "name": "NMCOGetMyLoginId",
+        "rva": 141216,
+        "forwarder": null
+      },
+      {
+        "ordinal": 60,
+        "name": "NMCOGetMyMaskInfo",
+        "rva": 142096,
+        "forwarder": null
+      },
+      {
+        "ordinal": 61,
+        "name": "NMCOGetMyNickName",
+        "rva": 141344,
+        "forwarder": null
+      },
+      {
+        "ordinal": 62,
+        "name": "NMCOGetMyOID",
+        "rva": 141664,
+        "forwarder": null
+      },
+      {
+        "ordinal": 63,
+        "name": "NMCOGetMyPosition",
+        "rva": 141472,
+        "forwarder": null
+      },
+      {
+        "ordinal": 64,
+        "name": "NMCOGetMyRealName",
+        "rva": 141280,
+        "forwarder": null
+      },
+      {
+        "ordinal": 65,
+        "name": "NMCOGetMySchoolCode",
+        "rva": 141920,
+        "forwarder": null
+      },
+      {
+        "ordinal": 66,
+        "name": "NMCOGetMyScreenName",
+        "rva": 141408,
+        "forwarder": null
+      },
+      {
+        "ordinal": 67,
+        "name": "NMCOGetMySessionKey",
+        "rva": 142288,
+        "forwarder": null
+      },
+      {
+        "ordinal": 68,
+        "name": "NMCOGetMySex",
+        "rva": 141792,
+        "forwarder": null
+      },
+      {
+        "ordinal": 69,
+        "name": "NMCOGetMyStatus",
+        "rva": 141536,
+        "forwarder": null
+      },
+      {
+        "ordinal": 70,
+        "name": "NMCOGetNMCOSrvVersion",
+        "rva": 139072,
+        "forwarder": null
+      },
+      {
+        "ordinal": 71,
+        "name": "NMCOGetNoteBox",
+        "rva": 142944,
+        "forwarder": null
+      },
+      {
+        "ordinal": 72,
+        "name": "NMCOGetRecommendGameList",
+        "rva": 144224,
+        "forwarder": null
+      },
+      {
+        "ordinal": 73,
+        "name": "NMCOGetRequestSessionMessage",
+        "rva": 143600,
+        "forwarder": null
+      },
+      {
+        "ordinal": 74,
+        "name": "NMCOGetServerIndex",
+        "rva": 139568,
+        "forwarder": null
+      },
+      {
+        "ordinal": 75,
+        "name": "NMCOGetServerMessage",
+        "rva": 140688,
+        "forwarder": null
+      },
+      {
+        "ordinal": 76,
+        "name": "NMCOGetServerMessage2",
+        "rva": 140752,
+        "forwarder": null
+      },
+      {
+        "ordinal": 77,
+        "name": "NMCOGetSessionVal",
+        "rva": 143280,
+        "forwarder": null
+      },
+      {
+        "ordinal": 78,
+        "name": "NMCOGetURL",
+        "rva": 144720,
+        "forwarder": null
+      },
+      {
+        "ordinal": 79,
+        "name": "NMCOGetURL2",
+        "rva": 144800,
+        "forwarder": null
+      },
+      {
+        "ordinal": 80,
+        "name": "NMCOGetUnreadMailCount",
+        "rva": 142832,
+        "forwarder": null
+      },
+      {
+        "ordinal": 81,
+        "name": "NMCOGetUnreadNoteCount",
+        "rva": 142768,
+        "forwarder": null
+      },
+      {
+        "ordinal": 82,
+        "name": "NMCOGetUserInfo",
+        "rva": 143536,
+        "forwarder": null
+      },
+      {
+        "ordinal": 83,
+        "name": "NMCOInit",
+        "rva": 138144,
+        "forwarder": null
+      },
+      {
+        "ordinal": 84,
+        "name": "NMCOInitWithMultiServer",
+        "rva": 138208,
+        "forwarder": null
+      },
+      {
+        "ordinal": 85,
+        "name": "NMCOIsStandAloneMode",
+        "rva": 138048,
+        "forwarder": null
+      },
+      {
+        "ordinal": 86,
+        "name": "NMCOJoinChatRoom",
+        "rva": 145104,
+        "forwarder": null
+      },
+      {
+        "ordinal": 87,
+        "name": "NMCOLogin",
+        "rva": 139296,
+        "forwarder": null
+      },
+      {
+        "ordinal": 88,
+        "name": "NMCOLogout",
+        "rva": 139376,
+        "forwarder": null
+      },
+      {
+        "ordinal": 89,
+        "name": "NMCOLogout2",
+        "rva": 139504,
+        "forwarder": null
+      },
+      {
+        "ordinal": 90,
+        "name": "NMCOMoveMyGameItem",
+        "rva": 144608,
+        "forwarder": null
+      },
+      {
+        "ordinal": 91,
+        "name": "NMCOMoveUserCategory",
+        "rva": 140080,
+        "forwarder": null
+      },
+      {
+        "ordinal": 92,
+        "name": "NMCOOpenDlg",
+        "rva": 144672,
+        "forwarder": null
+      },
+      {
+        "ordinal": 93,
+        "name": "NMCOPatchConMsg",
+        "rva": 138896,
+        "forwarder": null
+      },
+      {
+        "ordinal": 94,
+        "name": "NMCOPatchNMCOSrv",
+        "rva": 138832,
+        "forwarder": null
+      },
+      {
+        "ordinal": 95,
+        "name": "NMCOProcessNote",
+        "rva": 143024,
+        "forwarder": null
+      },
+      {
+        "ordinal": 96,
+        "name": "NMCOReInstallConMsg",
+        "rva": 139440,
+        "forwarder": null
+      },
+      {
+        "ordinal": 97,
+        "name": "NMCORegisterCallbackMessage",
+        "rva": 139184,
+        "forwarder": null
+      },
+      {
+        "ordinal": 98,
+        "name": "NMCOResetCallbackMessage",
+        "rva": 139248,
+        "forwarder": null
+      },
+      {
+        "ordinal": 99,
+        "name": "NMCOSendAccuseMsg",
+        "rva": 142544,
+        "forwarder": null
+      },
+      {
+        "ordinal": 100,
+        "name": "NMCOSendNoteExMsg",
+        "rva": 142480,
+        "forwarder": null
+      },
+      {
+        "ordinal": 101,
+        "name": "NMCOSendNoteMsg",
+        "rva": 142416,
+        "forwarder": null
+      },
+      {
+        "ordinal": 102,
+        "name": "NMCOSendRefreshMessage",
+        "rva": 143088,
+        "forwarder": null
+      },
+      {
+        "ordinal": 103,
+        "name": "NMCOSendStartStandAloneMsg",
+        "rva": 137920,
+        "forwarder": null
+      },
+      {
+        "ordinal": 104,
+        "name": "NMCOSetConfig",
+        "rva": 143216,
+        "forwarder": null
+      },
+      {
+        "ordinal": 105,
+        "name": "NMCOSetDllSessionVal",
+        "rva": 143472,
+        "forwarder": null
+      },
+      {
+        "ordinal": 106,
+        "name": "NMCOSetSessionVal",
+        "rva": 143344,
+        "forwarder": null
+      },
+      {
+        "ordinal": 107,
+        "name": "NMCOSetStealthMode",
+        "rva": 137984,
+        "forwarder": null
+      },
+      {
+        "ordinal": 108,
+        "name": "NMCOSetUnreadMailCount",
+        "rva": 142896,
+        "forwarder": null
+      },
+      {
+        "ordinal": 109,
+        "name": "NMCOSetUserToBlackList",
+        "rva": 140288,
+        "forwarder": null
+      },
+      {
+        "ordinal": 110,
+        "name": "NMCOStartStandAloneMessenger",
+        "rva": 138960,
+        "forwarder": null
+      },
+      {
+        "ordinal": 111,
+        "name": "NMCRBanUser",
+        "rva": 148560,
+        "forwarder": null
+      },
+      {
+        "ordinal": 112,
+        "name": "NMCRChangeRoomInfo",
+        "rva": 148672,
+        "forwarder": null
+      },
+      {
+        "ordinal": 113,
+        "name": "NMCRClose",
+        "rva": 148400,
+        "forwarder": null
+      },
+      {
+        "ordinal": 114,
+        "name": "NMCRGetChatMessage",
+        "rva": 148912,
+        "forwarder": null
+      },
+      {
+        "ordinal": 115,
+        "name": "NMCRGetChatRoomInfo",
+        "rva": 148144,
+        "forwarder": null
+      },
+      {
+        "ordinal": 116,
+        "name": "NMCRGetMemberList",
+        "rva": 149024,
+        "forwarder": null
+      },
+      {
+        "ordinal": 117,
+        "name": "NMCRGetMyInfo",
+        "rva": 149360,
+        "forwarder": null
+      },
+      {
+        "ordinal": 118,
+        "name": "NMCRHasWnd",
+        "rva": 148224,
+        "forwarder": null
+      },
+      {
+        "ordinal": 119,
+        "name": "NMCRInviteUser",
+        "rva": 148464,
+        "forwarder": null
+      },
+      {
+        "ordinal": 120,
+        "name": "NMCRRegisterCallbackMsg",
+        "rva": 148320,
+        "forwarder": null
+      },
+      {
+        "ordinal": 121,
+        "name": "NMCRReleasePtr",
+        "rva": 149328,
+        "forwarder": null
+      },
+      {
+        "ordinal": 122,
+        "name": "NMCRSendChatMessage",
+        "rva": 148800,
+        "forwarder": null
+      },
+      {
+        "ordinal": 123,
+        "name": "NMCSGetChatMessage",
+        "rva": 146288,
+        "forwarder": null
+      },
+      {
+        "ordinal": 124,
+        "name": "NMCSSendChatMessage",
+        "rva": 146416,
+        "forwarder": null
+      },
+      {
+        "ordinal": 125,
+        "name": "NMFSCancelDownloadFile",
+        "rva": 147200,
+        "forwarder": null
+      },
+      {
+        "ordinal": 126,
+        "name": "NMFSCancelUploadFile",
+        "rva": 146768,
+        "forwarder": null
+      },
+      {
+        "ordinal": 127,
+        "name": "NMFSGetDownloadDir",
+        "rva": 147536,
+        "forwarder": null
+      },
+      {
+        "ordinal": 128,
+        "name": "NMFSGetDownloadFileEvents",
+        "rva": 147392,
+        "forwarder": null
+      },
+      {
+        "ordinal": 129,
+        "name": "NMFSGetFile",
+        "rva": 147104,
+        "forwarder": null
+      },
+      {
+        "ordinal": 130,
+        "name": "NMFSGetUploadFileEvents",
+        "rva": 146960,
+        "forwarder": null
+      },
+      {
+        "ordinal": 131,
+        "name": "NMFSRemoveDownloadFile",
+        "rva": 147296,
+        "forwarder": null
+      },
+      {
+        "ordinal": 132,
+        "name": "NMFSRemoveUploadFile",
+        "rva": 146864,
+        "forwarder": null
+      },
+      {
+        "ordinal": 133,
+        "name": "NMFSSendFile",
+        "rva": 146544,
+        "forwarder": null
+      },
+      {
+        "ordinal": 134,
+        "name": "NMFSSendFileAgain",
+        "rva": 146672,
+        "forwarder": null
+      },
+      {
+        "ordinal": 135,
+        "name": "NMFSSetDownloadDir",
+        "rva": 147648,
+        "forwarder": null
+      },
+      {
+        "ordinal": 136,
+        "name": "NMGSGetInviteCandidateList",
+        "rva": 145712,
+        "forwarder": null
+      },
+      {
+        "ordinal": 137,
+        "name": "NMGSGetMemberList",
+        "rva": 146000,
+        "forwarder": null
+      },
+      {
+        "ordinal": 138,
+        "name": "NMGSGetSessionInfo",
+        "rva": 145184,
+        "forwarder": null
+      },
+      {
+        "ordinal": 139,
+        "name": "NMGSInviteUser",
+        "rva": 145584,
+        "forwarder": null
+      },
+      {
+        "ordinal": 140,
+        "name": "NMGSRegisterCallbackMsg",
+        "rva": 145376,
+        "forwarder": null
+      },
+      {
+        "ordinal": 141,
+        "name": "NMGSResetCallbackAndWantClose",
+        "rva": 145488,
+        "forwarder": null
+      },
+      {
+        "ordinal": 142,
+        "name": "NMWSGetAssocSerialKey",
+        "rva": 147760,
+        "forwarder": null
+      },
+      {
+        "ordinal": 143,
+        "name": "NMWSGetWhiteBoardMsg",
+        "rva": 148000,
+        "forwarder": null
+      },
+      {
+        "ordinal": 144,
+        "name": "NMWSSendWhiteBoardMsg",
+        "rva": 147888,
+        "forwarder": null
+      }
+    ]
+  },
+  "strings": {
+    "ascii_count": 2259,
+    "utf16le_count": 42,
+    "note": "key strings only (keyword-classified, deduped, capped); non-ASCII (e.g. CP949) text is not extracted",
+    "key_by_category": {
+      "server_address_port": [
+        "\"%s\" -mode:%d -domain:%s",
+        "\"%s\\%s\" -domain:%s",
+        "\"%s\\Patcher.exe\" '1' '%d' '%s' '%s' '%s'",
+        "\"%s\\Patcher.exe\" '2' '%d' '%d' '%d' '%s' '%s'",
+        "%s -domain:%s",
+        "%s\\ConMsg.exe",
+        "%s\\Patcher.exe",
+        ".?AVdomain_error@_STL@@",
+        "@gamania.bnb",
+        "\\Nexon\\ConMsg",
+        "_CONMSG_EVENT_%s_",
+        "_CONMSG_PATCH_EVENT_",
+        "_NexonMessengerSI_%s_",
+        "_NMCO_Callback_Event_%s_",
+        "_NMCO_KillConMsg_Event_%s_",
+        "_NMCO_Patch_Event_",
+        "_NMCO_Reply_Event_%s_",
+        "_NMCO_Request_Event_%s_",
+        "_SWITCHDOMAIN_",
+        "ActiveX/Patcher/Patcher.exe",
+        "Cannot Execute NMCO Server! (Error Code = %d)",
+        "Cannot Open NMCO Server! (Error Code = %d)",
+        "CONMSG_DOMAIN",
+        "CreateFileMappingA",
+        "CSLock_Event_",
+        "DOMAIN error",
+        "ftp://download.nexon.co.kr/nxcom/ConMsg",
+        "Global\\_NexonMessengerSI_%s_",
+        "http://www.nexon.com/KR/Page/NX.aspx?URL=Login/LoginMes&redirect=%s&Key=%016I64X%016I64X%016I64X%08X&Domain=%s&id=%s",
+        "http://www.nexon.com/KR/Page/NX.aspx?URL=Login/LoginMes_Pop&redirect=%s&Key=%016I64X%016I64X%016I64X%08X&Domain=%s&id=%s",
+        "InternetConnectA",
+        "NexonMessenger Dynamic Link Library",
+        "NMCO Server Attach Error! (Error Code = %d)",
+        "NMCOAcceptSession",
+        "NMCOGetAndSetSADomain",
+        "NMCOGetDomain",
+        "NMCOGetServerIndex",
+        "NMCOGetServerMessage",
+        "NMCOGetServerMessage2",
+        "NMCOInitWithMultiServer",
+        "NMCOPatchConMsg",
+        "NMCOReInstallConMsg",
+        "NMCOSrv.exe",
+        "SOFTWARE\\Nexon\\ConMsg",
+        "Software\\Nexon\\ConMsg\\{0AA7CFDC-D738-4798-89A1-01C5FB4CDEF1}\\NoDownloadPatcher"
+      ],
+      "protocol_packet": [
+        "_NMCO_Callback_Event_%s_",
+        "_NMCO_Callback_Lock_%s_",
+        "_NMCO_Global_Lock_%s_",
+        "_NMCO_KillConMsg_Event_%s_",
+        "_NMCO_Patch_Event_",
+        "_NMCO_Reply_Event_%s_",
+        "_NMCO_Request_Event_%s_",
+        "CALL NMCO:%d",
+        "Cannot Execute NMCO Server! (Error Code = %d)",
+        "Cannot Open NMCO Server! (Error Code = %d)",
+        "d:\\FxDev2\\branches\\Taiwan_200804\\NMSource\\Messenger\\ClientDLL\\Release_OtherGame\\nmco3.pdb",
+        "header crc mismatch",
+        "incorrect header check",
+        "NMCO Server Attach Error! (Error Code = %d)",
+        "nmco3.dll",
+        "NMCOAcceptSession",
+        "NMCOAddNewCategory",
+        "NMCOAddNewFriend",
+        "NMCOAddToMyGame",
+        "NMCOBlockUser",
+        "NMCOChangeCategoryName",
+        "NMCOChangeMyInfo",
+        "NMCOChangeUserAlias",
+        "NMCOCheckPwd",
+        "NMCOConfirmAddFriend",
+        "NMCOCreateChatRoom",
+        "NMCOCreateChatSession",
+        "NMCOCreateFileUploadSession",
+        "NMCOCreateMultiChatSession",
+        "NMCOCreateWBSession",
+        "NMCODeleteCategory",
+        "NMCODeleteFindUserResult",
+        "NMCODeleteFromMyGame",
+        "NMCODeletePatcher",
+        "NMCODeleteUser",
+        "NMCODownloadAvatarImage",
+        "NMCODownloadBannerImage",
+        "NMCODownloadPatcher",
+        "NMCOExecuteLauncher",
+        "NMCOExecutePatcher",
+        "NMCOExecutePatcher2",
+        "NMCOFindUser",
+        "NMCOGetAddFriendConfirmMessage",
+        "NMCOGetAndSetSADomain",
+        "NMCOGetAvatarFileName",
+        "NMCOGetAvatarFullImage",
+        "NMCOGetAvatarHeadImage",
+        "NMCOGetAvatarIconImage",
+        "NMCOGetAvatarPath",
+        "NMCOGetBannerFileName",
+        "NMCOGetBlackList",
+        "NMCOGetCommonPath",
+        "NMCOGetConfig",
+        "NMCOGetDllSessionVal",
+        "NMCOGetDllVersion",
+        "NMCOGetDomain",
+        "NMCOGetFindUserResult",
+        "NMCOGetFriendInfo",
+        "NMCOGetFriendList",
+        "NMCOGetGameGroupList",
+        "NMCOGetIdCodeFromIdx",
+        "NMCOGetLoginDirectURL",
+        "NMCOGetLoginDirectURL2",
+        "NMCOGetMessengerPath",
+        "NMCOGetMyAge",
+        "NMCOGetMyAreaCode",
+        "NMCOGetMyAvatarInfo",
+        "NMCOGetMyBirthDay",
+        "NMCOGetMyClubList",
+        "NMCOGetMyEmotion",
+        "NMCOGetMyGameList",
+        "NMCOGetMyGameListSize",
+        "NMCOGetMyIdCode",
+        "NMCOGetMyLoginId",
+        "NMCOGetMyMaskInfo",
+        "NMCOGetMyNickName",
+        "NMCOGetMyOID",
+        "NMCOGetMyPosition",
+        "NMCOGetMyRealName",
+        "NMCOGetMySchoolCode",
+        "NMCOGetMyScreenName",
+        "NMCOGetMySessionKey",
+        "NMCOGetMySex",
+        "NMCOGetMyStatus",
+        "NMCOGetNMCOSrvVersion",
+        "NMCOGetNoteBox",
+        "NMCOGetRecommendGameList",
+        "NMCOGetRequestSessionMessage",
+        "NMCOGetServerIndex",
+        "NMCOGetServerMessage",
+        "NMCOGetServerMessage2",
+        "NMCOGetSessionVal",
+        "NMCOGetUnreadMailCount",
+        "NMCOGetUnreadNoteCount",
+        "NMCOGetURL",
+        "NMCOGetURL2",
+        "NMCOGetUserInfo",
+        "NMCOInit",
+        "NMCOInitWithMultiServer",
+        "NMCOIsStandAloneMode",
+        "NMCOJoinChatRoom",
+        "NMCOLogin",
+        "NMCOLogout",
+        "NMCOLogout2",
+        "NMCOMoveMyGameItem",
+        "NMCOMoveUserCategory",
+        "NMCOOpenDlg",
+        "NMCOPatchConMsg",
+        "NMCOPatchNMCOSrv",
+        "NMCOProcessNote",
+        "NMCORegisterCallbackMessage",
+        "NMCOReInstallConMsg",
+        "NMCOResetCallbackMessage",
+        "NMCOSendAccuseMsg",
+        "NMCOSendNoteExMsg",
+        "NMCOSendNoteMsg",
+        "NMCOSrv.exe",
+        "Session not initialized!",
+        "unknown compression method",
+        "unknown header flags set"
+      ],
+      "feature_friend_chat_guild_report": [
+        "Deallocating a block that was never allocated",
+        "Deallocating a memory block allocated for another type",
+        "FormatMessageA",
+        "http://mail.nexon.com",
+        "insufficient memory",
+        "invalid block type",
+        "invalid stored block lengths",
+        "KR/Page/NX.aspx?URL=help/help_report_mypenalty",
+        "KR/Page/NX.aspx?URL=Mypage/item_myroom",
+        "mailwrite/composer",
+        "mailwrite/composer?to=",
+        "Memory block deallocated twice",
+        "MessageBoxA",
+        "NMCOAddNewCategory",
+        "NMCOAddNewFriend",
+        "NMCOBlockUser",
+        "NMCOChangeCategoryName",
+        "NMCOConfirmAddFriend",
+        "NMCOCreateChatRoom",
+        "NMCOCreateChatSession",
+        "NMCOCreateMultiChatSession",
+        "NMCODeleteCategory",
+        "NMCOGetAddFriendConfirmMessage",
+        "NMCOGetFriendInfo",
+        "NMCOGetFriendList",
+        "NMCOGetMyStatus",
+        "NMCOGetNoteBox",
+        "NMCOGetRequestSessionMessage",
+        "NMCOGetServerMessage",
+        "NMCOGetServerMessage2",
+        "NMCOGetUnreadMailCount",
+        "NMCOGetUnreadNoteCount",
+        "NMCOJoinChatRoom",
+        "NMCOMoveUserCategory",
+        "NMCOProcessNote",
+        "NMCORegisterCallbackMessage",
+        "NMCOResetCallbackMessage",
+        "NMCOSendNoteExMsg",
+        "NMCOSendNoteMsg",
+        "NMCOSendRefreshMessage",
+        "NMCOSetUnreadMailCount",
+        "NMCRChangeRoomInfo",
+        "NMCRGetChatMessage",
+        "NMCRGetChatRoomInfo",
+        "NMCRGetMemberList",
+        "NMCRInviteUser",
+        "NMCRSendChatMessage",
+        "NMCSGetChatMessage",
+        "NMCSSendChatMessage",
+        "NMGSGetInviteCandidateList",
+        "NMGSGetMemberList",
+        "NMGSInviteUser",
+        "nxclub/club/include/member_popup.jsp?memberid=",
+        "nxclub/club/include/member_popup.jsp?memberserialno=",
+        "nxsupport/SupportOnlineConsultList.jsp?category1=MEMO",
+        "Pointer overrrun - safety margin at back of memory block overwritten",
+        "Pointer underrun - safety margin at front of memory block overwritten",
+        "PostMessageA",
+        "Size of block passed to deallocate() doesn't match block size",
+        "szCategoryErrorMsg1",
+        "szCategoryErrorMsg2",
+        "szCategoryErrorMsg3",
+        "szCategoryErrorMsg4",
+        "szCategoryErrorMsg5",
+        "szCategoryErrorMsg6",
+        "szCategoryErrorMsg7",
+        "szCategoryErrorMsg8",
+        "szCategoryErrorMsg9",
+        "szFriendFuncDisabled",
+        "szNoTelInfo",
+        "szSendChatMsgError"
+      ],
+      "error_message": [
+        "!This program cannot be run in DOS mode.",
+        "%s(%d): STL assertion failure : %s",
+        "%s(%d): STL assertion failure:     %s",
+        "%s(%d): STL error : %s",
+        "%s(%d): STL error: %s",
+        "- This application cannot run using the active version of the Microsoft .NET Runtime",
+        "- unable to initialize heap",
+        "- unable to open console device",
+        "- unexpected heap error",
+        "- unexpected multithread lock error",
+        ".?AV__Named_exception@_STL@@",
+        ".?AVCAtlException@ATL@@",
+        ".?AVdomain_error@_STL@@",
+        ".?AVexception@@",
+        ".?AVinvalid_argument@_STL@@",
+        ".?AVlength_error@_STL@@",
+        ".?AVlogic_error@_STL@@",
+        ".?AVoverflow_error@_STL@@",
+        ".?AVrange_error@_STL@@",
+        ".?AVruntime_error@_STL@@",
+        ".?AVunderflow_error@_STL@@",
+        "A security error of unknown cause has been detected which has",
+        "buffer error",
+        "Cannot create WatchEvent!",
+        "Cannot Execute NMCO Server! (Error Code = %d)",
+        "Cannot make WatchThread!",
+        "Cannot Open NMCO Server! (Error Code = %d)",
+        "corrupted the program's internal state.  The program cannot safely",
+        "data error",
+        "DOMAIN error",
+        "Error!",
+        "file error",
+        "GetLastError",
+        "internal state.  The program cannot safely continue execution and must",
+        "Invalid argument to operation (see operation documentation)",
+        "invalid bit length repeat",
+        "invalid block type",
+        "invalid code lengths set",
+        "invalid distance code",
+        "invalid distance too far back",
+        "invalid distances set",
+        "invalid literal/length code",
+        "invalid literal/lengths set",
+        "invalid stored block lengths",
+        "invalid window size",
+        "NMCO Server Attach Error! (Error Code = %d)",
+        "RaiseException",
+        "Range [first,last) is invalid",
+        "runtime error",
+        "Runtime Error!",
+        "SetLastError",
+        "SetUnhandledExceptionFilter",
+        "SING error",
+        "stream error",
+        "szAddToBlackListError1",
+        "szAddToBlackListError2",
+        "szAddToBlackListError3",
+        "szCategoryErrorMsg1",
+        "szCategoryErrorMsg2",
+        "szCategoryErrorMsg3",
+        "szCategoryErrorMsg4",
+        "szCategoryErrorMsg5",
+        "szCategoryErrorMsg6",
+        "szCategoryErrorMsg7",
+        "szCategoryErrorMsg8",
+        "szCategoryErrorMsg9",
+        "szCAUserErrorMsg1",
+        "szCAUserErrorMsg2",
+        "szSendChatMsgError",
+        "The advance would produce invalid iterator",
+        "TLOSS error",
+        "UnhandledExceptionFilter",
+        "Uninitialized or invalidated (by mutating operation) iterator used",
+        "Uninitialized or invalidated (by mutating operation) lefthand iterator in expression",
+        "Uninitialized or invalidated (by mutating operation) righthand iterator in expression",
+        "Unknown exception",
+        "Unknown security failure detected!"
+      ],
+      "url": [
+        "- This application cannot run using the active version of the Microsoft .NET Runtime",
+        "@nexonclub.com",
+        "\\Nexon\\Nexon.com\\Avatar",
+        "download.nexon.co.kr/nxcom/common",
+        "file.nx.com",
+        "ftp://download.nexon.co.kr/nxcom/ConMsg",
+        "http://club.nexon.com",
+        "http://club.nexon.com/nxclub/club/mainframe.jsp?clubserialno=%d",
+        "http://crazyball.nexon.com",
+        "http://file.nx.com/",
+        "http://kart.nexon.com",
+        "http://mail.nexon.com",
+        "http://puccarace.nexon.com",
+        "http://www.nexon.com",
+        "http://www.nexon.com/KR/Page/NX.aspx?URL=Login/LoginMes&redirect=%s&Key=%016I64X%016I64X%016I64X%08X&Domain=%s&id=%s",
+        "http://www.nexon.com/KR/Page/NX.aspx?URL=Login/LoginMes_Pop&redirect=%s&Key=%016I64X%016I64X%016I64X%08X&Domain=%s&id=%s",
+        "https://secure.nexon.com/nexon/index.html",
+        "SOFTWARE\\Nexon\\Nexon.com\\Avatar"
+      ],
+      "registry_file_path": [
+        ": :&:,:2:8:>:D:J:P:V:\\:b:h:n:t:z:",
+        "ADVAPI32.dll",
+        "C:\\Program Files",
+        "C:\\Windows",
+        "d:\\FxDev2\\branches\\Taiwan_200804\\NMSource\\Messenger\\ClientDLL\\Release_OtherGame\\nmco3.pdb",
+        "kernel32.dll",
+        "KERNEL32.dll",
+        "mscoree.dll",
+        "NMCO.dll",
+        "nmco3.dll",
+        "SHELL32.dll",
+        "SHLWAPI.dll",
+        "SOFTWARE\\%s",
+        "SOFTWARE\\Nexon\\ConMsg",
+        "Software\\Nexon\\ConMsg\\{0AA7CFDC-D738-4798-89A1-01C5FB4CDEF1}\\NoDownloadPatcher",
+        "SOFTWARE\\Nexon\\Nexon.com\\Avatar",
+        "user32.dll",
+        "USER32.dll",
+        "VERSION.dll",
+        "WININET.dll"
+      ]
+    }
+  },
+  "ca_exe_crosscheck": {
+    "ca_path": "/home/hatch/workspace/user/files/CA.exe",
+    "ca_import_count_from_nmco3": 25,
+    "ca_imports": [
+      "NMGSRegisterCallbackMsg",
+      "NMCOGetFriendList",
+      "NMCOLogout",
+      "NMCSGetChatMessage",
+      "NMGSInviteUser",
+      "NMCOInitWithMultiServer",
+      "NMCORegisterCallbackMessage",
+      "NMCOGetAddFriendConfirmMessage",
+      "NMCOGetServerMessage",
+      "NMCOGetMyScreenName",
+      "NMGSGetMemberList",
+      "NMCSSendChatMessage",
+      "NMCOGetMyPosition",
+      "NMCOAddNewFriend",
+      "NMCODeleteUser",
+      "NMGSResetCallbackAndWantClose",
+      "NMCOLogin",
+      "NMCOGetFriendInfo",
+      "NMCOGetIdCodeFromIdx",
+      "NMCOGetMyStatus",
+      "NMCOBlockUser",
+      "NMCOChangeMyInfo",
+      "NMCOCreateChatSession",
+      "NMCOConfirmAddFriend",
+      "NMGSGetInviteCandidateList"
+    ],
+    "all_present_in_nmco3_exports": true,
+    "missing_from_exports": [],
+    "exports_not_imported_by_ca": [
+      "NMCOAcceptSession",
+      "NMCOAddNewCategory",
+      "NMCOAddToMyGame",
+      "NMCOChangeCategoryName",
+      "NMCOChangeUserAlias",
+      "NMCOCheckPwd",
+      "NMCOCreateChatRoom",
+      "NMCOCreateFileUploadSession",
+      "NMCOCreateMultiChatSession",
+      "NMCOCreateWBSession",
+      "NMCODeleteCategory",
+      "NMCODeleteFindUserResult",
+      "NMCODeleteFromMyGame",
+      "NMCODeletePatcher",
+      "NMCODownloadAvatarImage",
+      "NMCODownloadBannerImage",
+      "NMCODownloadPatcher",
+      "NMCOExecuteLauncher",
+      "NMCOExecutePatcher",
+      "NMCOExecutePatcher2",
+      "NMCOFindUser",
+      "NMCOGetAndSetSADomain",
+      "NMCOGetAvatarFileName",
+      "NMCOGetAvatarFullImage",
+      "NMCOGetAvatarHeadImage",
+      "NMCOGetAvatarIconImage",
+      "NMCOGetAvatarPath",
+      "NMCOGetBannerFileName",
+      "NMCOGetBlackList",
+      "NMCOGetCommonPath",
+      "NMCOGetConfig",
+      "NMCOGetDllSessionVal",
+      "NMCOGetDllVersion",
+      "NMCOGetDomain",
+      "NMCOGetFindUserResult",
+      "NMCOGetGameGroupList",
+      "NMCOGetLoginDirectURL",
+      "NMCOGetLoginDirectURL2",
+      "NMCOGetMessengerPath",
+      "NMCOGetMyAge",
+      "NMCOGetMyAreaCode",
+      "NMCOGetMyAvatarInfo",
+      "NMCOGetMyBirthDay",
+      "NMCOGetMyClubList",
+      "NMCOGetMyEmotion",
+      "NMCOGetMyGameList",
+      "NMCOGetMyGameListSize",
+      "NMCOGetMyIdCode",
+      "NMCOGetMyLoginId",
+      "NMCOGetMyMaskInfo",
+      "NMCOGetMyNickName",
+      "NMCOGetMyOID",
+      "NMCOGetMyRealName",
+      "NMCOGetMySchoolCode",
+      "NMCOGetMySessionKey",
+      "NMCOGetMySex",
+      "NMCOGetNMCOSrvVersion",
+      "NMCOGetNoteBox",
+      "NMCOGetRecommendGameList",
+      "NMCOGetRequestSessionMessage",
+      "NMCOGetServerIndex",
+      "NMCOGetServerMessage2",
+      "NMCOGetSessionVal",
+      "NMCOGetURL",
+      "NMCOGetURL2",
+      "NMCOGetUnreadMailCount",
+      "NMCOGetUnreadNoteCount",
+      "NMCOGetUserInfo",
+      "NMCOInit",
+      "NMCOIsStandAloneMode",
+      "NMCOJoinChatRoom",
+      "NMCOLogout2",
+      "NMCOMoveMyGameItem",
+      "NMCOMoveUserCategory",
+      "NMCOOpenDlg",
+      "NMCOPatchConMsg",
+      "NMCOPatchNMCOSrv",
+      "NMCOProcessNote",
+      "NMCOReInstallConMsg",
+      "NMCOResetCallbackMessage",
+      "NMCOSendAccuseMsg",
+      "NMCOSendNoteExMsg",
+      "NMCOSendNoteMsg",
+      "NMCOSendRefreshMessage",
+      "NMCOSendStartStandAloneMsg",
+      "NMCOSetConfig",
+      "NMCOSetDllSessionVal",
+      "NMCOSetSessionVal",
+      "NMCOSetStealthMode",
+      "NMCOSetUnreadMailCount",
+      "NMCOSetUserToBlackList",
+      "NMCOStartStandAloneMessenger",
+      "NMCRBanUser",
+      "NMCRChangeRoomInfo",
+      "NMCRClose",
+      "NMCRGetChatMessage",
+      "NMCRGetChatRoomInfo",
+      "NMCRGetMemberList",
+      "NMCRGetMyInfo",
+      "NMCRHasWnd",
+      "NMCRInviteUser",
+      "NMCRRegisterCallbackMsg",
+      "NMCRReleasePtr",
+      "NMCRSendChatMessage",
+      "NMFSCancelDownloadFile",
+      "NMFSCancelUploadFile",
+      "NMFSGetDownloadDir",
+      "NMFSGetDownloadFileEvents",
+      "NMFSGetFile",
+      "NMFSGetUploadFileEvents",
+      "NMFSRemoveDownloadFile",
+      "NMFSRemoveUploadFile",
+      "NMFSSendFile",
+      "NMFSSendFileAgain",
+      "NMFSSetDownloadDir",
+      "NMGSGetSessionInfo",
+      "NMWSGetAssocSerialKey",
+      "NMWSGetWhiteBoardMsg",
+      "NMWSSendWhiteBoardMsg"
+    ]
+  }
+}

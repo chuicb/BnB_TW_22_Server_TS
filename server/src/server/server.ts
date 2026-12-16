@@ -45,6 +45,7 @@ export async function startServer(config: Config): Promise<RunningServer> {
     rooms: new RoomManager(),
     sessions: new Map(),
     channelTypeByAccount: new Map(),
+    extra: new Map(),
   };
 
   const tcp = Bun.listen<Session>({

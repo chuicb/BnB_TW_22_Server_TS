@@ -215,3 +215,68 @@ Format: id — where — assumption — basis — risk — how to verify/fix.
   Bun 1.4.5 **is** available and pinned as a devDependency
   (`./node_modules/.bin/bun` = 1.4.5) with `packageManager: bun@1.4.5`;
   the VM's system bun is 1.4.4. Code runs and typechecks on both.
+
+## Full implementation pass (2026-12-16)
+
+All 184 client->server registry rows (181 distinct opcodes) now have a
+dedicated handler: core (handlers.ts) + game (handlers-game.ts, 47) +
+shop (handlers-shop.ts, 51) + social (handlers-social.ts, 48) + system
+(handlers-system.ts, 16), dispatched module-first with fall-through.
+Server->client: 114 distinct recv opcodes are emitted by some code path
+(static scan); the remaining recv opcodes are server pushes with no
+proved trigger in the implemented flows, nmco3-boundary traffic, or
+dead/conditional variants. UDP: relay forwards all 5 send_udp opcodes
+verbatim (payload-preserving), peer address assignment remains A-UDP-RELAY.
+
+Module assumptions are recorded in-code at the point of use and are part
+of this log by reference:
+- A-GAME-* (handlers-game.ts header): map provider default 15x13/40px,
+  coordinate convention, fuse/water/trap/chain/stat constants, spawn
+  138/165 values, ack timeout, bomb spawn/type/reject, result 148/167
+  values, timebomb target selection, NACK resync choices, NPC/sync/
+  queued forwarding semantics, stageclear/rematch rules.
+- A-SHOP-* (handlers-shop.ts + shop-db.ts headers): seed catalog and
+  starting balances, currency mapping, inventory key, table adler
+  variant, opcode 68 dispatch, error-code mappings (199/204/market
+  i16), coupon codes, market bank flow, gacha/basket rules, exchange
+  echo, character index handling. Three tables are now generated from
+  DB seed content (not empty); real table contents pending client-file
+  evidence (see bnb-reverse docs/08).
+- A-SOCIAL-* (handlers-social.ts SOCIAL_ASSUMPTIONS export, 25 entries):
+  register/check-id/change-password result codes, Taiwan register
+  layout tolerance, already-login/ban interception, user-list page
+  size and entry mapping, invite/kick/ban-vote codes, whisper/SMS/
+  couple/guild-emblem pairings, nmco3 boundary stubs (friend/session/
+  guild management/report have no main-socket implementation).
+- A-SYS-* (handlers-system.ts header): crash-dump pull opt-in, ping
+  echo field, permission/quest/event/usermap reply values, resync and
+  lobby-sync no-reply choices, feature-flag mismatch tolerance.
+
+Resolved by this pass: A-TABLES (empty blobs -> DB-generated tables;
+content still seed-minimal), A-USERPAGE (real user entries), A-BOMBER-ECHO
+(variant-aware 113->144 transform), A-TIMEBOMB (full subtype state
+machine), A-SPAWN138/A-TIMING135 (spawn 165 coordinates + timing from
+simulation; 138 values still zero-filled).
+
+
+## Client-file evidence (2026-12-16, static only, user-approved)
+
+- RESOLVED (source identification): stringtable (recv 200) real source is the
+  client cache `stringtable.ini` (SmartStream, 114 entries, ids 1-115 minus
+  50, Big5). Server keeps a minimal seed; full text is copyrighted game data
+  and is not copied into this repo. Regeneration path: parse that cache with
+  `bnb-reverse/scripts/parse_client_files.py` shape and load id->string rows.
+- STILL MISSING: `fxstock.ini` / `packagemap.ini` are not in the client repo
+  root (verified via GitHub API listing) nor inside any pack index
+  (Fx/CharTE/EmoTE .idx fully parsed). fxstock/packagemap contents remain
+  seed-minimal until a cache sample exists.
+- RESOLVED: `.idx` format + entry mask decryption verified against real
+  files; entries are contiguous in `.idd` (no alignment gaps). `XML/init`
+  plaintext proves nation "taiwan" + couple/quest enabled locally.
+  `Attr/ItemAttr` is a client-local attribute table, not fxstock.
+  `ClientData/ClientString` is a Korean XML string dataset, unrelated.
+- RESOLVED (boundary): nmco3.dll has no socket of its own; friend/1:1 chat
+  session/GS invite/NM block live behind IPC to an external Nexon Messenger
+  process, so the main socket cannot implement them. Report (accuse) is not
+  imported by this CA.exe build; guild has no nmco3 export. Details:
+  `bnb-reverse/docs/09-nmco3-static-analysis.md`.

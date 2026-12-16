@@ -2,36 +2,58 @@
 // Layouts follow ~/workspace/bnb-reverse/docs/families/01..03. Every place
 // where semantics are inferred/blocked uses a minimal legal value and is
 // recorded in ASSUMPTIONS.md with an A-* id referenced in comments.
-import type { Config } from "../config.ts";
-import type { Db, Character } from "../db/database.ts";
-import { Room, RoomManager, type Occupant } from "../game/rooms.ts";
+import type { Character } from "../db/database.ts";
+import { Room, type Occupant } from "../game/rooms.ts";
 import { log } from "../log.ts";
 import { PacketReader, PacketWriter } from "../protocol/codec.ts";
 import { lookupClientOpcode } from "../protocol/registry.ts";
 import { emptyTableBlob, SmartStreamWriter } from "../protocol/smartstream.ts";
 import { featureEnabled, strategyForChannelType } from "../profile.ts";
 import type { Session } from "./session.ts";
+import {
+  broadcastLobby,
+  broadcastRoom,
+  readerFor,
+  roomOf,
+  type Context,
+} from "./context.ts";
 
-export interface Context {
-  config: Config;
-  db: Db;
-  rooms: RoomManager;
-  sessions: Map<number, Session>;
-  /** Selected channel type per account, carried across the recv 7
-   *  redirect reconnect (send 5 and send 6 are different connections;
-   *  the client keeps its selected-channel record locally). */
-  channelTypeByAccount: Map<number, number>;
-}
+export type { Context } from "./context.ts";
+import type { ModuleHandler } from "./context.ts";
+import { GAME_OPCODES, handleGame } from "./handlers-game.ts";
+import { SHOP_OPCODES, handleShop } from "./handlers-shop.ts";
+import { SOCIAL_OPCODES, handleSocial } from "./handlers-social.ts";
+import { SYSTEM_OPCODES, handleSystem, recordUnknownOpcode } from "./handlers-system.ts";
+
+/** Feature modules, in dispatch priority order. A module opcode wins over
+ *  the core switch below (modules own the full implementation of e.g.
+ *  113/129/130 game sync, 276/278/281 tables, 64 user list). */
+const MODULES: { opcodes: ReadonlySet<number>; handle: ModuleHandler }[] = [
+  { opcodes: new Set(GAME_OPCODES), handle: handleGame },
+  { opcodes: new Set(SHOP_OPCODES), handle: handleShop },
+  { opcodes: new Set(SOCIAL_OPCODES), handle: handleSocial },
+  { opcodes: new Set(SYSTEM_OPCODES), handle: handleSystem },
+];
+
+/** All client->server opcodes with a dedicated handler (core + modules). */
+export const CORE_OPCODES: readonly number[] = [
+  0, 2, 5, 6, 9, 11, 13, 14, 16, 22, 31, 64, 67, 75, 76, 77, 79, 80, 81,
+  83, 84, 86, 87, 88, 89, 90, 93, 98, 113, 129, 130, 146, 149, 276, 278,
+  281,
+];
+export const IMPLEMENTED_C2S_OPCODES: ReadonlySet<number> = new Set([
+  ...CORE_OPCODES,
+  ...GAME_OPCODES,
+  ...SHOP_OPCODES,
+  ...SOCIAL_OPCODES,
+  ...SYSTEM_OPCODES,
+]);
 
 const ENC_KEY_ACCOUNT = 0x11223344;
 const ENC_KEY_PASSWORD = 0x44332211;
 const ENC_KEY_ALT = 0xaabbccdd;
 
-function reader(payload: Uint8Array): PacketReader {
-  const r = new PacketReader(payload, 2);
-  r.u16(); // opcode, already dispatched
-  return r;
-}
+const reader = readerFor;
 
 function ipv4ToU32(ip: string): number {
   const parts = ip.split(".").map((p) => Number.parseInt(p, 10) & 0xff);
@@ -90,29 +112,6 @@ function sendRoomDelta85(target: Session, room: Room): void {
   target.sendGame(85, (w) => {
     w.u16(room.listIndex).u32(room.sessionId).u8(0x04).u8(room.currentPlayers);
   });
-}
-
-function broadcastRoom(
-  ctx: Context,
-  room: Room,
-  opcode: number,
-  fill?: (w: PacketWriter) => void,
-  exceptSessionId?: number,
-): void {
-  for (const { occupant } of room.occupants()) {
-    if (occupant.sessionId === exceptSessionId) continue;
-    ctx.sessions.get(occupant.sessionId)?.sendGame(opcode, fill);
-  }
-}
-
-function broadcastLobby(ctx: Context, opcode: number, fill?: (w: PacketWriter) => void): void {
-  for (const s of ctx.sessions.values()) {
-    if (s.stage === "lobby" || s.stage === "channel") s.sendGame(opcode, fill);
-  }
-}
-
-function roomOf(ctx: Context, session: Session): Room | undefined {
-  return session.roomId === null ? undefined : ctx.rooms.get(session.roomId);
 }
 
 function bindCharacter(ctx: Context, session: Session, accountId: number): Character {
@@ -368,6 +367,12 @@ export async function handlePacket(
   payload: Uint8Array,
 ): Promise<void> {
   const r = reader(payload);
+  for (const mod of MODULES) {
+    if (!mod.opcodes.has(opcode)) continue;
+    // Fresh reader per module attempt so a fall-through module cannot
+    // leave the cursor mid-packet for the core switch.
+    if (await mod.handle(ctx, session, opcode, reader(payload), payload)) return;
+  }
   switch (opcode) {
     case 2: // login_request
     case 31: {
@@ -761,6 +766,7 @@ export async function handlePacket(
     }
     default: {
       const entry = lookupClientOpcode(opcode);
+      recordUnknownOpcode(ctx, session, opcode, payload.length);
       log.info("unimplemented opcode ignored", {
         session: session.id,
         opcode,
