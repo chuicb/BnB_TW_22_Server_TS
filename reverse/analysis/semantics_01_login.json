@@ -1,0 +1,3292 @@
+[
+ {
+  "direction": "send",
+  "opcode": 0,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "cache_version_sync_request",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "fxdynimg_cache_version_or_adler",
+    "confidence": "proved",
+    "evidence": "0x005A1E40 L375890 dword_92AAF8[2]; set by Connect u32 0x005D86DD L426169-426170 / cache load 0x0049E167 L141963-141974"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "csysstr_cache_adler",
+    "confidence": "inferred",
+    "evidence": "0x005A1E40 L375891 *(dword_929D68+88); CStringMan csysstr.ssd ctor L419180-419194"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "multisvr_cache_adler",
+    "confidence": "proved",
+    "evidence": "0x005A1E40 L375892 *(dword_92D9EC+108); multisvr adler field +27 set L425600s/5D782C"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "curse_filter_cache_adler",
+    "confidence": "inferred",
+    "evidence": "0x005A1E40 L375893-375894 sub_5C8224(dword_974D94)=CCurseFilter+17 (0x005C8224 L411500)"
+   },
+   {
+    "index": 4,
+    "type": "u32?",
+    "name": "multisvrn_cache_adler_conditional_region_flag4",
+    "confidence": "proved",
+    "evidence": "0x005A1E40 L375895-375896 only if sub_5CDBF2(4); *(dword_92D9EC+112)=+28 multisvrn adler L425631-425638"
+   }
+  ],
+  "pairing": "recv 189 -> recv 2 -> setDegree(3) -> recv 1 -> recv 53 (synchronous, 0x005A1E40 L375900-375924)",
+  "evidence_refs": [
+   "0x005A1E40 L375877-375941",
+   "caller 0x005A2B4F L376556 ErrCannotLogin/ErrLoginNoReply"
+  ],
+  "open_questions": [
+   "csysstr/curse adler exact field offset naming inferred from object layout, not a named getter"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 2,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "login_request",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "player_count_1_or_2",
+    "confidence": "proved",
+    "evidence": "0x005D8BD8 L426381-426386 sub_5D949D count==1||2"
+   },
+   {
+    "index": 1,
+    "type": "u32+bytes[]?",
+    "name": "per_player_credential_blob_len_and_bytes_region_flag2",
+    "confidence": "inferred",
+    "evidence": "0x005D8BD8 L426392-426397 sub_5CDBD9(2) branch: sub_5D94C0 len + sub_5D94A5 ptr"
+   },
+   {
+    "index": 2,
+    "type": "enc_string[]?",
+    "name": "per_player_account_id_key_0x11223344",
+    "confidence": "proved",
+    "evidence": "0x005D8BD8 L426402-426405 sub_5D92C8 id getter 0x005D92C8 L426690; key 287454020"
+   },
+   {
+    "index": 3,
+    "type": "enc_string[]?",
+    "name": "per_player_password_key_0x44332211",
+    "confidence": "proved",
+    "evidence": "0x005D8BD8 L426408-426421 sub_5D9515 password getter L426872; a4!=0 substitutes literal at L426410"
+   },
+   {
+    "index": 4,
+    "type": "string+u8[]?",
+    "name": "per_player_second_password_6digit_and_flag_region_flag4",
+    "confidence": "inferred",
+    "evidence": "0x005D8BD8 L426426-426433 sub_5CDBD9(4): sprintf %06d sub_5D9752 + byte at account+1108+4*i"
+   },
+   {
+    "index": 5,
+    "type": "bytes[16]",
+    "name": "machine_or_session_token_16",
+    "confidence": "unknown",
+    "evidence": "0x005D8BD8 L426443 caller 0x005AA4C3 L383628 sub_65C2F0(dword_974C50); zero-filled variant 0x005D8E66 L426475-426476"
+   },
+   {
+    "index": 6,
+    "type": "u32",
+    "name": "login_token_or_checksum",
+    "confidence": "unknown",
+    "evidence": "0x005D8BD8 L426444 a3; caller 0x005AA4C3 L383629 sub_65C510()"
+   }
+  ],
+  "pairing": "Connect recv u8=0 version reply precedes (separate socket phase); then recv 4 login result (inferred pairing by stage flow)",
+  "evidence_refs": [
+   "0x005D8BD8 L426350-426450",
+   "0x005AA4C3 L383621-383633",
+   "guard facade+20==-1 L426378"
+  ],
+  "open_questions": [
+   "bytes[16]/u32 producer sub_65C2F0/sub_65C510 semantics unknown (static ceiling: no strings/RTTI at producer)"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 3,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "check_account_id_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "account_id",
+    "confidence": "inferred",
+    "evidence": "0x00496AA6 L135966-135968 / 0x00498367 L137117-137120; ErrWrongId/NotValidID2 validation L135939/L137036"
+   },
+   {
+    "index": 1,
+    "type": "u8?",
+    "name": "check_mode_or_player_index_variant_only",
+    "confidence": "unknown",
+    "evidence": "0x00496AA6 L135969 second site omits it L137120"
+   }
+  ],
+  "pairing": "recv 5 (login) / recv 44 (china) id-check result (inferred: same ErrAlreadyId/ErrIdOk strings)",
+  "evidence_refs": [
+   "0x00496AA6 L135876-136014",
+   "0x00498367 L136992-137132"
+  ],
+  "open_questions": [
+   "u8 variant meaning; exact pairing not proved by code reference"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 4,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "register_account_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "player_count_or_registration_mode_0_1_2",
+    "confidence": "inferred",
+    "evidence": "0x00496D15 L136098/L136129/L136138/L136153/L136162 branches on this+5144/+5148"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "account_id_player1",
+    "confidence": "inferred",
+    "evidence": "0x00496D15 L136100 edit this+172; DescID L136062"
+   },
+   {
+    "index": 2,
+    "type": "string?",
+    "name": "existing_account_id_region_flag4",
+    "confidence": "inferred",
+    "evidence": "0x00496D15 L136101-136104 sub_5D92C8(0/1) only sub_5CDBF2(4) branch"
+   },
+   {
+    "index": 3,
+    "type": "u8?",
+    "name": "id_type_is_4_flag",
+    "confidence": "unknown",
+    "evidence": "0x00496D15 L136107-136108 *(this+1716)==4"
+   },
+   {
+    "index": 4,
+    "type": "string?",
+    "name": "password_or_second_id_player2",
+    "confidence": "inferred",
+    "evidence": "0x00496D15 L136110 edit this+2028, only count=2 branch"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "tail_flag_is_4",
+    "confidence": "unknown",
+    "evidence": "0x00496D15 L136118-136121"
+   },
+   {
+    "index": 6,
+    "type": "string[]",
+    "name": "registration_fields_variant_china_5_strings",
+    "confidence": "unknown",
+    "evidence": "0x004985CD L137249-137259 five strings incl this+1156; NotValidPassword L137270"
+   },
+   {
+    "index": 7,
+    "type": "u8",
+    "name": "tail_flag_variant_china",
+    "confidence": "unknown",
+    "evidence": "0x004985CD L137261"
+   }
+  ],
+  "pairing": "recv 6 (login) / recv 45-46 (china) registration result (inferred)",
+  "evidence_refs": [
+   "0x00496D15 L136015-136206",
+   "0x004985CD L137133-137302"
+  ],
+  "open_questions": [
+   "two site layouts differ (region/dialog variants); field-by-field UI labels not recoverable statically"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 5,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "select_channel_request",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "channel_type",
+    "confidence": "proved",
+    "evidence": "0x0056AF39 L324963-324966 sub_44525F channel record; CSelectServerStage UI L325895"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "channel_index_within_type",
+    "confidence": "proved",
+    "evidence": "0x0056AF39 L324967-324968 sub_5D40F5(dword_92E6EC,a2) count of same type before a2 0x005D40F5 L422436"
+   },
+   {
+    "index": 2,
+    "type": "u16?",
+    "name": "second_player_value_conditional_feature6",
+    "confidence": "inferred",
+    "evidence": "0x0056AF39 L324969-324980 sub_5CEA88(6); sub_5D9EB1 or 0"
+   }
+  ],
+  "pairing": "recv 7 channel connect result (proved state: this+5163=1 waiting L324960, recv7 checks ==1 L325056)",
+  "evidence_refs": [
+   "0x0056AF39 L324900-325014",
+   "recv 0x0056C0C8 L325014-325322"
+  ],
+  "open_questions": [
+   "u16 conditional field meaning"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 6,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "enter_channel_login_credential_replay",
+  "name_confidence": "proved",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "player_count",
+    "confidence": "proved",
+    "evidence": "0x005D8879 L426213-426216 / 0x005D893D L426248-426251 / 0x005D8A3F L426288-426291 / lobby 0x004C55BA L178037-178040"
+   },
+   {
+    "index": 1,
+    "type": "string[]",
+    "name": "per_player_account_id_plain",
+    "confidence": "proved",
+    "evidence": "sub_5D92C8 id getter; L426222/L426257/L426297/L178048"
+   },
+   {
+    "index": 2,
+    "type": "u32[]",
+    "name": "per_player_account_numeric_id",
+    "confidence": "inferred",
+    "evidence": "sub_5D92A8 = account+95+i L426677; set from recv4 success L320909-320910"
+   },
+   {
+    "index": 3,
+    "type": "u32[]?",
+    "name": "per_player_second_numeric_id_variant_selectserver",
+    "confidence": "unknown",
+    "evidence": "0x005D893D L426262-426263 sub_5D92F2=account+97+i, set recv4 L320920-320921"
+   },
+   {
+    "index": 4,
+    "type": "u8?",
+    "name": "facade_flag_or_arg_variant",
+    "confidence": "unknown",
+    "evidence": "0x005D893D L426265 *(facade+8) then cleared L426269; 0x005D8A3F L426303 a2 (chat/lobby callers L161974/L165303)"
+   },
+   {
+    "index": 5,
+    "type": "u32?",
+    "name": "arg_a2_variant_selectserver",
+    "confidence": "unknown",
+    "evidence": "0x005D893D L426266 caller recv7 L325281 *(dword_92AAEC+888)"
+   },
+   {
+    "index": 6,
+    "type": "u32?",
+    "name": "arg_a3_variant_selectserver",
+    "confidence": "unknown",
+    "evidence": "0x005D893D L426267 caller recv7 L325281 *(dword_92AAEC+892)"
+   }
+  ],
+  "pairing": "sent after reconnect to channel server (recv7 success L325277-325281; lobby channel move 0x004C55BA L178031-178057); reply recv 16 inferred",
+  "evidence_refs": [
+   "0x005D8879/893D/8A3F L426199-426308",
+   "0x004C55BA L177934-178071"
+  ],
+  "open_questions": [
+   "three layout variants by caller; server must accept all; tail fields unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 7,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "crash_report_text",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "crash_info_or_log_file_contents",
+    "confidence": "proved",
+    "evidence": "0x005A885A L381941-381954 CA_Crash_info.nfo; 0x005D090B L419565-419578 Crash_CA.dmp.log"
+   }
+  ],
+  "pairing": "none observed (fire-and-forget)",
+  "evidence_refs": [
+   "0x005A885A L381927-381961",
+   "0x005D090B L419552-419585"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "send",
+  "opcode": 8,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "crash_dump_upload_chunk",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "chunk_kind_1_data_0_end_or_header",
+    "confidence": "inferred",
+    "evidence": "0x005D06FA L419484 =1 with bytes; 0x005D137C L420068 =0 without"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "byte_count_or_file_size",
+    "confidence": "proved",
+    "evidence": "0x005D06FA L419485 NumberOfBytesRead; 0x005D137C L420069"
+   },
+   {
+    "index": 2,
+    "type": "bytes[]?",
+    "name": "dump_bytes",
+    "confidence": "proved",
+    "evidence": "0x005D06FA L419486 Crash_CA.dmp L419469"
+   }
+  ],
+  "pairing": "recv 9 u32 offset request inferred (0x004B8D42 L166316-166322 calls sub_5D06FA(offset))",
+  "evidence_refs": [
+   "0x005D06FA L419453-419500",
+   "0x005D137C L420042-420075"
+  ],
+  "open_questions": [
+   "exact chunk protocol state machine"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 9,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "channel_cache_version_report",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "channel2_cache_adler",
+    "confidence": "proved",
+    "evidence": "sub_5D3C81(dword_92E6E8)=CChannelCache+12035 adler L422173-422177, set L422161; sites L167037-167041/L318592/L320997/L390868"
+   }
+  ],
+  "pairing": "recv 10 channel list update or recv 76 adler-match confirm (inferred pairing; both consume same adler)",
+  "evidence_refs": [
+   "0x004B94A6 L167025-167058",
+   "0x00566E08 L320995-321001 after login success"
+  ],
+  "open_questions": [
+   "which recv is the direct reply in each flow"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 10,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "disconnect_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string?",
+    "name": "account_id_or_reason_variant",
+    "confidence": "unknown",
+    "evidence": "0x00563721 L318383-318392 loop string; 0x005B2878 L391084-391092 string; 0x00567400 L321320-321322 no fields after ReqDisconn dialog"
+   }
+  ],
+  "pairing": "none observed; sent when user confirms disconnect of already-logged-in account (recv4 result=2)",
+  "evidence_refs": [
+   "0x00567400 L321318-321354 ReqDisconn",
+   "0x00563721 L318352-318403"
+  ],
+  "open_questions": [
+   "variant layouts (0 or 1+ strings)"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 11,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "login_request_gi_variant",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "enc_string",
+    "name": "gi_prefixed_credential_key_0x11223344",
+    "confidence": "inferred",
+    "evidence": "0x005D85A0 L426081-426116 builds 'GI='+a2 string L426088-426112"
+   },
+   {
+    "index": 1,
+    "type": "enc_string",
+    "name": "account_string_key_0xAABBCCDD",
+    "confidence": "inferred",
+    "evidence": "0x005D85A0 L426117 key -1430532899=0xAABBCCDD"
+   },
+   {
+    "index": 2,
+    "type": "bytes[16]",
+    "name": "machine_or_session_token_16",
+    "confidence": "unknown",
+    "evidence": "0x005D85A0 L426118 a3 from sub_65C2F0 L383646-383650"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "login_token_or_checksum",
+    "confidence": "unknown",
+    "evidence": "0x005D85A0 L426119 a4=sub_65C510 L383647"
+   }
+  ],
+  "pairing": "alternative to send 2 when player_count==1 (0x005AA522 L383638-383652); then Connect recv0 / recv4 inferred",
+  "evidence_refs": [
+   "0x005D85A0 L426065-426129"
+  ],
+  "open_questions": [
+   "GI= prefix purpose; token semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 12,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "system_info_report",
+  "name_confidence": "proved",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "collection_success_1_or_0",
+    "confidence": "proved",
+    "evidence": "0x004C667A L178882 =1 success branch / L178893 =0 failure, CUserSystemInfoCollector L178850"
+   },
+   {
+    "index": 1,
+    "type": "string?",
+    "name": "system_info_field_1",
+    "confidence": "unknown",
+    "evidence": "0x004C667A L178883 sub_707D40 output"
+   },
+   {
+    "index": 2,
+    "type": "string?",
+    "name": "system_info_field_2",
+    "confidence": "unknown",
+    "evidence": "0x004C667A L178884 sub_707B00 output"
+   },
+   {
+    "index": 3,
+    "type": "string?",
+    "name": "system_info_field_3",
+    "confidence": "unknown",
+    "evidence": "0x004C667A L178885 sub_707BB0 output"
+   },
+   {
+    "index": 4,
+    "type": "string?",
+    "name": "system_info_field_4",
+    "confidence": "unknown",
+    "evidence": "0x004C667A L178886 sub_707CC0 output"
+   },
+   {
+    "index": 5,
+    "type": "string?",
+    "name": "system_info_field_5",
+    "confidence": "unknown",
+    "evidence": "0x004C667A L178887 sub_66A190 output"
+   },
+   {
+    "index": 6,
+    "type": "u32?",
+    "name": "hash_of_concatenated_fields",
+    "confidence": "inferred",
+    "evidence": "0x004C667A L178877-178888 sprintf %s%s%s%s%s then sub_4A0462"
+   },
+   {
+    "index": 7,
+    "type": "u32?",
+    "name": "collection_elapsed_ms",
+    "confidence": "proved",
+    "evidence": "0x004C667A L178864/L178873 timeGetTime diff"
+   }
+  ],
+  "pairing": "none observed",
+  "evidence_refs": [
+   "0x004C667A L178821-178914"
+  ],
+  "open_questions": [
+   "collector field identities (sub_707xxx no strings)"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 13,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "lobby_refresh_or_enter_signal",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown; no-field signal proved at both sites (payload=opcode only)",
+  "evidence_refs": [
+   "0x004BF661 L172734-172749 CLobbyStageGuild",
+   "0x004C1944 L174675-174691 CLobbyStage"
+  ],
+  "open_questions": [
+   "purpose: callers are stage methods with no strings; cross-family lobby"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 14,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "ping_time_sync_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "client_time_get_time_ms",
+    "confidence": "proved",
+    "evidence": "0x005AA9CC L383929-383933 Time=timeGetTime()"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "previous_rtt_or_state_value",
+    "confidence": "unknown",
+    "evidence": "0x005AA9CC L383930 *(dword_974D8C+24)"
+   }
+  ],
+  "pairing": "recv 18 time sync (inferred: recv18 computes RTT from echoed time 0x005AA025 L383232-383256)",
+  "evidence_refs": [
+   "0x005AA9CC L383919-383949"
+  ],
+  "open_questions": [
+   "second field; note packet also queued via sub_5AA68F L383938 when stage==14"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 16,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "chat_message_cross_family",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "chat_text",
+    "confidence": "inferred",
+    "evidence": "0x004AD598 L156702-156704 chat command parser CantChat30Sec/DenyAllChatOn; reset variant 0x004A3E36 L148054-148056 same string as send72"
+   }
+  ],
+  "pairing": "recv 16 is unrelated login-init (same number, different direction); chat reply cross-family",
+  "evidence_refs": [
+   "0x004AD598 L156315-156782"
+  ],
+  "open_questions": [
+   "cross-family: chat; included only as small-group completeness"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 20,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "whisper_chat_cross_family",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "target_or_sender_name",
+    "confidence": "inferred",
+    "evidence": "0x004AD598 L156522-156524 this+1959"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "chat_text",
+    "confidence": "inferred",
+    "evidence": "0x004AD598 L156525"
+   }
+  ],
+  "pairing": "cross-family chat",
+  "evidence_refs": [
+   "0x004AD598 L156315-156782"
+  ],
+  "open_questions": [
+   "cross-family"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 21,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "invite_user_cross_family",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "invite_kind_or_stage",
+    "confidence": "unknown",
+    "evidence": "sites L163028/L195584/L310627/L442192"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "inviter_numeric_id",
+    "confidence": "inferred",
+    "evidence": "j[92] L163029 etc"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "invitee_name",
+    "confidence": "inferred",
+    "evidence": "InviteUser/CantInviteSelf strings L163025 sites"
+   },
+   {
+    "index": 3,
+    "type": "u8?",
+    "name": "variant_flag_1_or_0",
+    "confidence": "unknown",
+    "evidence": "L163031=1 chatting, L310630=0 exchange, omitted elsewhere"
+   }
+  ],
+  "pairing": "cross-family invite",
+  "evidence_refs": [
+   "docs/03 opcode21 sites"
+  ],
+  "open_questions": [
+   "cross-family"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 22,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "chat_channel_message_cross_family",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "chat_channel_or_mode",
+    "confidence": "inferred",
+    "evidence": "7 sites L74794/L161051/L162137/L189953/L194442/L214557/L216264"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "chat_text",
+    "confidence": "inferred",
+    "evidence": "same sites"
+   }
+  ],
+  "pairing": "recv 22 is channel-losing alert, not chat echo (direction differs)",
+  "evidence_refs": [
+   "docs/03 opcode22 sites"
+  ],
+  "open_questions": [
+   "cross-family"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 27,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "unknown_u32_u16_via_secondary_socket",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "arg_a1",
+    "confidence": "unknown",
+    "evidence": "0x0059A700 L368617-368619"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "arg_a2",
+    "confidence": "unknown",
+    "evidence": "0x0059A700 L368620"
+   }
+  ],
+  "pairing": "unknown; sent via *(dword_929D6C+96) vtable+64 not main facade L368621-368626",
+  "evidence_refs": [
+   "0x0059A700 L368610-368632"
+  ],
+  "open_questions": [
+   "callers of sub_59A700 not in export xref set checked; purpose unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 28,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "unknown_u32_u16",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "arg_a1",
+    "confidence": "unknown",
+    "evidence": "0x0059B5A2 L369636-369638"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "arg_a2",
+    "confidence": "unknown",
+    "evidence": "0x0059B5A2 L369639"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "0x0059B5A2 L369630-369644"
+  ],
+  "open_questions": [
+   "purpose unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 29,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "unknown_three_strings",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "field_1",
+    "confidence": "unknown",
+    "evidence": "0x0046BABD L101522-101525"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "field_2",
+    "confidence": "unknown",
+    "evidence": "0x0046BABD L101536"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "field_3",
+    "confidence": "unknown",
+    "evidence": "0x0046BABD L101545"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "0x0046BABD L101508-101555"
+  ],
+  "open_questions": [
+   "no strings in caller; purpose unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 31,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "login_credentials_replay_variant",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "player_count_1_or_2",
+    "confidence": "proved",
+    "evidence": "0x005D8494 L426036-426043"
+   },
+   {
+    "index": 1,
+    "type": "enc_string[]",
+    "name": "per_player_account_id_key_0x11223344",
+    "confidence": "proved",
+    "evidence": "0x005D8494 L426046-426049 sub_5D92C8"
+   },
+   {
+    "index": 2,
+    "type": "enc_string[]",
+    "name": "per_player_password_key_0x44332211",
+    "confidence": "proved",
+    "evidence": "0x005D8494 L426052-426055 sub_5D9515"
+   }
+  ],
+  "pairing": "no caller in export (dead or vtable-only); pairing unknown",
+  "evidence_refs": [
+   "0x005D8494 L426021-426063"
+  ],
+  "open_questions": [
+   "when used vs send2/send6"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 32,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "china_account_list_reply_cross_family",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "count_or_mode",
+    "confidence": "unknown",
+    "evidence": "0x0055FB0B L314890-314892; built inside recv41 handler"
+   },
+   {
+    "index": 1,
+    "type": "string[]?",
+    "name": "per_entry_string_1",
+    "confidence": "unknown",
+    "evidence": "0x0055FB0B L314903 loop"
+   },
+   {
+    "index": 2,
+    "type": "string[]?",
+    "name": "per_entry_string_2",
+    "confidence": "unknown",
+    "evidence": "0x0055FB0B L314910 loop"
+   },
+   {
+    "index": 3,
+    "type": "u8[]?",
+    "name": "per_entry_type_from_recv41",
+    "confidence": "inferred",
+    "evidence": "0x0055FB0B L314862/L314914 echoes recv41 u8 array"
+   },
+   {
+    "index": 4,
+    "type": "u32[]?",
+    "name": "per_entry_value_from_recv41",
+    "confidence": "inferred",
+    "evidence": "0x0055FB0B L314863/L314915 echoes recv41 u32 array"
+   }
+  ],
+  "pairing": "reply to recv 41 (proved construction inside its handler 0x0055FB0B)",
+  "evidence_refs": [
+   "0x0055FB0B L314832-314927"
+  ],
+  "open_questions": [
+   "entry semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 33,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "china_login_or_register_variant",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "mode_from_recv42",
+    "confidence": "inferred",
+    "evidence": "0x00561394 L316259/L316312 echoes recv42 first u8"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "sub_mode",
+    "confidence": "unknown",
+    "evidence": "0x00561394 L316314"
+   },
+   {
+    "index": 2,
+    "type": "enc_string[]?",
+    "name": "account_id_key_0x11223344_loop",
+    "confidence": "inferred",
+    "evidence": "0x00561394 L316323"
+   },
+   {
+    "index": 3,
+    "type": "enc_string[]?",
+    "name": "password_key_0x44332211_loop",
+    "confidence": "inferred",
+    "evidence": "0x00561394 L316329"
+   },
+   {
+    "index": 4,
+    "type": "string[]?",
+    "name": "extra_string_1_loop",
+    "confidence": "unknown",
+    "evidence": "0x00561394 L316339"
+   },
+   {
+    "index": 5,
+    "type": "string[]?",
+    "name": "extra_string_2_loop",
+    "confidence": "unknown",
+    "evidence": "0x00561394 L316347"
+   },
+   {
+    "index": 6,
+    "type": "u8[]?",
+    "name": "per_entry_flag_loop",
+    "confidence": "unknown",
+    "evidence": "0x00561394 L316352"
+   }
+  ],
+  "pairing": "reply/continuation of recv 42 (proved construction inside handler)",
+  "evidence_refs": [
+   "0x00561394 L316227-316368"
+  ],
+  "open_questions": [
+   "loop count source n1024 from recv42 u16 L316260"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 34,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "find_id_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "query_kind_0_id_1_ptid",
+    "confidence": "inferred",
+    "evidence": "0x0049A5CA L138628=0 DescID / 0x0049A7F4 L138749=1 DescPTID"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "query_value",
+    "confidence": "inferred",
+    "evidence": "L138629/L138750 ErrWrongId validation"
+   }
+  ],
+  "pairing": "unknown (no matching recv identified statically)",
+  "evidence_refs": [
+   "0x0049A5CA L138553-138673",
+   "0x0049A7F4 L138674-138794"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "send",
+  "opcode": 35,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "account_recovery_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "field_1",
+    "confidence": "unknown",
+    "evidence": "0x0049AB07 L138869-138872"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "field_2",
+    "confidence": "unknown",
+    "evidence": "0x0049AB07 L138874"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "field_3",
+    "confidence": "unknown",
+    "evidence": "0x0049AB07 L138876"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "arg_a2_string",
+    "confidence": "unknown",
+    "evidence": "0x0049AB07 L138877"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "arg_a8_string",
+    "confidence": "unknown",
+    "evidence": "0x0049AB07 L138878"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "flag",
+    "confidence": "unknown",
+    "evidence": "0x0049AB07 L138880"
+   },
+   {
+    "index": 6,
+    "type": "string",
+    "name": "field_7",
+    "confidence": "unknown",
+    "evidence": "0x0049AB07 L138887"
+   },
+   {
+    "index": 7,
+    "type": "string",
+    "name": "field_8",
+    "confidence": "unknown",
+    "evidence": "0x0049AB07 L138888"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "0x0049AB07 L138842-138902"
+  ],
+  "open_questions": [
+   "caller UI labels not in function"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 36,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "change_password_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "account_id",
+    "confidence": "inferred",
+    "evidence": "0x0049B6E4 L139449-139452 DescID L139530"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "new_password",
+    "confidence": "inferred",
+    "evidence": "0x0049B6E4 L139454 DescPwd/DescPwdConfirm L139421/L139467"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "flag",
+    "confidence": "unknown",
+    "evidence": "0x0049B6E4 L139456"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "0x0049B6E4 L139334-139566"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "send",
+  "opcode": 37,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "unknown_u8_11_u32_0",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "constant_11",
+    "confidence": "proved",
+    "evidence": "0x00529AFB L269473-269475"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "constant_0",
+    "confidence": "proved",
+    "evidence": "0x00529AFB L269476"
+   }
+  ],
+  "pairing": "unknown; sent alongside send316 L269452-269477",
+  "evidence_refs": [
+   "0x00529AFB L269440-269484"
+  ],
+  "open_questions": [
+   "purpose unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 38,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "session_or_channel_state_report",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "object_field_8",
+    "confidence": "unknown",
+    "evidence": "0x00529D8E L269623-269626 *(this+8)"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "computed_value_v2",
+    "confidence": "unknown",
+    "evidence": "0x00529D8E L269627"
+   },
+   {
+    "index": 2,
+    "type": "string?",
+    "name": "conditional_string",
+    "confidence": "unknown",
+    "evidence": "0x00529D8E L269635"
+   },
+   {
+    "index": 3,
+    "type": "u32?",
+    "name": "conditional_value",
+    "confidence": "unknown",
+    "evidence": "0x00529D8E L269639"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "object_field_28",
+    "confidence": "unknown",
+    "evidence": "0x00529D8E L269644 *(this+28)"
+   },
+   {
+    "index": 5,
+    "type": "u32",
+    "name": "qmark_cache_adler",
+    "confidence": "inferred",
+    "evidence": "0x00529D8E L269645 *(dword_92AAF4+8); qmark object adler compare L398215"
+   }
+  ],
+  "pairing": "sent after recv0 re-handshake (0x0052A23C L269888) and via queue sub_5AA68F L269646",
+  "evidence_refs": [
+   "0x00529D8E L269609-269661"
+  ],
+  "open_questions": [
+   "most fields unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 40,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "china_notice_or_id_check_signal",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "constant_0",
+    "confidence": "proved",
+    "evidence": "0x004A29A1 L146632-146633 reset_57B68E"
+   }
+  ],
+  "pairing": "unknown; recv40 china notice is same number opposite direction, pairing unproved",
+  "evidence_refs": [
+   "0x004A29A1 L146623-146638"
+  ],
+  "open_questions": [
+   "purpose unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 44,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "quest_request_cross_family",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "quest_window_field_304",
+    "confidence": "unknown",
+    "evidence": "0x00551AE2 L302544-302546 CQuestWnd CannotQuestInShop"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "quest_value",
+    "confidence": "unknown",
+    "evidence": "0x00551AE2 L302547"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "constant_20",
+    "confidence": "proved",
+    "evidence": "0x00551AE2 L302548 n0x14"
+   }
+  ],
+  "pairing": "cross-family quest; recv44 china id-check unrelated",
+  "evidence_refs": [
+   "0x00551AE2 L302431-302563"
+  ],
+  "open_questions": [
+   "cross-family"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 46,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "unknown_four_strings",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "field_1",
+    "confidence": "unknown",
+    "evidence": "0x00495C32 L135215-135218"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "field_2",
+    "confidence": "unknown",
+    "evidence": "0x00495C32 L135229"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "field_3",
+    "confidence": "unknown",
+    "evidence": "0x00495C32 L135238"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "field_4",
+    "confidence": "unknown",
+    "evidence": "0x00495C32 L135241"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "0x00495C32 L135197-135250"
+  ],
+  "open_questions": [
+   "no strings in caller"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 47,
+  "channel": "tcp_small_ctor2_or_base_degree2_game_framing",
+  "family": "01-login",
+  "name": "real_name_serial_check_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "real_name",
+    "confidence": "inferred",
+    "evidence": "0x00493A3F L133547 EmptyRealName, L133618-133620"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "serial_number",
+    "confidence": "inferred",
+    "evidence": "0x00493A3F L133580 InvaildSerialNo, L133621"
+   }
+  ],
+  "pairing": "recv 62 SSN check result inferred (CCheckSSNManager L134071-134075)",
+  "evidence_refs": [
+   "0x00493A3F L133515-133637"
+  ],
+  "open_questions": [
+   "pairing inferred only"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 276,
+  "channel": "tcp_game_ctor3_degree2",
+  "family": "01-login",
+  "name": "fxstock_table_request",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [],
+  "pairing": "recv 193 fxstock SmartStream blob (proved delegate chain, see recv entry); trigger recv16 adler mismatch",
+  "evidence_refs": [
+   "sub_594353 L362613 no-field request via sub_5AA68F queue",
+   "adler compare in same function"
+  ],
+  "open_questions": [
+   "send via queue sub_5AA68F (vtable+96) not direct send; flush timing inferred"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 278,
+  "channel": "tcp_game_ctor3_degree2",
+  "family": "01-login",
+  "name": "stringtable_request",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [],
+  "pairing": "recv 200 stringtable SmartStream blob (proved delegate chain, see recv entry); trigger recv16 adler mismatch",
+  "evidence_refs": [
+   "sub_59449A L362675 no-field request via sub_5AA68F queue",
+   "adler compare in same function"
+  ],
+  "open_questions": [
+   "send via queue sub_5AA68F (vtable+96) not direct send; flush timing inferred"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 281,
+  "channel": "tcp_game_ctor3_degree2",
+  "family": "01-login",
+  "name": "packagemap_table_request",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [],
+  "pairing": "recv 210 packagemap SmartStream blob (proved delegate chain, see recv entry); trigger recv16 adler mismatch",
+  "evidence_refs": [
+   "sub_5943FB L362644 no-field request via sub_5AA68F queue",
+   "adler compare in same function"
+  ],
+  "open_questions": [
+   "send via queue sub_5AA68F (vtable+96) not direct send; flush timing inferred"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 0,
+  "channel": "connect_u8_degree0",
+  "family": "01-login",
+  "name": "connect_version_reply",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "opcode_must_be_0",
+    "confidence": "proved",
+    "evidence": "0x005D86DD L426152 sub_6977E0==0"
+   },
+   {
+    "index": 1,
+    "type": "i16",
+    "name": "min_supported_version",
+    "confidence": "inferred",
+    "evidence": "0x005D86DD L426154 *a3; caller compares local<=v34[0] L386016, patch from v25=local L386030"
+   },
+   {
+    "index": 2,
+    "type": "i16",
+    "name": "latest_version_or_error_-1_-2",
+    "confidence": "proved",
+    "evidence": "0x005D86DD L426155 *a4; -1/-2 error L426158/L385802; patch %03d L385960-385965; local version sub_5A9E45 L383070-383082"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "header_key_k",
+    "confidence": "proved",
+    "evidence": "0x005D86DD L426156/L426193 socket slot+32 setHeaderKey"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "patch_directory_or_message",
+    "confidence": "inferred",
+    "evidence": "0x005D86DD L426157; caller sub_5DA458 L385820 and patcher arg L385999/L386011"
+   },
+   {
+    "index": 5,
+    "type": "u8?",
+    "name": "has_extra_block_must_be_1",
+    "confidence": "proved",
+    "evidence": "0x005D86DD L426160 only if latest not -1/-2"
+   },
+   {
+    "index": 6,
+    "type": "u8?",
+    "name": "discarded_byte",
+    "confidence": "unknown",
+    "evidence": "0x005D86DD L426162 read and ignored"
+   },
+   {
+    "index": 7,
+    "type": "string?",
+    "name": "pack_base_path",
+    "confidence": "inferred",
+    "evidence": "0x005D86DD L426163-426168 sub_5DC4A7 formats %s/%03d/ path L429637-429652"
+   },
+   {
+    "index": 8,
+    "type": "u32?",
+    "name": "fxdynimg_cache_version",
+    "confidence": "proved",
+    "evidence": "0x005D86DD L426169-426170 sub_49E1BE sets dword_92AAF8[2] L141982-141986, later send0 field1"
+   },
+   {
+    "index": 9,
+    "type": "u8?",
+    "name": "config_byte_1_region_flag4",
+    "confidence": "unknown",
+    "evidence": "0x005D86DD L426172-426175 sub_5CDBD9(4) dword_9299F0[93]"
+   },
+   {
+    "index": 10,
+    "type": "u8?",
+    "name": "config_byte_2_region_flag4",
+    "confidence": "unknown",
+    "evidence": "0x005D86DD L426177 dword_9299F0[94]"
+   },
+   {
+    "index": 11,
+    "type": "u8?",
+    "name": "config_byte_3_region_flag4",
+    "confidence": "unknown",
+    "evidence": "0x005D86DD L426179 dword_9299F0[95]"
+   },
+   {
+    "index": 12,
+    "type": "u8?",
+    "name": "need_patch_flag",
+    "confidence": "inferred",
+    "evidence": "0x005D86DD L426181-426183 *a6=v11!=0; caller patch branch L385826"
+   },
+   {
+    "index": 13,
+    "type": "i16?",
+    "name": "connect_elapsed_threshold_feature5",
+    "confidence": "inferred",
+    "evidence": "0x005D86DD L426184-426185 sub_5CEA88(5) word257; caller compares elapsed L385808-385813"
+   }
+  ],
+  "pairing": "reply to TCP connect + login send2/11 phase; sets degree3 L426171/L426191 (only when latest not -1/-2)",
+  "evidence_refs": [
+   "0x005D86DD L426131-426197",
+   "0x005D8B10 L426310-426347",
+   "caller 0x005ACB07 L385714-386042"
+  ],
+  "open_questions": [
+   "if extra-block flag !=1, need_patch output never written (caller reads uninitialized v30) - server should always send 1",
+   "CSendPacketConnect has zero call sites: no client->server Connect-u8 packet exists in this build"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 0,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "rehandshake_or_channel_transfer",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i16",
+    "name": "discarded_1",
+    "confidence": "unknown",
+    "evidence": "0x0052A23C L269876 via CStage vtable+180=0x004B9CE2 L167506-167511 (PE vtable read)"
+   },
+   {
+    "index": 1,
+    "type": "i16",
+    "name": "discarded_2",
+    "confidence": "unknown",
+    "evidence": "0x0052A23C L269877"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "new_header_key_k",
+    "confidence": "inferred",
+    "evidence": "0x0052A23C L269878/L269886 socket slot+32 setHeaderKey"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "discarded_string",
+    "confidence": "unknown",
+    "evidence": "0x0052A23C L269879 read, unused"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "magic_must_be_11",
+    "confidence": "proved",
+    "evidence": "0x0052A23C L269880 ==11 then setDegree(3) L269887 and send38 L269888"
+   }
+  ],
+  "pairing": "unsolicited; triggers send 38",
+  "evidence_refs": [
+   "0x004BDBF5 L171279-171282 dispatch 0",
+   "0x0052A23C L269864-269894"
+  ],
+  "open_questions": [
+   "CGameStage vtable+180=0x004EADB7 ignores packet L210666-210672: stage-dependent"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 1,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "multisvr_list_update",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "has_multisvr_update",
+    "confidence": "proved",
+    "evidence": "0x005D7E8E L425704 ==0 no blob; region68 branch L425668 ==1"
+   },
+   {
+    "index": 1,
+    "type": "smartstream_blob?",
+    "name": "multisvr_ssd_blob",
+    "confidence": "proved",
+    "evidence": "0x005D7E8E L425672/L425713 sub_697660, parse sub_5D782C, cache multisvr.ssd L425676/L425723"
+   },
+   {
+    "index": 2,
+    "type": "u8?",
+    "name": "has_multisvrn_update_region68",
+    "confidence": "proved",
+    "evidence": "0x005D7E8E L425666 sub_5CDBD9(68), L425688"
+   },
+   {
+    "index": 3,
+    "type": "smartstream_blob?",
+    "name": "multisvrn_ssd_blob_region68",
+    "confidence": "proved",
+    "evidence": "0x005D7E8E L425692-425696 sub_5D79AE, cache multisvrn.ssd"
+   },
+   {
+    "index": 4,
+    "type": "u8?",
+    "name": "trailing_byte_feature4_in_sync_flow",
+    "confidence": "unknown",
+    "evidence": "0x005A1E40 L375919-375920 read after delegate if sub_5CDBF2(4), stored account[828]"
+   }
+  ],
+  "pairing": "3rd reply in send0 sync sequence",
+  "evidence_refs": [
+   "0x005A1E40 L375916-375920",
+   "0x005D7E8E L425651-425740"
+  ],
+  "open_questions": [
+   "blob inner record layout is SmartStream server-list format (docs/05), not packet fields"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 2,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "csysstr_string_table_update",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "has_update",
+    "confidence": "proved",
+    "evidence": "0x005D00B9 L419206 ==0 return"
+   },
+   {
+    "index": 1,
+    "type": "smartstream_blob?",
+    "name": "csysstr_blob",
+    "confidence": "proved",
+    "evidence": "0x005D00B9 L419210-419212 sub_697660, CStringMan parse sub_5CFE6C, cache update sub_5C86EF"
+   }
+  ],
+  "pairing": "2nd reply in send0 sync; also login-stage UDP handler name collision is separate (0x00565CC6)",
+  "evidence_refs": [
+   "0x005A1E40 L375906-375908",
+   "0x005D00B9 L419200-419216"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 4,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "login_result",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_0_ok_1_not_registered_2_already_3_unknown_4_forbidden_5_new_user",
+    "confidence": "proved",
+    "evidence": "0x00567400 L321112-321151 branches + ErrLogin* strings; china 0x00563721 L318165 similar + ErrWrongReservedPwd"
+   },
+   {
+    "index": 1,
+    "type": "u8+u8?",
+    "name": "feature6_pair_on_success",
+    "confidence": "unknown",
+    "evidence": "0x00567400 L321391-321396 sub_5CEA88(6) stored j+1740/j+1743"
+   },
+   {
+    "index": 2,
+    "type": "i16?",
+    "name": "success_field_1",
+    "confidence": "unknown",
+    "evidence": "0x00566E08 L320829 sub_5D9EE9(dword_9299F0)"
+   },
+   {
+    "index": 3,
+    "type": "u8?",
+    "name": "success_player_count_must_match_sent",
+    "confidence": "proved",
+    "evidence": "0x00566E08 L320832-320834 ==sub_5D949D else ErrLoginUnknown"
+   },
+   {
+    "index": 4,
+    "type": "record[]?",
+    "name": "per_player_success_record_u32_u32_u32_u32_string_u8_u32_string_u32_u8_i16_u8_u8_u8_u32_i16",
+    "confidence": "inferred",
+    "evidence": "0x00566E08 L320897-320954 setters into account/player objects; china variant L318468-318543 differs"
+   },
+   {
+    "index": 5,
+    "type": "u8?",
+    "name": "tail_config_1",
+    "confidence": "unknown",
+    "evidence": "0x00566E08 L320977 dword_9299F0[72]"
+   },
+   {
+    "index": 6,
+    "type": "u8?",
+    "name": "tail_config_2",
+    "confidence": "unknown",
+    "evidence": "0x00566E08 L320979 dword_9299F0[73]"
+   },
+   {
+    "index": 7,
+    "type": "u8?",
+    "name": "tail_config_3",
+    "confidence": "unknown",
+    "evidence": "0x00566E08 L320981-320982"
+   },
+   {
+    "index": 8,
+    "type": "u8?",
+    "name": "tail_config_4",
+    "confidence": "unknown",
+    "evidence": "0x00566E08 L320984 byte+368"
+   },
+   {
+    "index": 9,
+    "type": "i16?",
+    "name": "tail_config_5",
+    "confidence": "unknown",
+    "evidence": "0x00566E08 L320986 word256"
+   },
+   {
+    "index": 10,
+    "type": "u8?",
+    "name": "tail_config_6",
+    "confidence": "unknown",
+    "evidence": "0x00566E08 L320989 dword_9299F0[167]"
+   },
+   {
+    "index": 11,
+    "type": "u8?",
+    "name": "tail_config_7_region_flag1",
+    "confidence": "unknown",
+    "evidence": "0x00566E08 L320990-320993 sub_5CDBF2(1) dword_9299F0[168]"
+   },
+   {
+    "index": 12,
+    "type": "blob?",
+    "name": "feature9_tail_sub_5CC5C1",
+    "confidence": "unknown",
+    "evidence": "0x00566E08 L321008-321009 sub_5CEA88(9) sub_5D9F00->sub_5CC5C1 reads u32,u32,i16,u8,string,u8... L415715-415734"
+   },
+   {
+    "index": 13,
+    "type": "u8+u16+u16?",
+    "name": "forbidden_until_fields_result4",
+    "confidence": "inferred",
+    "evidence": "0x00567400 L321157-321159 discard u8, two u16 formatted into ErrLoginConnectionForbiddenUntil"
+   },
+   {
+    "index": 14,
+    "type": "u8+u8[]?",
+    "name": "new_user_dialog_data_result5",
+    "confidence": "inferred",
+    "evidence": "0x00567400 L321130-321146 count + bytes to CNewUserDlgChina"
+   }
+  ],
+  "pairing": "reply to send 2/11; success triggers send 9 L320997-321001; result2 confirm triggers send10 L321320-321322",
+  "evidence_refs": [
+   "CLoginStage 0x00569420 L322736-322799",
+   "0x00567400 L321056-321418",
+   "0x00566E08 L320760-321055",
+   "china 0x00563721 L318069-318651"
+  ],
+  "open_questions": [
+   "per-player record field names mostly unknown; china success layout differs - server must match client region build"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 5,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "check_id_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "inferred",
+    "evidence": "0x00566975 L320539 branches ErrInCheckingId/ErrAlreadyId L320550/L320581"
+   },
+   {
+    "index": 1,
+    "type": "u8?",
+    "name": "ok_flag_or_second_code",
+    "confidence": "unknown",
+    "evidence": "0x00566975 L320611 read before ErrIdOk L320622"
+   }
+  ],
+  "pairing": "reply to send 3 inferred",
+  "evidence_refs": [
+   "0x00566975 L320514-320654",
+   "china 0x005628E2 L317318-317448"
+  ],
+  "open_questions": [
+   "UDP stage opcode5 (0x004B9743 L167203) is a different channel, excluded"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 6,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "register_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "inferred",
+    "evidence": "0x005690F0 L322588 ErrInRegisteringId/ErrAlreadyId L322599/L322629"
+   },
+   {
+    "index": 1,
+    "type": "u8?",
+    "name": "second_code_china_variant",
+    "confidence": "unknown",
+    "evidence": "china 0x00562B2C reads u8 only per extraction; login variant extraction u8 u8"
+   }
+  ],
+  "pairing": "reply to send 4 inferred",
+  "evidence_refs": [
+   "0x005690F0 L322563-322671",
+   "china 0x00562B2C L317449-317553"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 7,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "select_channel_result_redirect",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_0_cannot_2_premium_4_version_5_inactive_11_checking_default_success",
+    "confidence": "proved",
+    "evidence": "0x0056C0C8 L325089-325245 switch + Err* strings; session variant CantConnectChannel/ServerDisconneted"
+   },
+   {
+    "index": 1,
+    "type": "u8?",
+    "name": "channel_type_success",
+    "confidence": "proved",
+    "evidence": "0x0056C0C8 L325242 -> sub_5D828F facade+12 L425884"
+   },
+   {
+    "index": 2,
+    "type": "u32?",
+    "name": "channel_index_success_truncated_u16",
+    "confidence": "proved",
+    "evidence": "0x0056C0C8 L325243 (u16)cast -> facade+16, lookup sub_5D409A L425886"
+   },
+   {
+    "index": 3,
+    "type": "u32?",
+    "name": "channel_server_ipv4_host_order",
+    "confidence": "proved",
+    "evidence": "0x0056C0C8 L325244 -> facade+24 L425887, connect htonl L425924"
+   },
+   {
+    "index": 4,
+    "type": "i16?",
+    "name": "channel_server_port",
+    "confidence": "proved",
+    "evidence": "0x0056C0C8 L325245 -> facade+28 L425888, htons L425923; zero IP/port = ErrCannotConnect L325246"
+   }
+  ],
+  "pairing": "reply to send 5; success reconnects then sends send6 variant B L325277-325281",
+  "evidence_refs": [
+   "CSelectServerStage 0x0056D2FB L325905-325931",
+   "0x0056C0C8 L325014-325322"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 9,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "crash_dump_offset_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "dump_file_offset",
+    "confidence": "inferred",
+    "evidence": "0x004B8D42 L166316-166322 sub_5D06FA(offset) seeks Crash_CA.dmp"
+   }
+  ],
+  "pairing": "triggers send 8 chunk",
+  "evidence_refs": [
+   "CStage dispatch L171274-171277",
+   "0x004B8D42 L166316-166324"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 10,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "channel_list_update",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "has_update",
+    "confidence": "proved",
+    "evidence": "0x005D3E91 L422289 !=0 blob, else load local channel2 cache L422306-422308"
+   },
+   {
+    "index": 1,
+    "type": "smartstream_blob?",
+    "name": "channel2_ssd_blob",
+    "confidence": "proved",
+    "evidence": "0x005D3E91 L422291-422295 parse CChannelCache sub_5D3D3F, write channel2_??.ssd; then CChannelInfo fill 0x005D42CF L422554-422613"
+   }
+  ],
+  "pairing": "reply to send 9 adler report inferred; then sub_5D82C4 re-lookup current channel L171270-171272",
+  "evidence_refs": [
+   "CStage dispatch L171268-171272",
+   "0x005D3E91 L422277-422313",
+   "record format 0x005D3D3F L422220-422275: u16 count, per channel string,u16,u8,u8,i16,u8,u8,u8,u8,u16,u16"
+  ],
+  "open_questions": [
+   "inner channel record field names beyond name/type/index unknown"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 11,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "login_notice_and_config",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "notice_or_url_string",
+    "confidence": "unknown",
+    "evidence": "0x00567B0F L321440 -> sub_5A272A L321445 with three u16"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "config_value_1",
+    "confidence": "unknown",
+    "evidence": "0x00567B0F L321442"
+   },
+   {
+    "index": 2,
+    "type": "u16",
+    "name": "config_value_2",
+    "confidence": "unknown",
+    "evidence": "0x00567B0F L321443"
+   },
+   {
+    "index": 3,
+    "type": "i16",
+    "name": "config_value_3",
+    "confidence": "unknown",
+    "evidence": "0x00567B0F L321444"
+   },
+   {
+    "index": 4,
+    "type": "u8?",
+    "name": "feature17_mode_1_strings_2_u16",
+    "confidence": "inferred",
+    "evidence": "0x00567B0F L321448-321475 sub_5CEA88(17)"
+   },
+   {
+    "index": 5,
+    "type": "string+string?",
+    "name": "feature17_mode1_pair",
+    "confidence": "unknown",
+    "evidence": "0x00567B0F L321454-321465 sub_5B9A4B/sub_5B9A83"
+   },
+   {
+    "index": 6,
+    "type": "u16?",
+    "name": "feature17_mode2_value",
+    "confidence": "unknown",
+    "evidence": "0x00567B0F L321473-321474 sub_5B9972"
+   },
+   {
+    "index": 7,
+    "type": "u16",
+    "name": "entry_count",
+    "confidence": "proved",
+    "evidence": "0x00567B0F L321479 loop count"
+   },
+   {
+    "index": 8,
+    "type": "u8+u8+string[]",
+    "name": "entries_discard_key_text",
+    "confidence": "inferred",
+    "evidence": "0x00567B0F L321484-321491 sub_5A9074(dword_92E2F4,key,text)"
+   },
+   {
+    "index": 9,
+    "type": "i16",
+    "name": "trailing_discard",
+    "confidence": "unknown",
+    "evidence": "0x00567B0F L321496 read ignored"
+   }
+  ],
+  "pairing": "unsolicited after login (inferred)",
+  "evidence_refs": [
+   "0x00567B0F L321419-321502",
+   "china 0x0056442A L318679-318762 same layout"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 12,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "channel_status_list",
+  "name_confidence": "proved",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "channel_count_must_match_cache",
+    "confidence": "proved",
+    "evidence": "0x00565E9A L319934-319936 ==CChannelInfo count; CStage variant 0x005D4139 L422470-422472"
+   },
+   {
+    "index": 1,
+    "type": "i16[]",
+    "name": "per_channel_status_truncated_char",
+    "confidence": "inferred",
+    "evidence": "0x00565E9A L319944-319945 sub_5D4025 stores char at channel+6149+3*i L422388-422392"
+   }
+  ],
+  "pairing": "unsolicited/periodic in login+selectserver stages",
+  "evidence_refs": [
+   "login 0x00565E9A L319926-319954",
+   "select 0x0056AB92 L323973-323996",
+   "CStage 0x005D4139 L422460-422488",
+   "china 0x005623C3 L317042-317070"
+  ],
+  "open_questions": [
+   "status value meanings (congestion?) not proved"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 13,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "channel_or_chat_state_byte",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8?",
+    "name": "state_byte_feature22_only",
+    "confidence": "unknown",
+    "evidence": "0x004B96B1 L167158-167163 read only if sub_5CEA88(22), sub_5A5A92; always sub_5AAA5C(11) stage change L167163"
+   }
+  ],
+  "pairing": "reply to send13 inferred only by number (unproved)",
+  "evidence_refs": [
+   "CStage dispatch L171253-171256 vtable+192",
+   "0x004B96B1 L167152-167165",
+   "CSelectServer vtable+192=0x0056A9DA gated state==2 L323843-323853"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 14,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "noop_signal",
+  "name_confidence": "proved",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "signal only: CStage vtable+200=0x004B8D5C is ret 4 (objdump), all stages same slot; then secondary handlers re-offered (none handle 14)",
+  "evidence_refs": [
+   "CStage dispatch L171248-171251",
+   "PE vtable read + objdump 0x004B8D5C ret $0x4"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 15,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "guild_user_only_notice_signal",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [],
+  "pairing": "signal: delegate reads no fields, shows GuildUserOnly, resets select state sub_56A4D9",
+  "evidence_refs": [
+   "CSelectServer dispatch L325920-325922",
+   "0x0056C786 L325336-325380",
+   "lobby variant same opcode empty extraction"
+  ],
+  "open_questions": [
+   "lobby-stage meaning may differ"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 16,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "login_init_tables_and_config",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "player_index",
+    "confidence": "inferred",
+    "evidence": "0x004BB82A L169197 -> sub_5ED2DC/2F2/522 setters"
+   },
+   {
+    "index": 1,
+    "type": "i8",
+    "name": "player_field_a",
+    "confidence": "unknown",
+    "evidence": "0x004BB82A L169198 sub_5ED2DC"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "player_field_b",
+    "confidence": "unknown",
+    "evidence": "0x004BB82A L169199 sub_5ED2F2"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "player_field_c",
+    "confidence": "unknown",
+    "evidence": "0x004BB82A L169200 sub_5ED522"
+   },
+   {
+    "index": 4,
+    "type": "u32",
+    "name": "fxstock_adler",
+    "confidence": "proved",
+    "evidence": "0x004BB82A L169204-169207 sub_594353 compare/send276"
+   },
+   {
+    "index": 5,
+    "type": "u32",
+    "name": "stringtable_adler",
+    "confidence": "proved",
+    "evidence": "0x004BB82A L169205-169209 sub_59449A compare/send278"
+   },
+   {
+    "index": 6,
+    "type": "u32",
+    "name": "packagemap_adler",
+    "confidence": "proved",
+    "evidence": "0x004BB82A L169206-169208 sub_5943FB compare/send281"
+   },
+   {
+    "index": 7,
+    "type": "string",
+    "name": "global_string_dword_971D10",
+    "confidence": "unknown",
+    "evidence": "0x004BB82A L169212-169216"
+   },
+   {
+    "index": 8,
+    "type": "u8+smartstream_blob?",
+    "name": "qmark_update_feature23",
+    "confidence": "proved",
+    "evidence": "0x004BB82A L169217-169222 sub_5CEA88(23); blob -> qmarksfn.ssd 0x005B988A L398202-398235"
+   },
+   {
+    "index": 9,
+    "type": "i32",
+    "name": "tail_entry_count_signed",
+    "confidence": "proved",
+    "evidence": "0x005935DC L361935 i_1>0 loop"
+   },
+   {
+    "index": 10,
+    "type": "u8+u32+string[]",
+    "name": "tail_entries_index_value_text",
+    "confidence": "unknown",
+    "evidence": "0x005935DC L361945-361953 array stride 28 at CShopItemMan+168"
+   }
+  ],
+  "pairing": "reply to send6 enter-channel inferred; triggers send276/278/281 on adler mismatch (proved)",
+  "evidence_refs": [
+   "CStage dispatch L171243-171247",
+   "0x004BB82A L169180-169232",
+   "0x005935DC L361918-361956"
+  ],
+  "open_questions": [
+   "CGameStage handler for 16 is empty/different (stage-dependent); tail entries unknown"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 17,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "stage_change_signal",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "signal in CStage: delegate sub_4B96E5() takes no packet, sub_5AAA5C(16) stage change; secondary handlers then re-offered (none handle 17)",
+  "evidence_refs": [
+   "CStage dispatch L171240-171242",
+   "0x004B96E5 L167166-167172"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 18,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "time_sync_reply",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "echoed_client_time",
+    "confidence": "inferred",
+    "evidence": "CStage L171226 v9 -> sub_5AA025 RTT=now-v9 L383241-383256"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "server_time_or_value",
+    "confidence": "unknown",
+    "evidence": "CStage L171227 v10 -> vtable+196 handler L171229"
+   }
+  ],
+  "pairing": "reply to send14 inferred",
+  "evidence_refs": [
+   "CStage dispatch L171223-171231",
+   "0x005AA025 L383232-383257"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 19,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "user_or_channel_info_cross_family",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field_1",
+    "confidence": "unknown",
+    "evidence": "extraction CStage L171286-171289 delegate vtable+220=0x004BA3BA"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "field_2",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_3",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "field_4",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "field_5",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "field_6",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 6,
+    "type": "u32",
+    "name": "field_7",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 7,
+    "type": "u32",
+    "name": "field_8",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 8,
+    "type": "u8",
+    "name": "field_9",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 9,
+    "type": "u32",
+    "name": "field_10",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 10,
+    "type": "u8",
+    "name": "field_11",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 11,
+    "type": "u16",
+    "name": "field_12",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 12,
+    "type": "u8",
+    "name": "field_13",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 13,
+    "type": "u8",
+    "name": "field_14",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 14,
+    "type": "string",
+    "name": "field_15",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 15,
+    "type": "u8",
+    "name": "field_16",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 16,
+    "type": "u8",
+    "name": "field_17",
+    "confidence": "unknown",
+    "evidence": "same"
+   }
+  ],
+  "pairing": "cross-family (chat/user info)",
+  "evidence_refs": [
+   "docs/04 opcode19"
+  ],
+  "open_questions": [
+   "not deep-dived: boundary entry"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 20,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "server_address_list",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "address_count",
+    "confidence": "proved",
+    "evidence": "0x004B9D2B L167540-167543 loop, cap stored 10 L167547"
+   },
+   {
+    "index": 1,
+    "type": "u32+i16[]",
+    "name": "ipv4_and_port_entries",
+    "confidence": "inferred",
+    "evidence": "0x004B9D2B L167545-167548 sub_49F113(dword_92A1BC) list used for connect attempts 0x005AD559 L386261-386276"
+   }
+  ],
+  "pairing": "unsolicited server list update",
+  "evidence_refs": [
+   "CStage dispatch L171291-171295",
+   "0x004B9D2B L167531-167553"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 22,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "losing_channel_connection_alert",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "alert_kind",
+    "confidence": "unknown",
+    "evidence": "0x004BB98F L169258"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "value",
+    "confidence": "unknown",
+    "evidence": "0x004BB98F L169263"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "message_or_name",
+    "confidence": "unknown",
+    "evidence": "0x004BB98F L169291 AlertLosingChannelConnection_Ladder L169267"
+   }
+  ],
+  "pairing": "unsolicited",
+  "evidence_refs": [
+   "CStage dispatch L171297-171301 vtable+212",
+   "0x004BB98F L169237-169335"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 40,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "china_notice_message",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "smartstream_blob",
+    "name": "notice_blob_client_noticemsg",
+    "confidence": "inferred",
+    "evidence": "0x005643A0 L318663 sub_697660, Client_NoticeMsg L318666"
+   }
+  ],
+  "pairing": "china login stage only",
+  "evidence_refs": [
+   "0x005654E8 L319343-319368",
+   "0x005643A0 L318652-318678"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 41,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "china_account_query",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "count",
+    "confidence": "proved",
+    "evidence": "0x0055FB0B L314852 loop"
+   },
+   {
+    "index": 1,
+    "type": "u8+u32[]",
+    "name": "entries_type_value",
+    "confidence": "unknown",
+    "evidence": "0x0055FB0B L314862-314863"
+   }
+  ],
+  "pairing": "triggers send32 reply (proved)",
+  "evidence_refs": [
+   "0x005616A5 L316376-316400",
+   "0x0055FB0B L314832-314927"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 42,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "china_login_challenge",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "mode",
+    "confidence": "unknown",
+    "evidence": "0x00561394 L316259"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "count_or_value_1024",
+    "confidence": "unknown",
+    "evidence": "0x00561394 L316260"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "flag",
+    "confidence": "unknown",
+    "evidence": "0x00561394 L316276"
+   }
+  ],
+  "pairing": "triggers send33 (proved)",
+  "evidence_refs": [
+   "0x00561394 L316227-316368"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 43,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "china_signal_byte",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "discarded_byte",
+    "confidence": "unknown",
+    "evidence": "0x00561689 L316370-316374 read ignored, sub_561140(1203) UI"
+   }
+  ],
+  "pairing": "china secondary handler",
+  "evidence_refs": [
+   "0x005616A5 L316388-316390"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 44,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "china_check_id_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "inferred",
+    "evidence": "0x00562D42 L317578 ErrInCheckingId/ErrAlreadyId/ErrIdOk"
+   },
+   {
+    "index": 1,
+    "type": "u8?",
+    "name": "ok_flag",
+    "confidence": "unknown",
+    "evidence": "0x00562D42 L317648"
+   }
+  ],
+  "pairing": "reply to send3 china inferred",
+  "evidence_refs": [
+   "0x00562D42 L317554-317683"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 45,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "china_register_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "inferred",
+    "evidence": "0x00562F8E L317723 ErrorAddSSN/ErrInRegisteringId/ErrAlreadyId"
+   }
+  ],
+  "pairing": "reply to send4 china inferred",
+  "evidence_refs": [
+   "0x00562F8E L317684-317869"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 46,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "china_register_result_strings",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code_minus_1_branch",
+    "confidence": "unknown",
+    "evidence": "0x00563359 L317907"
+   },
+   {
+    "index": 1,
+    "type": "string?",
+    "name": "string_1_conditional",
+    "confidence": "unknown",
+    "evidence": "0x00563359 L317981"
+   },
+   {
+    "index": 2,
+    "type": "string?",
+    "name": "string_2_conditional",
+    "confidence": "unknown",
+    "evidence": "0x00563359 L317982"
+   },
+   {
+    "index": 3,
+    "type": "string?",
+    "name": "string_3_conditional",
+    "confidence": "unknown",
+    "evidence": "0x00563359 L317983"
+   }
+  ],
+  "pairing": "china register flow",
+  "evidence_refs": [
+   "0x00563359 L317870-318068"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 52,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "player_field_update",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "player_index",
+    "confidence": "inferred",
+    "evidence": "0x004B9D05 L167526 -> sub_5ED3F2(n0xB,v1,v2) same setter as login record field"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "value_truncated_char",
+    "confidence": "unknown",
+    "evidence": "0x004B9D05 L167527 char v2"
+   }
+  ],
+  "pairing": "select-server stage",
+  "evidence_refs": [
+   "CSelectServer dispatch L325923-325925",
+   "0x004B9D05 L167520-167530"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 53,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "curse_filter_update",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "has_update",
+    "confidence": "proved",
+    "evidence": "0x005C8BE3 L412185 !=0 blob; else load local cache this+11 L412198-412203"
+   },
+   {
+    "index": 1,
+    "type": "smartstream_blob?",
+    "name": "curse_filter_blob",
+    "confidence": "proved",
+    "evidence": "0x005C8BE3 L412189-412191 sub_697660, CCurseFilter parse sub_5C89D7 + cache sub_5C86EF"
+   }
+  ],
+  "pairing": "4th reply in send0 sync; success return 2 of sub_5A1E40",
+  "evidence_refs": [
+   "0x005A1E40 L375922-375929",
+   "0x005C8BE3 L412179-412205"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 55,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "noop_or_unhandled_signal",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "CStage dispatch falls through with no handler and no secondary offer (function ends L171347-171349): proved no reads in CStage path",
+  "evidence_refs": [
+   "CStage dispatch L171341-171349"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 59,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "login_error_message",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "discarded_code",
+    "confidence": "unknown",
+    "evidence": "0x00565F02 L319967 read ignored"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "error_message_text",
+    "confidence": "proved",
+    "evidence": "0x00565F02 L319968-319985 shown in dialog"
+   }
+  ],
+  "pairing": "login stage",
+  "evidence_refs": [
+   "0x00565F02 L319955-319998"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 60,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "session_config_blob",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "field_1",
+    "confidence": "unknown",
+    "evidence": "0x005C578E L408730 via sub_5D9F0B L427396-427400"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "field_2",
+    "confidence": "unknown",
+    "evidence": "0x005C578E L408737"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "field_3",
+    "confidence": "unknown",
+    "evidence": "0x005C578E L408738"
+   }
+  ],
+  "pairing": "same delegate as recv75",
+  "evidence_refs": [
+   "CStage dispatch L171216-171220"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 61,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "nc_auth_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "inferred",
+    "evidence": "0x00567CCD L321546 NCFailed/NCPWNotMatch/NCNotExistUser strings"
+   },
+   {
+    "index": 1,
+    "type": "string?",
+    "name": "conditional_string_1",
+    "confidence": "unknown",
+    "evidence": "0x00567CCD L321650"
+   },
+   {
+    "index": 2,
+    "type": "string?",
+    "name": "conditional_string_2",
+    "confidence": "unknown",
+    "evidence": "0x00567CCD L321652 ShowPasswd L321657"
+   }
+  ],
+  "pairing": "login stage NC auth",
+  "evidence_refs": [
+   "0x00567CCD L321503-321707"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 62,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "ssn_check_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_nonzero_is_error",
+    "confidence": "inferred",
+    "evidence": "0x00494079 L133883 ErrorCheckSSN L133890; CCheckSSNManager singleton"
+   }
+  ],
+  "pairing": "reply to send47 inferred; china login secondary handler 0x004944F3 L134055-134062",
+  "evidence_refs": [
+   "0x00494079 L133865-133927"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 75,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "enter_lobby_init",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "session_field_1",
+    "confidence": "unknown",
+    "evidence": "0x004B94A6 L167033 sub_5D9F0B reads u32,u32,string (see recv60)"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "session_field_2",
+    "confidence": "unknown",
+    "evidence": "same"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "session_string",
+    "confidence": "unknown",
+    "evidence": "same"
+   }
+  ],
+  "pairing": "triggers send9 (if flag clear) + send83 + send338 feature32 (proved L167034-167055)",
+  "evidence_refs": [
+   "CStage dispatch L171198-171202",
+   "0x004B94A6 L167025-167058"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 76,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "channel_cache_adler_confirm",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "channel2_cache_adler_echo",
+    "confidence": "proved",
+    "evidence": "0x004B945F L167011 compare sub_5D3C81 L167012-167013; match loads cache sub_5D42CF + relookup sub_5D82C4"
+   }
+  ],
+  "pairing": "reply to send9 when cache current (inferred)",
+  "evidence_refs": [
+   "0x004B945F L167002-167024"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 189,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "fxdynimg_info_update",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "has_update",
+    "confidence": "proved",
+    "evidence": "0x0049E093 L141925 ==0 return"
+   },
+   {
+    "index": 1,
+    "type": "smartstream_blob?",
+    "name": "fxdynimginfo_ssd_blob",
+    "confidence": "proved",
+    "evidence": "0x0049E093 L141929-141939 sub_697660 parse sub_49DF97, write fxdynimginfo.ssd"
+   }
+  ],
+  "pairing": "1st reply in send0 sync; also CStage dispatch L171139-171142",
+  "evidence_refs": [
+   "0x005A1E40 L375902-375904",
+   "0x0049E093 L141914-141952"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 193,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "fxstock_table_blob",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "record_count",
+    "confidence": "proved",
+    "evidence": "SmartStream count; docs/families/09"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "shop_item_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 8"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u8",
+    "name": "category",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 20"
+   },
+   {
+    "index": 3,
+    "type": "repeat:string",
+    "name": "display_name",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 32"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u16",
+    "name": "description_stringtable_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 80"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u16",
+    "name": "unknown_u16_92",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 92"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u32",
+    "name": "user_item_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 104"
+   },
+   {
+    "index": 7,
+    "type": "repeat:u32",
+    "name": "piece_count_or_amount",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 116"
+   },
+   {
+    "index": 8,
+    "type": "repeat:string",
+    "name": "internal_item_path",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 128"
+   },
+   {
+    "index": 9,
+    "type": "repeat:u32",
+    "name": "sale_price",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 152"
+   },
+   {
+    "index": 10,
+    "type": "repeat:u32",
+    "name": "list_price",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 164"
+   },
+   {
+    "index": 11,
+    "type": "repeat:u16",
+    "name": "level_or_grade_limit_value",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 176"
+   },
+   {
+    "index": 12,
+    "type": "repeat:u8",
+    "name": "limit_direction",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 188"
+   },
+   {
+    "index": 13,
+    "type": "repeat:u16",
+    "name": "unknown_u16_200",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 200"
+   },
+   {
+    "index": 14,
+    "type": "repeat:u16",
+    "name": "period_days",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 212"
+   },
+   {
+    "index": 15,
+    "type": "repeat:u16",
+    "name": "unknown_u16_224",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 224"
+   },
+   {
+    "index": 16,
+    "type": "repeat:i32",
+    "name": "display_z_order",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 236"
+   },
+   {
+    "index": 17,
+    "type": "repeat:u8",
+    "name": "sale_type_or_free_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 248"
+   },
+   {
+    "index": 18,
+    "type": "repeat:u8",
+    "name": "currency_type",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 260"
+   },
+   {
+    "index": 19,
+    "type": "repeat:u32 wire truncated to u8 setter",
+    "name": "purchasable_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 272"
+   },
+   {
+    "index": 20,
+    "type": "repeat:u16",
+    "name": "unknown_u16_284",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 284"
+   },
+   {
+    "index": 21,
+    "type": "repeat:u32 bitfield",
+    "name": "flags",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 296"
+   }
+  ],
+  "pairing": "reply to send276",
+  "evidence_refs": [
+   "CStage dispatch L171103-171106",
+   "0x004B95B0 L167086-167098",
+   "0x00593FF6 L362410-362481"
+  ],
+  "open_questions": [
+   "ShopItem inner fields: u32 id,u8 category,string,u16,u16,u32,u32,string,u32,u32,u16,u8,u16,u16,u16,u32,u8,u8,u32,u16,u32 (docs/05); numeric names unknown"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 200,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "stringtable_blob",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "smartstream_blob",
+    "name": "stringtable_blob_u16_count_u32_id_string_records",
+    "confidence": "proved",
+    "evidence": "0x004B95F7 L167106-167109 sub_697660 -> sub_594136 L362484-362541 count u16, u32 id+string map, cache stringtable.ini"
+   }
+  ],
+  "pairing": "reply to send278",
+  "evidence_refs": [
+   "CStage dispatch L171005-171007",
+   "0x004B95F7 L167100-167112"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 210,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "packagemap_blob",
+  "name_confidence": "proved",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "smartstream_blob",
+    "name": "packagemap_blob_u16_count_4xu32_records",
+    "confidence": "proved",
+    "evidence": "0x004B966A L167144-167147 sub_697660 -> sub_59426D L362543-362586; record 4xu32 sub_5886A9 L351285-351293, cache packagemap.ini"
+   }
+  ],
+  "pairing": "reply to send281",
+  "evidence_refs": [
+   "CStage dispatch L171020-171022",
+   "0x004B966A L167138-167150"
+  ],
+  "open_questions": [
+   "record fields 2-4 semantics unknown"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 281,
+  "channel": "tcp_stage_dispatch_degree3_after_handshake",
+  "family": "01-login",
+  "name": "signal_triggers_send332",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "signal: delegate sub_4B8F3F() takes no packet, sends game opcode332 u32; unrelated to send281 packagemap (direction differs)",
+  "evidence_refs": [
+   "CStage dispatch L171079-171081",
+   "0x004B8F3F L166419-166434"
+  ],
+  "open_questions": []
+ }
+]
