@@ -1,0 +1,4247 @@
+[
+ {
+  "direction": "c2s",
+  "opcode": 13,
+  "channel": "general(ctor_2)",
+  "family": "02-lobby-room",
+  "name": "leave_lobby_to_channel_stage",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "signal; no direct recv pair identified",
+  "evidence_refs": [
+   "CLobbyStage::sub_4C1944 VA004C1944 L174683-174687 send13 then stage10",
+   "CLobbyStageGuild::sub_4BF661 VA004BF661 L172741-172745"
+  ],
+  "open_questions": [
+   "stage10 identity (channel select?) not proved in this family"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 21,
+  "channel": "general(ctor_2)",
+  "family": "02-lobby-room",
+  "name": "invite_user_to_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "VA004B4F83 L163028 write v35; VA004DB16C L195584"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "session_id",
+    "confidence": "inferred",
+    "evidence": "L163029 write j[92]; L195585"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "target_user_id",
+    "confidence": "inferred",
+    "evidence": "L163030/L195586; nearby strings CantInviteSelf/InviteUser"
+   },
+   {
+    "index": 3,
+    "type": "u8?",
+    "name": "invite_kind_chatting_only",
+    "confidence": "unknown",
+    "evidence": "L163031 const1 only in CChattingStage site, absent in Prepare site L195581-195586"
+   }
+  ],
+  "pairing": "req -> recv25 invite on target client (inferred)",
+  "evidence_refs": [
+   "CChattingStage::sub_4B4F83 L163025",
+   "CPrepareStage::sub_4DB16C L195581"
+  ],
+  "open_questions": [
+   "why chatting variant has trailing u8=1; room_list_index vs room_number"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 22,
+  "channel": "general(ctor_2)",
+  "family": "02-lobby-room",
+  "name": "room_chat_message [cross family05]",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "chat_kind",
+    "confidence": "unknown",
+    "evidence": "VA004B2B37 L161051; VA004B3EB0 L162137; VA004D9A28 L194439"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "chat_text",
+    "confidence": "inferred",
+    "evidence": "L161054/L162140/L194442"
+   }
+  ],
+  "pairing": "req -> recv21 chat broadcast (family05)",
+  "evidence_refs": [
+   "sites in CChattingStage/CPrepareStage/CGameStage/CExchangeStage"
+  ],
+  "open_questions": [
+   "chat_kind enum values belong to family05"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 64,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "request_user_list_page",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "page_index",
+    "confidence": "inferred",
+    "evidence": "VA004A48F2 L148497-148502 page=this+1014+a2, pending this+1016=1"
+   }
+  ],
+  "pairing": "req -> recv69 user list page (pending flag cleared L148906)",
+  "evidence_refs": [
+   "VA004A48F2 L148500",
+   "lobby enter L181695"
+  ],
+  "open_questions": [
+   "page size / sort order unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 66,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "request_user_info [cross]",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "target_user_id",
+    "confidence": "inferred",
+    "evidence": "CRoomDetailInfoDialog::sub_47E9F0 VA0047E9F0 L116783"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "info_kind",
+    "confidence": "unknown",
+    "evidence": "L116784 const0 in room-detail site; other sites L169651 const1 + extra u8"
+   }
+  ],
+  "pairing": "req -> recv70 PUserInfoResult (typed, proved name) or recv66/69 list entry",
+  "evidence_refs": [
+   "L116781",
+   "CStage::sub_4BC193 L169643"
+  ],
+  "open_questions": [
+   "info_kind enum; extra u8 in some sites"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 67,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "request_room_detail",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_entry_field44_index",
+    "confidence": "inferred",
+    "evidence": "VA004C50C4 L177880-177881 sub_4B1695(entry+44)"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "session_id",
+    "confidence": "inferred",
+    "evidence": "L177882 entry+68"
+   }
+  ],
+  "pairing": "req -> recv83 room detail",
+  "evidence_refs": [
+   "CLobbyStage::sub_4C50C4 L177878 chat-command20 branch",
+   "VA004C266D L175381"
+  ],
+  "open_questions": [
+   "entry+44 exact meaning: list index vs room slot id"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 75,
+  "channel": "game(ctor_3):exchange",
+  "family": "02-lobby-room",
+  "name": "create_exchange_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "create_flag_a4",
+    "confidence": "unknown",
+    "evidence": "VA004CAC9F L182158 a4 (caller v14[117]==4 L182316); else-branch L182180 const0 and no password field"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "L182159/L182181"
+   },
+   {
+    "index": 2,
+    "type": "string?",
+    "name": "room_password",
+    "confidence": "inferred",
+    "evidence": "L182160 only when a4!=0"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L182161/L182183"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "grade_or_char_field_default12",
+    "confidence": "inferred",
+    "evidence": "L182164-182171 loop sub_4BFA75 else const12"
+   },
+   {
+    "index": 5,
+    "type": "u8?",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L182174 this+12 only when a4!=0"
+   }
+  ],
+  "pairing": "req -> recv79 create result (exchange strategy+16) / recv88",
+  "evidence_refs": [
+   "VA004CAC9F L182156/L182178"
+  ],
+  "open_questions": [
+   "conditional password/trailing field makes two wire shapes; field names unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 75,
+  "channel": "game(ctor_3):ladder",
+  "family": "02-lobby-room",
+  "name": "create_ladder_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "VA004CB60D L182637"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "room_password",
+    "confidence": "inferred",
+    "evidence": "L182638"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L182639 n2"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L182640"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "grade_or_char_field_default12",
+    "confidence": "inferred",
+    "evidence": "L182643-182650"
+   },
+   {
+    "index": 5,
+    "type": "u32?",
+    "name": "field_u32_feature_gated",
+    "confidence": "unknown",
+    "evidence": "L182655-182660 only if sub_4DD5CF()!=0"
+   }
+  ],
+  "pairing": "req -> recv79",
+  "evidence_refs": [
+   "VA004CB60D L182635"
+  ],
+  "open_questions": [
+   "u32 presence is client feature-flag gated; server must not assume fixed length"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 75,
+  "channel": "game(ctor_3):mission",
+  "family": "02-lobby-room",
+  "name": "create_mission_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "VA004CC28E L183279"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "room_password",
+    "confidence": "inferred",
+    "evidence": "L183280"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L183281"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L183282"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "grade_or_char_field_default12",
+    "confidence": "inferred",
+    "evidence": "L183285-183292"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "field_u8_3_const0",
+    "confidence": "unknown",
+    "evidence": "L183295"
+   },
+   {
+    "index": 6,
+    "type": "u32",
+    "name": "field_u32_const0",
+    "confidence": "unknown",
+    "evidence": "L183296"
+   }
+  ],
+  "pairing": "req -> recv79",
+  "evidence_refs": [
+   "VA004CC28E L183277"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "c2s",
+  "opcode": 75,
+  "channel": "game(ctor_3):normal",
+  "family": "02-lobby-room",
+  "name": "create_normal_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "VA004CD379 L184091"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "room_password",
+    "confidence": "inferred",
+    "evidence": "L184092"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L184093 a4"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L184094"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "field_u8_3",
+    "confidence": "unknown",
+    "evidence": "L184096 v12[i]"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "field_u8_4_n14",
+    "confidence": "unknown",
+    "evidence": "L184097"
+   },
+   {
+    "index": 6,
+    "type": "u32",
+    "name": "field_u32",
+    "confidence": "unknown",
+    "evidence": "L184099"
+   }
+  ],
+  "pairing": "req -> recv79",
+  "evidence_refs": [
+   "VA004CD379 L184089"
+  ],
+  "open_questions": [
+   "which u8 is mode/max-players/map-mode unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 76,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "join_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_entry_field44_index",
+    "confidence": "inferred",
+    "evidence": "VA004C4D93 L177600-177601 entry+44"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "session_id",
+    "confidence": "inferred",
+    "evidence": "L177602 entry+68"
+   },
+   {
+    "index": 2,
+    "type": "u8?",
+    "name": "locale128_marker_const1",
+    "confidence": "inferred",
+    "evidence": "L177603-177604 only if sub_59DBD9()==128"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "room_password",
+    "confidence": "proved",
+    "evidence": "L177566-177588 CSessionPasswdDlg if entry+72 locked; L177607 write"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "char_count",
+    "confidence": "inferred",
+    "evidence": "L177597 sub_5D949D count; L177610"
+   },
+   {
+    "index": 5,
+    "type": "u8[]",
+    "name": "char_grade_or_id_list",
+    "confidence": "inferred",
+    "evidence": "L177613-177622 loop, default12"
+   }
+  ],
+  "pairing": "req -> recv80 join result",
+  "evidence_refs": [
+   "VA004C4D93 L177598",
+   "invite-accept site VA004C7D37 L180093 (u16,u32,u8=0,u8 count,u8[])"
+  ],
+  "open_questions": [
+   "invite-accept variant has u8=0 before count and no password string: two wire shapes or locale difference"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 77,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "quick_join_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "char_count",
+    "confidence": "inferred",
+    "evidence": "VA004C83BA L180195-180200"
+   },
+   {
+    "index": 1,
+    "type": "u8[]",
+    "name": "char_grade_or_id_list",
+    "confidence": "inferred",
+    "evidence": "L180196 sub_4C8332 builds list; L180201-180205"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "quick_join_kind_0_or_14",
+    "confidence": "inferred",
+    "evidence": "L180194 a2?0xE:0; L180207"
+   }
+  ],
+  "pairing": "req -> recv81 quick-join result (inferred)",
+  "evidence_refs": [
+   "VA004C83BA L180198",
+   "callers L181173/L181179"
+  ],
+  "open_questions": [
+   "kind 14 meaning unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 79,
+  "channel": "game(ctor_3):guild",
+  "family": "02-lobby-room",
+  "name": "create_guild_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "VA004C070B L173642"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L173643 a3"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L173644"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "grade_or_char_field_default12",
+    "confidence": "inferred",
+    "evidence": "L173647-173654"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "field_u8_3",
+    "confidence": "unknown",
+    "evidence": "L173657 a4"
+   },
+   {
+    "index": 5,
+    "type": "u32?",
+    "name": "field_u32_feature_gated",
+    "confidence": "unknown",
+    "evidence": "L173660-173669 if sub_4DD5CF() and a4"
+   }
+  ],
+  "pairing": "req -> recv79 create result (same number, direction differs)",
+  "evidence_refs": [
+   "VA004C070B L173640; guard this+6499 guild flag L173635"
+  ],
+  "open_questions": [
+   "no password string unlike send75"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 80,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "request_room_list_page",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "page_index",
+    "confidence": "inferred",
+    "evidence": "VA004A496F L148523-148528 page=this+2029+a2 pending this+2030=1"
+   }
+  ],
+  "pairing": "req -> recv66 room list page (pending cleared L148940)",
+  "evidence_refs": [
+   "VA004A496F L148526",
+   "lobby enter L181696"
+  ],
+  "open_questions": [
+   "page size unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 81,
+  "channel": "game(ctor_3):normal",
+  "family": "02-lobby-room",
+  "name": "quick_join_normal_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "char_count",
+    "confidence": "inferred",
+    "evidence": "CNormalLobbyStrategy::sub_4CCCE2 VA004CCCE2 L183807"
+   },
+   {
+    "index": 1,
+    "type": "u8[]",
+    "name": "char_grade_or_id_list",
+    "confidence": "inferred",
+    "evidence": "L183808-183819 loop default12"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "field_u32",
+    "confidence": "unknown",
+    "evidence": "L183829"
+   }
+  ],
+  "pairing": "req -> recv81 (same number)",
+  "evidence_refs": [
+   "L183805 strategy vtable+48"
+  ],
+  "open_questions": [
+   "difference vs send77 unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 83,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "leave_session_signal",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "signal; sent on recv75 in CStage",
+  "evidence_refs": [
+   "VA004B94A6 L167045 no writes; caller CStage handler opcode75 L171201"
+  ],
+  "open_questions": [
+   "exact trigger semantics of recv75 unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 84,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "change_room_info",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "VA004D688D L192242; VA004D696C L192284"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "room_password",
+    "confidence": "inferred",
+    "evidence": "L192243/L192285"
+   },
+   {
+    "index": 2,
+    "type": "u8?",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L192244 only in 4-arg variant"
+   },
+   {
+    "index": 3,
+    "type": "u8?",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L192245 only in 4-arg variant"
+   }
+  ],
+  "pairing": "req -> recv93 room info changed",
+  "evidence_refs": [
+   "chief-only guard sub_5A6AC3 L192224/L192266"
+  ],
+  "open_questions": [
+   "two wire shapes (2 vs 4 fields)"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 86,
+  "channel": "game(ctor_3):chatting",
+  "family": "02-lobby-room",
+  "name": "toggle_ready_or_start_chatting",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "toggle_value",
+    "confidence": "unknown",
+    "evidence": "VA004B2350 L160691-160693"
+   }
+  ],
+  "pairing": "req -> recv104 slot state (inferred)",
+  "evidence_refs": [
+   "L160646 pending==0 guard"
+  ],
+  "open_questions": [
+   "toggle semantics unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 86,
+  "channel": "game(ctor_3):prepare",
+  "family": "02-lobby-room",
+  "name": "toggle_ready_or_start_prepare",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "toggle_value",
+    "confidence": "unknown",
+    "evidence": "VA004D5B2F L191460-191462"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "map_id_or_checksum",
+    "confidence": "inferred",
+    "evidence": "L191463 dword_96EB20+136; InvalidGradeToGame L191516"
+   }
+  ],
+  "pairing": "req -> recv104/113 (inferred)",
+  "evidence_refs": [
+   "L191395"
+  ],
+  "open_questions": [
+   "relation to send93 start unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 87,
+  "channel": "game(ctor_3):chatting",
+  "family": "02-lobby-room",
+  "name": "select_map_chatting",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "map_id",
+    "confidence": "inferred",
+    "evidence": "VA004B247D L160718-160720 chief-only; pending=1 L160723"
+   }
+  ],
+  "pairing": "req -> recv109 map changed (clears pending1)",
+  "evidence_refs": [
+   "L160716"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "c2s",
+  "opcode": 87,
+  "channel": "game(ctor_3):prepare",
+  "family": "02-lobby-room",
+  "name": "select_map_prepare",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "map_id",
+    "confidence": "inferred",
+    "evidence": "VA004D1E59 L188212-188214 chief-only pending=1"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "map_checksum_or_id2",
+    "confidence": "unknown",
+    "evidence": "L188216"
+   }
+  ],
+  "pairing": "req -> recv109; guild variant recv87",
+  "evidence_refs": [
+   "L188210"
+  ],
+  "open_questions": [
+   "u32 meaning unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 88,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "set_slot_state_packed",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "packed_slot_high_nibble_state_low",
+    "confidence": "inferred",
+    "evidence": "VA004B8475 L165867 a3&0xF|16*a2; VA004D2A67 L188908; pending=6"
+   }
+  ],
+  "pairing": "req -> recv105 (clears pending6)",
+  "evidence_refs": [
+   "L165865/L188906"
+  ],
+  "open_questions": [
+   "state nibble enum unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 89,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "set_slot_value",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004B8065 L165641; VA004D0813 L186919; pending=5"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "slot_value",
+    "confidence": "unknown",
+    "evidence": "L165642/L186920"
+   }
+  ],
+  "pairing": "req -> recv106 (clears pending5)",
+  "evidence_refs": [
+   "L165639/L186917/L188938"
+  ],
+  "open_questions": [
+   "value enum (team/close?) unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 90,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "chief_set_slot_state_packed",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "packed_slot_high_nibble_state_low",
+    "confidence": "inferred",
+    "evidence": "VA004B84FF L165890 chief-only pending=2; VA004D2BB8 L188969"
+   }
+  ],
+  "pairing": "req -> recv107/104 (clears pending2)",
+  "evidence_refs": [
+   "L165888/L188967"
+  ],
+  "open_questions": [
+   "difference vs send88 unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 91,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "request_kick_or_ban_user",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "target_user_id",
+    "confidence": "inferred",
+    "evidence": "VA004B4A3E L162690 slot user id; VA004DAE65 L195378; ProcessOther/ProcessOtherPrepare strings"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "ban_kind_or_reason",
+    "confidence": "unknown",
+    "evidence": "L162692/L195380"
+   }
+  ],
+  "pairing": "req -> recv110 ban agree vote / recv111 ban result",
+  "evidence_refs": [
+   "L162688/L195376"
+  ],
+  "open_questions": [
+   "kind enum unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 92,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "ban_vote_response",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "target_user_id",
+    "confidence": "inferred",
+    "evidence": "VA004B3310 L161520 echoes recv110 u32; VA004D54B1 L191119"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "agree_flag",
+    "confidence": "inferred",
+    "evidence": "L161521/L191120 from BanAgree dialog result"
+   }
+  ],
+  "pairing": "resp to recv110 (proved pairing: same handler reads then sends)",
+  "evidence_refs": [
+   "L161518/L191117"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "c2s",
+  "opcode": 93,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "start_game",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "map_id",
+    "confidence": "inferred",
+    "evidence": "VA004D5DB1 L191583-191593 dword_96EB20[34]; pending=3; InvalidGradeToStart"
+   }
+  ],
+  "pairing": "req -> recv113 start sync / recv112 start result code",
+  "evidence_refs": [
+   "L191557"
+  ],
+  "open_questions": [
+   "pre-check sub_4D453A codes 1-18 local only"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 94,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "user_lookup_or_whisper_target",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "target_user_id",
+    "confidence": "inferred",
+    "evidence": "VA004B4F83 L163352-163354; VA004DB16C L195911-195913 same invite dialog switch"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "L163352"
+  ],
+  "open_questions": [
+   "purpose unknown; cross family05"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 95,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "slot_accessory_or_emotion",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004B1A3A L160258 bounds this+1982; VA004D2716 L188751"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L160259"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L160260"
+   },
+   {
+    "index": 3,
+    "type": "u16",
+    "name": "item_or_emotion_id",
+    "confidence": "unknown",
+    "evidence": "L160261"
+   }
+  ],
+  "pairing": "req -> recv115/121 slot accessory (inferred)",
+  "evidence_refs": [
+   "L160256/L188749"
+  ],
+  "open_questions": [
+   "also sent from CGameStage/CExchangeStage: cross family03/04"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 96,
+  "channel": "game(ctor_3):practice",
+  "family": "02-lobby-room",
+  "name": "practice_slot_setting",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004D0627 L186813-186815 range check 1..31 on value"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "slot_value",
+    "confidence": "unknown",
+    "evidence": "L186816; pending=8 L186820"
+   }
+  ],
+  "pairing": "req -> recv108 (clears pending8)",
+  "evidence_refs": [
+   "L186813"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "c2s",
+  "opcode": 98,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "leave_room_to_lobby",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "leave_kind",
+    "confidence": "unknown",
+    "evidence": "VA004B8E1D L166370-166372; callers shop-redirect fail L164695/L159710, stage exit"
+   }
+  ],
+  "pairing": "signal-like req; recv102/103 leave notifications to others (inferred)",
+  "evidence_refs": [
+   "L166365"
+  ],
+  "open_questions": [
+   "kind 0 vs 1 meaning unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 99,
+  "channel": "game(ctor_3):chatting",
+  "family": "02-lobby-room",
+  "name": "slot_item_list",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004B24F6 L160774-160776"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "item_count",
+    "confidence": "inferred",
+    "evidence": "L160777 (ptr diff)/12"
+   },
+   {
+    "index": 2,
+    "type": "u32[]",
+    "name": "item_triples_a",
+    "confidence": "unknown",
+    "evidence": "L160780 loop"
+   },
+   {
+    "index": 3,
+    "type": "u32[]",
+    "name": "item_triples_b",
+    "confidence": "unknown",
+    "evidence": "L160781"
+   },
+   {
+    "index": 4,
+    "type": "u32[]",
+    "name": "item_triples_c",
+    "confidence": "unknown",
+    "evidence": "L160782"
+   }
+  ],
+  "pairing": "req -> recv121 (inferred)",
+  "evidence_refs": [
+   "L160774"
+  ],
+  "open_questions": [
+   "triple semantics unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 150,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "prepare_signal_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "VA004D18B3 L187801 no writes; caller prepare L189078"
+  ],
+  "open_questions": [
+   "purpose unknown; empty payload proved"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 261,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "enter_shop_signal [cross]",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "req -> recv261 shop redirect",
+  "evidence_refs": [
+   "CLobbyStage::sub_4C99DC L181775 BannedWhileShop guard"
+  ],
+  "open_questions": [
+   "shop family boundary"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 282,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "signal_unknown_prepare_game",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "VA004DD5D3 L197334 no writes; callers L186586/L193422/L199614"
+  ],
+  "open_questions": [
+   "purpose unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 294,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "lobby_signal_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "VA004C135B L174361 no writes; caller lobby L181772"
+  ],
+  "open_questions": [
+   "purpose unknown"
+  ]
+ },
+ {
+  "direction": "c2s",
+  "opcode": 301,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "request_channel_info [cross family01]",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "req -> channel info response (family01)",
+  "evidence_refs": [
+   "CLobbyStage::sub_4C99DC L181903 LoadingChannelInfo"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "c2s",
+  "opcode": 338,
+  "channel": "game(ctor_3)",
+  "family": "02-lobby-room",
+  "name": "signal_unknown_feature32",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "VA004B94A6 L167050 no writes if sub_5CEA88(32)"
+  ],
+  "open_questions": [
+   "purpose unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 7,
+  "channel": "tcp_stage:lobby/chatting/session",
+  "family": "02-lobby-room",
+  "name": "channel_move_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "success_flag",
+    "confidence": "inferred",
+    "evidence": "VA004C55BA L177963 ==0 CantConnectChannel; VA004B3BF9 L161959; VA004B7B3E L165290"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field_u8",
+    "confidence": "unknown",
+    "evidence": "L177996/L161961/L165292"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "field_u32",
+    "confidence": "unknown",
+    "evidence": "L177997/L161962"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "server_ip_hostlong",
+    "confidence": "inferred",
+    "evidence": "L177998/L161963 checked !=0"
+   },
+   {
+    "index": 4,
+    "type": "u16",
+    "name": "server_port",
+    "confidence": "inferred",
+    "evidence": "L177999/L161964 checked !=0"
+   }
+  ],
+  "pairing": "resp to channel move (family01); lobby variant then sends op6 user list L178037",
+  "evidence_refs": [
+   "CLobbyStage handler VA004C86A2 L180440"
+  ],
+  "open_questions": [
+   "first u32/u8 meanings unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 15,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "guild_only_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "signal; dialog GuildUserOnly",
+  "evidence_refs": [
+   "VA004C5DE7 L178398-178414 no reads; lobby handler L180443"
+  ],
+  "open_questions": [
+   "empty payload proved (delegated body has no reads)"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 21,
+  "channel": "tcp_stage:session",
+  "family": "02-lobby-room",
+  "name": "room_chat_broadcast [cross family05]",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "sender_id",
+    "confidence": "inferred",
+    "evidence": "thunk VA004B719E jmp sub_4B070C (objdump 4B719E); CChatStage recv21 L159225 string string u8"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "chat_text",
+    "confidence": "inferred",
+    "evidence": "L159225"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "chat_kind",
+    "confidence": "unknown",
+    "evidence": "L159225"
+   }
+  ],
+  "pairing": "broadcast of send22",
+  "evidence_refs": [
+   "CSessionStage handler VA004B7DF2 L165423"
+  ],
+  "open_questions": [
+   "family05 owns semantics"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 25,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "receive_room_invite",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "VA004C7D37 L179894"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "session_id",
+    "confidence": "inferred",
+    "evidence": "L179895; stored j[92] L180086 on accept"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "inviter_or_room_title",
+    "confidence": "inferred",
+    "evidence": "L179898 ReceiveInvite dialog L179930"
+   },
+   {
+    "index": 3,
+    "type": "u8?",
+    "name": "locale128_field",
+    "confidence": "unknown",
+    "evidence": "L179900-179901 only if sub_59DBD9()==128"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "room_password_or_title2",
+    "confidence": "unknown",
+    "evidence": "L179909"
+   },
+   {
+    "index": 5,
+    "type": "u8?",
+    "name": "locale128_field2",
+    "confidence": "unknown",
+    "evidence": "L179910-179912"
+   }
+  ],
+  "pairing": "invite; accept sends op76 L180093",
+  "evidence_refs": [
+   "lobby handler L180446; guard sub_5ED6AA(11,7)"
+  ],
+  "open_questions": [
+   "string roles; RoomDestroyed/ReceiveInviteExchange branches by room type"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 63,
+  "channel": "tcp_stage:cstage",
+  "family": "02-lobby-room",
+  "name": "user_item_list_63",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "count",
+    "confidence": "proved",
+    "evidence": "docs/families/09"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "user_item_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 8"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u8",
+    "name": "category",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 20"
+   },
+   {
+    "index": 3,
+    "type": "repeat:string",
+    "name": "internal_item_path",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 32"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32 protected",
+    "name": "character_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 56"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u32 protected",
+    "name": "deco_code_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 68"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u32 protected",
+    "name": "deco_code_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 80"
+   },
+   {
+    "index": 7,
+    "type": "repeat:string",
+    "name": "name_string",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 92"
+   },
+   {
+    "index": 8,
+    "type": "repeat:u32",
+    "name": "unknown_u32_116",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 116"
+   },
+   {
+    "index": 9,
+    "type": "repeat:u8 plain",
+    "name": "unknown_u8_128",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 128"
+   },
+   {
+    "index": 10,
+    "type": "repeat:u8 conditional feature28",
+    "name": "feature28_u8",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 156"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "CStage handler L171167"
+  ],
+  "open_questions": [
+   "entry format not expanded in this family"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 65,
+  "channel": "tcp_stage:cstage",
+  "family": "02-lobby-room",
+  "name": "list_update_unknown2 [cross]",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8[]",
+    "name": "payload_unknown",
+    "confidence": "unknown",
+    "evidence": "VA004A03EB L144424 delegated; reads not in segment"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "CStage handler L171174"
+  ],
+  "open_questions": [
+   "delegated reader sub_4A03EB body needs expansion"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 66,
+  "channel": "tcp_stage:cstage",
+  "family": "02-lobby-room",
+  "name": "room_list_page",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "page_index",
+    "confidence": "inferred",
+    "evidence": "VA004A51B5 L148921 stored this+2029 L148941; pending this+2030=0 L148940"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "entry_count",
+    "confidence": "inferred",
+    "evidence": "L148923 loop"
+   },
+   {
+    "index": 2,
+    "type": "u8[]",
+    "name": "room_entries",
+    "confidence": "inferred",
+    "evidence": "L148925-148938 per-entry deserializer sub_4A4FBD; 11 slots cleared first"
+   }
+  ],
+  "pairing": "resp to send80",
+  "evidence_refs": [
+   "CStage handler L171180"
+  ],
+  "open_questions": [
+   "per-entry format = CGameSessionSlot fields, see recv82/84"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 67,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "lobby_refresh_signal",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "signal; clears lobby UI list this+2743 and global+128",
+  "evidence_refs": [
+   "VA004C192A L174664-174670 no packet reads; lobby handler L180414"
+  ],
+  "open_questions": [
+   "empty payload proved"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 69,
+  "channel": "tcp_stage:cstage",
+  "family": "02-lobby-room",
+  "name": "user_list_page",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "page_index",
+    "confidence": "inferred",
+    "evidence": "VA004A5114 L148879 stored this+1014 L148908; pending this+1016=0"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "entry_count",
+    "confidence": "inferred",
+    "evidence": "L148880 loop"
+   },
+   {
+    "index": 2,
+    "type": "repeat:string -> char buffer +8",
+    "name": "user_id",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 8"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u8 protected",
+    "name": "unknown_u8_80",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 80"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u8 protected",
+    "name": "unknown_u8_32",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 32"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u32 protected",
+    "name": "unknown_u32_44",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 44"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u16 protected",
+    "name": "unknown_u16_56",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 56"
+   },
+   {
+    "index": 7,
+    "type": "repeat:u32 protected",
+    "name": "guild_id_candidate",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 112"
+   },
+   {
+    "index": 8,
+    "type": "repeat:u32 plain",
+    "name": "unknown_u32_124",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 124"
+   },
+   {
+    "index": 9,
+    "type": "repeat:u32 plain",
+    "name": "unknown_u32_92",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 92"
+   },
+   {
+    "index": 10,
+    "type": "repeat:u32 protected-alt",
+    "name": "unknown_u32_96",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 96"
+   },
+   {
+    "index": 11,
+    "type": "repeat:u8 protected",
+    "name": "unknown_u8_276",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 276"
+   },
+   {
+    "index": 12,
+    "type": "repeat:u16 plain",
+    "name": "unknown_u16_108",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 108"
+   },
+   {
+    "index": 13,
+    "type": "repeat:3x u16 plain +356/+360/+364",
+    "name": "unknown_u16_x3",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 356"
+   }
+  ],
+  "pairing": "resp to send64",
+  "evidence_refs": [
+   "CStage handler L171183"
+  ],
+  "open_questions": [
+   "entry format cross family05"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 70,
+  "channel": "tcp_typed_enGameServerPacket",
+  "family": "02-lobby-room",
+  "name": "PUserInfoResult [cross, RTTI proved name]",
+  "name_confidence": "proved",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "has_user_info",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 36"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "info_kind_or_self_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 28"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "conditional_u8_kind1",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 32"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "nickname",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 68"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "gender",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 140"
+   },
+   {
+    "index": 5,
+    "type": "string",
+    "name": "profile_text_long",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 428"
+   },
+   {
+    "index": 6,
+    "type": "string",
+    "name": "profile_text",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 404"
+   },
+   {
+    "index": 7,
+    "type": "u8",
+    "name": "public_flag",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 400"
+   },
+   {
+    "index": 8,
+    "type": "string conditional feature4",
+    "name": "feature4_string",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 308"
+   },
+   {
+    "index": 9,
+    "type": "u32",
+    "name": "win_count",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 144"
+   },
+   {
+    "index": 10,
+    "type": "u32",
+    "name": "draw_count",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 148"
+   },
+   {
+    "index": 11,
+    "type": "u32",
+    "name": "lose_count",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 152"
+   },
+   {
+    "index": 12,
+    "type": "u32",
+    "name": "ladder_point_or_score_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 164"
+   },
+   {
+    "index": 13,
+    "type": "u32",
+    "name": "ladder_point_or_score_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 168"
+   },
+   {
+    "index": 14,
+    "type": "u8",
+    "name": "unknown_u8_341",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 341"
+   },
+   {
+    "index": 15,
+    "type": "u32",
+    "name": "unknown_u32_344",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 344"
+   },
+   {
+    "index": 16,
+    "type": "string",
+    "name": "guild_or_title_string",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 348"
+   },
+   {
+    "index": 17,
+    "type": "u16",
+    "name": "unknown_u16_372",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 372"
+   },
+   {
+    "index": 18,
+    "type": "string",
+    "name": "unknown_string_376",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 376"
+   },
+   {
+    "index": 19,
+    "type": "u32",
+    "name": "grade_stat_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 180"
+   },
+   {
+    "index": 20,
+    "type": "u8",
+    "name": "grade_index",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 184"
+   },
+   {
+    "index": 21,
+    "type": "u32",
+    "name": "win_point_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 188"
+   },
+   {
+    "index": 22,
+    "type": "u32",
+    "name": "win_point_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 192"
+   },
+   {
+    "index": 23,
+    "type": "u32",
+    "name": "win_lose_stat",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 196"
+   },
+   {
+    "index": 24,
+    "type": "u32",
+    "name": "rank",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 200"
+   },
+   {
+    "index": 25,
+    "type": "u32",
+    "name": "unknown_u32_204",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 204"
+   },
+   {
+    "index": 26,
+    "type": "u32",
+    "name": "unknown_u32_208",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 208"
+   },
+   {
+    "index": 27,
+    "type": "u32",
+    "name": "unknown_u32_212",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 212"
+   },
+   {
+    "index": 28,
+    "type": "10x u32 conditional feature9",
+    "name": "feature9_array_a[10]",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 216"
+   },
+   {
+    "index": 29,
+    "type": "10x u8 conditional",
+    "name": "feature9_array_b[10]",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 256"
+   },
+   {
+    "index": 30,
+    "type": "10x u32 conditional",
+    "name": "feature9_array_c[10]",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 268"
+   },
+   {
+    "index": 31,
+    "type": "u32",
+    "name": "unknown_u32_156",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 156"
+   },
+   {
+    "index": 32,
+    "type": "u32",
+    "name": "unknown_u32_160",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 160"
+   },
+   {
+    "index": 33,
+    "type": "string",
+    "name": "unknown_string_452",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 452"
+   },
+   {
+    "index": 34,
+    "type": "u16",
+    "name": "unknown_u16_476",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 476"
+   },
+   {
+    "index": 35,
+    "type": "string",
+    "name": "user_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 44"
+   },
+   {
+    "index": 36,
+    "type": "string",
+    "name": "title_or_guild_string",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 92"
+   },
+   {
+    "index": 37,
+    "type": "string",
+    "name": "guild_name_or_motto",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 116"
+   },
+   {
+    "index": 38,
+    "type": "u32",
+    "name": "unknown_u32_172",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 172"
+   },
+   {
+    "index": 39,
+    "type": "u32",
+    "name": "unknown_u32_176",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 176"
+   },
+   {
+    "index": 40,
+    "type": "u32",
+    "name": "unknown_u32_332",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 332"
+   },
+   {
+    "index": 41,
+    "type": "u32",
+    "name": "unknown_u32_336",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 336"
+   },
+   {
+    "index": 42,
+    "type": "u8",
+    "name": "unknown_u8_340",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 340"
+   },
+   {
+    "index": 43,
+    "type": "u32",
+    "name": "guild_id_or_couple_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 480"
+   },
+   {
+    "index": 44,
+    "type": "4x u32 if +480!=0",
+    "name": "conditional_u32_x4",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 484"
+   },
+   {
+    "index": 45,
+    "type": "u32",
+    "name": "unknown_u32_40",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 40"
+   },
+   {
+    "index": 46,
+    "type": "u32",
+    "name": "couple_or_partner_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 500"
+   },
+   {
+    "index": 47,
+    "type": "u8",
+    "name": "unknown_u8_504",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 504"
+   },
+   {
+    "index": 48,
+    "type": "string",
+    "name": "partner_name",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 508"
+   },
+   {
+    "index": 49,
+    "type": "u32",
+    "name": "unknown_u32_532",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 532"
+   },
+   {
+    "index": 50,
+    "type": "string",
+    "name": "unknown_string_536",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 536"
+   },
+   {
+    "index": 51,
+    "type": "string",
+    "name": "unknown_string_560",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 560"
+   }
+  ],
+  "pairing": "resp to send66",
+  "evidence_refs": [
+   "RTTI CPacket<PUserInfoResult,enGameServerPacket,70>"
+  ],
+  "open_questions": [
+   "field semantics family05/shop"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 75,
+  "channel": "tcp_stage:cstage",
+  "family": "02-lobby-room",
+  "name": "session_signal_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "trigger: client sends op83 (+338 if feature32)",
+  "evidence_refs": [
+   "VA004B94A6 L167026 no reads; CStage handler L171186"
+  ],
+  "open_questions": [
+   "empty payload proved; purpose unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 76,
+  "channel": "tcp_stage:cstage",
+  "family": "02-lobby-room",
+  "name": "session_id_notice",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "session_or_user_id",
+    "confidence": "inferred",
+    "evidence": "VA004B945F L167011 compared to local id sub_5D3C81"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "CStage handler L171189"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 79,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "create_room_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "proved",
+    "evidence": "VA004C3F09 L176756 switch: 0 success,1 SameRoomExist,2 NoEmptySlot,3 CantCreateRoom,4 NoAuthority,5 InvalidGradeCreate,6 InvalidLucciCreate,7 InvalidGachaponCreate,8 DontHaveTMItemCreate"
+   },
+   {
+    "index": 1,
+    "type": "u8?",
+    "name": "strategy_field_exchange",
+    "confidence": "unknown",
+    "evidence": "success: strategy+16; Exchange VA004CABE3 L182106 u8,u16,u32"
+   },
+   {
+    "index": 2,
+    "type": "u16?",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "Normal VA004CCE53 L183887 / Mission L183240 / Ladder L182597"
+   },
+   {
+    "index": 3,
+    "type": "u32?",
+    "name": "session_id",
+    "confidence": "inferred",
+    "evidence": "L183888 stored j[92]"
+   },
+   {
+    "index": 4,
+    "type": "u8?",
+    "name": "room_mode",
+    "confidence": "inferred",
+    "evidence": "L183889 stored j+93"
+   },
+   {
+    "index": 5,
+    "type": "u8?",
+    "name": "field_u8_normal_only",
+    "confidence": "unknown",
+    "evidence": "L183890 stored j[2002]"
+   },
+   {
+    "index": 6,
+    "type": "u8?",
+    "name": "field_u8_normal_only2",
+    "confidence": "unknown",
+    "evidence": "L183891 stored j[2014]"
+   }
+  ],
+  "pairing": "resp to send75/79; success stage12 prepare (exchange 17/18)",
+  "evidence_refs": [
+   "lobby handler L180417"
+  ],
+  "open_questions": [
+   "success payload shape depends on lobby strategy: not fixed"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 80,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "join_room_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "proved",
+    "evidence": "VA004C77C2 L179590: 0 success,1 WrongPassword,2 CantJoinRoom,3 InvalidGrade,4 InvalidLucci,5 InvalidGachapon,6 DontHaveTMItemJoin"
+   },
+   {
+    "index": 1,
+    "type": "u8?",
+    "name": "strategy_field",
+    "confidence": "unknown",
+    "evidence": "success strategy+24: Normal/Mission u8->j[2014] L183756/L183225, Exchange u8 stage17/18 L182034, Ladder none L182581"
+   },
+   {
+    "index": 2,
+    "type": "u16",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "VA004C455D L177074"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8",
+    "confidence": "unknown",
+    "evidence": "L177075 stored j[2002]"
+   }
+  ],
+  "pairing": "resp to send76; success stage12",
+  "evidence_refs": [
+   "lobby handler L180420"
+  ],
+  "open_questions": [
+   "strategy-dependent success shape"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 81,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "quick_join_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "proved",
+    "evidence": "VA004C4635 L177139: 0 success,1 CantFindEmptyRoom,2 InvalidGrade,3 InvalidLucci,4 InvalidGachapon,5 DontHaveTMItemJoin"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "L177346"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "discarded_u32",
+    "confidence": "unknown",
+    "evidence": "L177347 read and discarded"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8",
+    "confidence": "unknown",
+    "evidence": "L177348 stored j[2002] L177368"
+   }
+  ],
+  "pairing": "resp to send77/81",
+  "evidence_refs": [
+   "lobby handler L180423"
+  ],
+  "open_questions": [
+   "discarded u32 may be session_id duplicate"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 82,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "room_list_entry_full",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "CLobbyStage::sub_4C1E57 VA004C1E57 L174950 sub_4C1AC6 index"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "session_id",
+    "confidence": "inferred",
+    "evidence": "VA004C1B1B L174814 entry+68"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "L174815 entry+8 string"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "locked_flag",
+    "confidence": "inferred",
+    "evidence": "L174816 entry+72; password dialog if !=0 L177566"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "room_mode",
+    "confidence": "inferred",
+    "evidence": "L174818 entry+84; stored j+93 on join L177088"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "playing_flag",
+    "confidence": "inferred",
+    "evidence": "L174820 entry+108; joinable if ==0 VA004C2083 L175067"
+   },
+   {
+    "index": 6,
+    "type": "u16",
+    "name": "map_id",
+    "confidence": "inferred",
+    "evidence": "L174822 entry+120"
+   },
+   {
+    "index": 7,
+    "type": "u8",
+    "name": "current_players",
+    "confidence": "proved",
+    "evidence": "L174824 entry+132; %d/%d render L173438"
+   },
+   {
+    "index": 8,
+    "type": "u8",
+    "name": "max_players",
+    "confidence": "proved",
+    "evidence": "L174826 entry+144; cur<max joinable L175067"
+   },
+   {
+    "index": 9,
+    "type": "u8",
+    "name": "room_badge_type",
+    "confidence": "inferred",
+    "evidence": "L174829 entry+96 (u32 protected); values 10-13 icon, docs/families/09"
+   },
+   {
+    "index": 10,
+    "type": "u32",
+    "name": "guild_id",
+    "confidence": "inferred",
+    "evidence": "L174831 entry+168; UnknownGuild lookup render"
+   },
+   {
+    "index": 11,
+    "type": "u8",
+    "name": "guild_flag",
+    "confidence": "inferred",
+    "evidence": "L174833 entry+156"
+   }
+  ],
+  "pairing": "room list update (unsolicited / page)",
+  "evidence_refs": [
+   "lobby handler L180426 vtable+340"
+  ],
+  "open_questions": [
+   "Phase1 missed leading u16 index; mode/map/guild names inferred"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 83,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "room_detail_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "valid_flag",
+    "confidence": "proved",
+    "evidence": "VA004C3DEB L176662 !=0 else NotValidRoomInfo"
+   },
+   {
+    "index": 1,
+    "type": "u8[]",
+    "name": "slot_entries_loop",
+    "confidence": "inferred",
+    "evidence": "strategy+28: Normal/Mission 8 slots VA004CC3D0 L183325, Exchange 12 VA004CAE5C L182225; per slot u8 present,u8,string,u16,u8,u8"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "trailing_u32",
+    "confidence": "unknown",
+    "evidence": "L183341/L182241 sub_47E9E3"
+   }
+  ],
+  "pairing": "resp to send67",
+  "evidence_refs": [
+   "lobby handler L180406"
+  ],
+  "open_questions": [
+   "slot entry field names unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 84,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "room_list_entry_short",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "CLobbyStage::sub_4C1E90 VA004C1E90 L174964"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "session_id",
+    "confidence": "inferred",
+    "evidence": "VA004C1C0A L174848"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "L174849"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "locked_flag",
+    "confidence": "inferred",
+    "evidence": "L174850 entry+72"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "room_mode",
+    "confidence": "inferred",
+    "evidence": "L174852 entry+84"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "current_players",
+    "confidence": "inferred",
+    "evidence": "L174861 entry+132"
+   },
+   {
+    "index": 6,
+    "type": "u8",
+    "name": "max_players",
+    "confidence": "inferred",
+    "evidence": "L174858 entry+144"
+   },
+   {
+    "index": 7,
+    "type": "u8",
+    "name": "room_badge_type",
+    "confidence": "inferred",
+    "evidence": "entry+96; docs/families/09 recv84 correction"
+   },
+   {
+    "index": 8,
+    "type": "u32",
+    "name": "guild_id",
+    "confidence": "inferred",
+    "evidence": "L174863 entry+168"
+   },
+   {
+    "index": 9,
+    "type": "u8",
+    "name": "guild_flag",
+    "confidence": "inferred",
+    "evidence": "L174865 entry+156"
+   }
+  ],
+  "pairing": "room list update",
+  "evidence_refs": [
+   "lobby handler L180386 vtable+344"
+  ],
+  "open_questions": [
+   "note max/current order swapped vs recv82; no map/field96"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 85,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "room_list_entry_delta",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "CLobbyStage::sub_4C3ED0 VA004C3ED0 L176707"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "session_id_match",
+    "confidence": "inferred",
+    "evidence": "VA004C32E4 L176115 must equal entry+68"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "change_mask",
+    "confidence": "proved",
+    "evidence": "L176118 bits:1 playing,2 map+guild,4 cur,8 max,0x20 locked,0x10 title,0x40 guild_flag,0x80 title+locked+field96+mode"
+   },
+   {
+    "index": 3,
+    "type": "u8?",
+    "name": "playing_flag",
+    "confidence": "inferred",
+    "evidence": "L176121 bit1"
+   },
+   {
+    "index": 4,
+    "type": "u16?",
+    "name": "map_id",
+    "confidence": "inferred",
+    "evidence": "L176126 bit2"
+   },
+   {
+    "index": 5,
+    "type": "u32?",
+    "name": "guild_id",
+    "confidence": "inferred",
+    "evidence": "L176128 bit2"
+   },
+   {
+    "index": 6,
+    "type": "u8?",
+    "name": "current_players",
+    "confidence": "inferred",
+    "evidence": "L176133 bit4"
+   },
+   {
+    "index": 7,
+    "type": "u8?",
+    "name": "max_players",
+    "confidence": "inferred",
+    "evidence": "L176138 bit8"
+   },
+   {
+    "index": 8,
+    "type": "u8?",
+    "name": "locked_flag",
+    "confidence": "inferred",
+    "evidence": "L176143 bit0x20"
+   },
+   {
+    "index": 9,
+    "type": "string?",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "L176150 bit0x10"
+   },
+   {
+    "index": 10,
+    "type": "u8?",
+    "name": "guild_flag",
+    "confidence": "inferred",
+    "evidence": "L176157 bit0x40"
+   },
+   {
+    "index": 11,
+    "type": "string?",
+    "name": "room_title2",
+    "confidence": "inferred",
+    "evidence": "L176164 bit0x80"
+   },
+   {
+    "index": 12,
+    "type": "u8?",
+    "name": "locked_flag2",
+    "confidence": "inferred",
+    "evidence": "L176166 bit0x80"
+   },
+   {
+    "index": 13,
+    "type": "u8?",
+    "name": "room_badge_type",
+    "confidence": "inferred",
+    "evidence": "L176168 bit0x80; values 10-13 icon, docs/families/09"
+   },
+   {
+    "index": 14,
+    "type": "u8?",
+    "name": "room_mode",
+    "confidence": "inferred",
+    "evidence": "L176170 bit0x80"
+   }
+  ],
+  "pairing": "delta update; conditional fields by mask (proved)",
+  "evidence_refs": [
+   "lobby handler L180389 vtable+348"
+  ],
+  "open_questions": [
+   "signed mask test v14<0 for 0x80 bit"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 86,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "room_list_entry_remove",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "VA004C2722 L175405 u16 (Phase1 said u32: corrected)"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "session_id_match",
+    "confidence": "inferred",
+    "evidence": "VA004C20E9 L175079 must equal entry+68, then valid=0 L175082"
+   }
+  ],
+  "pairing": "room removed from list",
+  "evidence_refs": [
+   "lobby handler L180392"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 87,
+  "channel": "tcp_stage:prepare-guild",
+  "family": "02-lobby-room",
+  "name": "guild_room_list_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "entry_count",
+    "confidence": "inferred",
+    "evidence": "VA004CF9D8 L186244 stored this+9146, loop count"
+   },
+   {
+    "index": 1,
+    "type": "u32[]",
+    "name": "entry_u32_a",
+    "confidence": "unknown",
+    "evidence": "L186254 loop"
+   },
+   {
+    "index": 2,
+    "type": "u32[]",
+    "name": "entry_u32_b",
+    "confidence": "unknown",
+    "evidence": "L186256"
+   },
+   {
+    "index": 3,
+    "type": "u32[]",
+    "name": "entry_u32_c",
+    "confidence": "unknown",
+    "evidence": "L186258"
+   }
+  ],
+  "pairing": "guild prepare only",
+  "evidence_refs": [
+   "CPrepareStageGuild handler VA004CFA4F L186273"
+  ],
+  "open_questions": [
+   "triple semantics unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 88,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "create_chatting_room_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "proved",
+    "evidence": "VA004C4B28 L177408: 0 success,2 NoEmptySlot,3 CantCreateRoom,8 DontHaveTMItemCreate (other codes unhandled)"
+   },
+   {
+    "index": 1,
+    "type": "u16?",
+    "name": "room_list_index",
+    "confidence": "inferred",
+    "evidence": "success strategy+52 Normal VA004CCC2D L183772; other strategies stub no-read"
+   },
+   {
+    "index": 2,
+    "type": "u32?",
+    "name": "session_id",
+    "confidence": "inferred",
+    "evidence": "L183773 stored j[92]; stage19 chatting L183780"
+   }
+  ],
+  "pairing": "resp to chatting-room create (send75 exchange?)",
+  "evidence_refs": [
+   "lobby handler L180395"
+  ],
+  "open_questions": [
+   "which send pairs exactly unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 93,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "room_info_changed",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "VA004D6A35 L192319 / VA004D6BC2 L192416 RoomInfoChanged"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "room_password",
+    "confidence": "inferred",
+    "evidence": "L192320/L192417"
+   },
+   {
+    "index": 2,
+    "type": "u8?",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L192418 only when sub_59DC29()==0"
+   },
+   {
+    "index": 3,
+    "type": "u8?",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L192419 only when sub_59DC29()==0"
+   }
+  ],
+  "pairing": "resp to send84; feature-flag two shapes",
+  "evidence_refs": [
+   "CPrepareStage handler L196983 VA004DA6E0 dispatch"
+  ],
+  "open_questions": [
+   "Phase1 flattened both branches into 4 strings: corrected"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 102,
+  "channel": "tcp_stage:session",
+  "family": "02-lobby-room",
+  "name": "set_player",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "CSetPlayerPacket ctor VA00437337 L53499 this+8"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "user_id",
+    "confidence": "inferred",
+    "evidence": "L53500 this+12"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_u8_16",
+    "confidence": "unknown",
+    "evidence": "L53501"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8_20",
+    "confidence": "unknown",
+    "evidence": "L53502"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "field_u8_36",
+    "confidence": "unknown",
+    "evidence": "L53503"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "discarded_u8",
+    "confidence": "unknown",
+    "evidence": "L53504"
+   },
+   {
+    "index": 6,
+    "type": "u8?",
+    "name": "field_u8_32_if_field16",
+    "confidence": "unknown",
+    "evidence": "L53505-53508 conditional, else -1"
+   },
+   {
+    "index": 7,
+    "type": "bytes[3]",
+    "name": "slot_state_bytes",
+    "confidence": "inferred",
+    "evidence": "L53509 this+24"
+   },
+   {
+    "index": 8,
+    "type": "u8[]",
+    "name": "cuser_info",
+    "confidence": "inferred",
+    "evidence": "L53517 sub_4A42E8 CUser deserializer: string,u8,u8,u32,u16,u32,u32,u32,u32,u8,u16,u16,u16,u16 (L148188-148212)"
+   },
+   {
+    "index": 9,
+    "type": "u32",
+    "name": "field_u32",
+    "confidence": "unknown",
+    "evidence": "L53518 sub_4A43F7"
+   },
+   {
+    "index": 10,
+    "type": "u8",
+    "name": "field_u8_40",
+    "confidence": "unknown",
+    "evidence": "L53520"
+   },
+   {
+    "index": 11,
+    "type": "string?",
+    "name": "feature15_string",
+    "confidence": "unknown",
+    "evidence": "L53522-53527 if sub_5CEA88(15)"
+   },
+   {
+    "index": 12,
+    "type": "u32?",
+    "name": "feature15_u32",
+    "confidence": "unknown",
+    "evidence": "L53528"
+   }
+  ],
+  "pairing": "slot player set (join/leave update)",
+  "evidence_refs": [
+   "CSessionStage vtable+328 VA004B71EE L164723 RTTI CSetPlayerPacket"
+  ],
+  "open_questions": [
+   "CUser subfields cross avatar family"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 102,
+  "channel": "tcp_stage:slot",
+  "family": "02-lobby-room",
+  "name": "set_player_on_prepare",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8[]",
+    "name": "set_player_packet",
+    "confidence": "inferred",
+    "evidence": "CSetPlayerOnPreparePacket ctor VA004376E4 L53648 = CSetPlayerPacket + CSlotAccessoryPacket"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "accessory_count1",
+    "confidence": "inferred",
+    "evidence": "CSlotAccessoryPacket VA00437484 L53570; if !=0 discarded u8 + loop u8,u16"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "accessory_count2",
+    "confidence": "inferred",
+    "evidence": "L53582; loop 3xu32"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8_29",
+    "confidence": "unknown",
+    "evidence": "L53594"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "field_u8_30",
+    "confidence": "unknown",
+    "evidence": "L53595"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "field_u8_31",
+    "confidence": "unknown",
+    "evidence": "L53596"
+   },
+   {
+    "index": 6,
+    "type": "u32",
+    "name": "field_u32_33",
+    "confidence": "unknown",
+    "evidence": "L53597"
+   },
+   {
+    "index": 7,
+    "type": "u8",
+    "name": "accessory_count3",
+    "confidence": "inferred",
+    "evidence": "L53598 loop 3xu32"
+   }
+  ],
+  "pairing": "slot player+accessory set in chatting/prepare",
+  "evidence_refs": [
+   "CSlotStage vtable+328 VA004B89E4 L166118 RTTI name proved"
+  ],
+  "open_questions": [
+   "accessory triple semantics cross avatar family"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 103,
+  "channel": "tcp_stage:session",
+  "family": "02-lobby-room",
+  "name": "player_left_session",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i8",
+    "name": "slot_index_signed",
+    "confidence": "inferred",
+    "evidence": "VA004B789B L165139 char, >=0 check"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "user_id",
+    "confidence": "inferred",
+    "evidence": "L165140"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "leave_kind",
+    "confidence": "inferred",
+    "evidence": "L165141: observer/banned-by-super-chief/leave strings L165159-165216"
+   }
+  ],
+  "pairing": "leave/kick notification",
+  "evidence_refs": [
+   "CSessionStage vtable+336"
+  ],
+  "open_questions": [
+   "signed slot: negative means self?"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 103,
+  "channel": "tcp_stage:chatting",
+  "family": "02-lobby-room",
+  "name": "player_left_chatting",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i8",
+    "name": "slot_index_signed",
+    "confidence": "inferred",
+    "evidence": "VA004B2CD1 L161166"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "user_id",
+    "confidence": "inferred",
+    "evidence": "L161167"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "leave_kind",
+    "confidence": "inferred",
+    "evidence": "L161168 BannedByLeader/Super/Chief strings"
+   }
+  ],
+  "pairing": "leave/kick notification",
+  "evidence_refs": [
+   "CChattingStage vtable+336"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 103,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "player_left_prepare",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "discarded_u16",
+    "confidence": "unknown",
+    "evidence": "VA004D4154 L190082 read discarded (differs from session/chatting)"
+   },
+   {
+    "index": 1,
+    "type": "i8",
+    "name": "slot_index_signed",
+    "confidence": "inferred",
+    "evidence": "L190083 sign bit check (v5&0x80)==0 and < slot count"
+   }
+  ],
+  "pairing": "leave/kick notification",
+  "evidence_refs": [
+   "CPrepareStage vtable+336"
+  ],
+  "open_questions": [
+   "no user_id/kind fields in prepare variant"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 104,
+  "channel": "tcp_stage:chatting",
+  "family": "02-lobby-room",
+  "name": "slot_state_chatting",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "packed_slot_state",
+    "confidence": "inferred",
+    "evidence": "VA004B45B9 L162430 signed range check"
+   },
+   {
+    "index": 1,
+    "type": "bytes[3]",
+    "name": "slot_state_bits",
+    "confidence": "inferred",
+    "evidence": "L162431"
+   }
+  ],
+  "pairing": "resp to send86/90 (inferred)",
+  "evidence_refs": [
+   "CChattingStage vtable+352"
+  ],
+  "open_questions": [
+   "bit meanings unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 104,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "slot_state_prepare",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "packed_slot_state",
+    "confidence": "inferred",
+    "evidence": "VA004D9D08 L194514"
+   },
+   {
+    "index": 1,
+    "type": "bytes[3]",
+    "name": "slot_state_bits",
+    "confidence": "inferred",
+    "evidence": "L194515"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_u8",
+    "confidence": "unknown",
+    "evidence": "L194518 PRE_Bt_Start UI update"
+   }
+  ],
+  "pairing": "resp to send86/90",
+  "evidence_refs": [
+   "CPrepareStage vtable+352"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 104,
+  "channel": "tcp_stage:practice",
+  "family": "02-lobby-room",
+  "name": "slot_state_practice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004D0980 L186983"
+   },
+   {
+    "index": 1,
+    "type": "bytes[3]",
+    "name": "slot_state_bits",
+    "confidence": "inferred",
+    "evidence": "L186990"
+   },
+   {
+    "index": 2,
+    "type": "u8?",
+    "name": "field_u8_if_nonzero",
+    "confidence": "unknown",
+    "evidence": "L187016 conditional"
+   },
+   {
+    "index": 3,
+    "type": "u16?",
+    "name": "field_u16_conditional",
+    "confidence": "unknown",
+    "evidence": "L187018"
+   }
+  ],
+  "pairing": "practice variant",
+  "evidence_refs": [
+   "CPrepareStagePractice vtable+352"
+  ],
+  "open_questions": [
+   "conditional tail"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 105,
+  "channel": "tcp_stage:chatting",
+  "family": "02-lobby-room",
+  "name": "slot_team_chatting",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "packed_slot_state",
+    "confidence": "inferred",
+    "evidence": "VA004B2138 L160567 high nibble slot, low state; clears pending6"
+   }
+  ],
+  "pairing": "resp to send88",
+  "evidence_refs": [
+   "CChattingStage handler L164027"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 105,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "slot_team_prepare",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "packed_slot_state",
+    "confidence": "inferred",
+    "evidence": "VA004D4434 L190214"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L190217"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "packed_slot2_state2",
+    "confidence": "inferred",
+    "evidence": "L190218 second slot nibble, 15=none L190234"
+   }
+  ],
+  "pairing": "resp to send88",
+  "evidence_refs": [
+   "CPrepareStage handler L196990"
+  ],
+  "open_questions": [
+   "two slots updated at once"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 106,
+  "channel": "tcp_stage:chatting",
+  "family": "02-lobby-room",
+  "name": "slot_value_chatting",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004B21E6 L160589"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "slot_value",
+    "confidence": "unknown",
+    "evidence": "L160590 clears pending5"
+   }
+  ],
+  "pairing": "resp to send89",
+  "evidence_refs": [
+   "CChattingStage vtable+340"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 106,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "slot_value_prepare",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004D35DA L189531"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "slot_value",
+    "confidence": "unknown",
+    "evidence": "L189532"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "discarded_u8",
+    "confidence": "unknown",
+    "evidence": "L189533"
+   }
+  ],
+  "pairing": "resp to send89",
+  "evidence_refs": [
+   "CPrepareStage vtable+340; practice VA004D089D same shape"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 107,
+  "channel": "tcp_stage:chatting/prepare",
+  "family": "02-lobby-room",
+  "name": "ready_state",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "ready_or_chief_state",
+    "confidence": "inferred",
+    "evidence": "VA004B22AE L160614 chatting; VA004D2888 L188793 prepare; clears pending2 if chief"
+   }
+  ],
+  "pairing": "resp to send90",
+  "evidence_refs": [
+   "handlers L164033/L196971"
+  ],
+  "open_questions": [
+   "value enum unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 107,
+  "channel": "tcp_stage:practice",
+  "family": "02-lobby-room",
+  "name": "practice_ready_state",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004D0B76 L187048"
+   },
+   {
+    "index": 1,
+    "type": "u16?",
+    "name": "field_u16_if_zero",
+    "confidence": "unknown",
+    "evidence": "L187055-187056 conditional"
+   }
+  ],
+  "pairing": "practice variant",
+  "evidence_refs": [
+   "CPrepareStagePractice vtable+356"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 108,
+  "channel": "tcp_stage:practice",
+  "family": "02-lobby-room",
+  "name": "practice_slot_setting_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004D05C1 L186780"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "slot_value",
+    "confidence": "unknown",
+    "evidence": "L186781 clears pending8"
+   }
+  ],
+  "pairing": "resp to send96",
+  "evidence_refs": [
+   "practice handler L186890"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 109,
+  "channel": "tcp_stage:chatting",
+  "family": "02-lobby-room",
+  "name": "map_changed_chatting",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "map_id",
+    "confidence": "inferred",
+    "evidence": "VA004B20F6 L160552 stored j+96; clears pending1"
+   }
+  ],
+  "pairing": "resp to send87",
+  "evidence_refs": [
+   "chatting handler L164035"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 109,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "map_changed_prepare",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "map_id",
+    "confidence": "inferred",
+    "evidence": "VA004D27E4 L188769 stored j+96 (Phase1 said u32: corrected)"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "map_checksum_or_id2",
+    "confidence": "unknown",
+    "evidence": "L188773"
+   }
+  ],
+  "pairing": "resp to send87",
+  "evidence_refs": [
+   "prepare handler L196937"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 110,
+  "channel": "tcp_stage:chatting/prepare",
+  "family": "02-lobby-room",
+  "name": "ban_vote_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "target_user_id",
+    "confidence": "inferred",
+    "evidence": "VA004B3310 L161463 / VA004D54B1 L191062 BanAgree dialog"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "target_user_id_str",
+    "confidence": "inferred",
+    "evidence": "L161466/L191065"
+   }
+  ],
+  "pairing": "req -> send92 vote response (proved)",
+  "evidence_refs": [
+   "handlers L164020/L196940"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 111,
+  "channel": "tcp_stage:chatting/prepare",
+  "family": "02-lobby-room",
+  "name": "ban_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "ban_result_code",
+    "confidence": "proved",
+    "evidence": "VA004B5F62 L163714: 0 SendBanMsg,1 ProcessBanMsg,2 BanUser,3 CannotBan,5 BanReflect"
+   },
+   {
+    "index": 1,
+    "type": "string?",
+    "name": "target_user_id_str",
+    "confidence": "inferred",
+    "evidence": "L163771/L163805/L163871 only codes 2,3,5"
+   }
+  ],
+  "pairing": "resp to send91",
+  "evidence_refs": [
+   "handlers L163993/L196943"
+  ],
+  "open_questions": [
+   "code4 unhandled"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 112,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "start_game_result_code",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "inferred",
+    "evidence": "VA004D9F26 L194592: 0 ok, 1-7/9/13-15/18 error dialog sub_4D47D5; clears pending3"
+   }
+  ],
+  "pairing": "resp to send93",
+  "evidence_refs": [
+   "prepare handler L196946"
+  ],
+  "open_questions": [
+   "Phase1 empty-read: corrected, not signal"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 113,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "start_game_sync",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8[]",
+    "name": "slot_loop_8",
+    "confidence": "inferred",
+    "evidence": "VA004D9F8A L194671-194718: per slot u8 present, bytes3, u32 user_id, CUser sub_4A42E8, bytes3, u8, feature15 string+u32, CSlotAccessoryPacket"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "map_id",
+    "confidence": "inferred",
+    "evidence": "L194720 j[1746]"
+   },
+   {
+    "index": 2,
+    "type": "u16",
+    "name": "field_u16",
+    "confidence": "unknown",
+    "evidence": "L194721"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "map_name",
+    "confidence": "inferred",
+    "evidence": "L194724 InvalidMapReturnToLobby check L194741-194776"
+   },
+   {
+    "index": 4,
+    "type": "u32?",
+    "name": "field_u32_feature",
+    "confidence": "unknown",
+    "evidence": "L194810 if sub_4DD5CF()"
+   },
+   {
+    "index": 5,
+    "type": "u32",
+    "name": "discarded_u32",
+    "confidence": "unknown",
+    "evidence": "L194816"
+   },
+   {
+    "index": 6,
+    "type": "u8",
+    "name": "field_u8_2002",
+    "confidence": "unknown",
+    "evidence": "L194818"
+   },
+   {
+    "index": 7,
+    "type": "u8",
+    "name": "field_u8_2041",
+    "confidence": "unknown",
+    "evidence": "L194819"
+   },
+   {
+    "index": 8,
+    "type": "u8",
+    "name": "npc_or_item_count",
+    "confidence": "inferred",
+    "evidence": "L194820 loop L194825: u8,u8,u8,u8,u8,u32 per entry"
+   },
+   {
+    "index": 9,
+    "type": "u8?",
+    "name": "trailing_u8",
+    "confidence": "unknown",
+    "evidence": "L194848 conditional"
+   }
+  ],
+  "pairing": "resp to send93; cross family03 game start",
+  "evidence_refs": [
+   "prepare handler L196948"
+  ],
+  "open_questions": [
+   "full slot subformat reuses CUser+accessory; npc entry semantics family03"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 114,
+  "channel": "tcp_stage:chatting/prepare",
+  "family": "02-lobby-room",
+  "name": "room_notice_string",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "notice_text",
+    "confidence": "inferred",
+    "evidence": "VA004B3509 L161546 / VA004D56AA L191145 length>0x16 truncated display"
+   }
+  ],
+  "pairing": "notice",
+  "evidence_refs": [
+   "handlers L163996/L196930"
+  ],
+  "open_questions": [
+   "purpose unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 115,
+  "channel": "tcp_stage:chatting",
+  "family": "02-lobby-room",
+  "name": "slot_accessory_chatting",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004B17D9 L160097"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L160098"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L160099"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8_3",
+    "confidence": "unknown",
+    "evidence": "L160100"
+   },
+   {
+    "index": 4,
+    "type": "u16",
+    "name": "item_id",
+    "confidence": "unknown",
+    "evidence": "L160101"
+   }
+  ],
+  "pairing": "resp to send95 (inferred)",
+  "evidence_refs": [
+   "chatting handler L163999"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 115,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "slot_accessory_prepare",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004D2190 L188406"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field_u8_1",
+    "confidence": "unknown",
+    "evidence": "L188407"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field_u8_2",
+    "confidence": "unknown",
+    "evidence": "L188408"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "field_u8_3",
+    "confidence": "unknown",
+    "evidence": "L188409"
+   },
+   {
+    "index": 4,
+    "type": "u16",
+    "name": "item_id",
+    "confidence": "unknown",
+    "evidence": "L188410"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "field_u8_4",
+    "confidence": "unknown",
+    "evidence": "L188411"
+   }
+  ],
+  "pairing": "resp to send95",
+  "evidence_refs": [
+   "prepare handler L196895"
+  ],
+  "open_questions": [
+   "extra trailing u8 vs chatting"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 116,
+  "channel": "tcp_stage:chatting/prepare",
+  "family": "02-lobby-room",
+  "name": "chief_ban_warning",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "warning_code",
+    "confidence": "proved",
+    "evidence": "VA004B359C L161603 / VA004D573D L191202 BanChiefWarning/OddSlot/NoPlay/NotStart branches"
+   },
+   {
+    "index": 1,
+    "type": "u16?",
+    "name": "field_u16_code0",
+    "confidence": "unknown",
+    "evidence": "L161619 conditional"
+   },
+   {
+    "index": 2,
+    "type": "u16?",
+    "name": "field_u16_second",
+    "confidence": "unknown",
+    "evidence": "L161648 conditional"
+   }
+  ],
+  "pairing": "warning before ban/start",
+  "evidence_refs": [
+   "handlers L164001/L196898"
+  ],
+  "open_questions": [
+   "conditional u16 presence by code"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 117,
+  "channel": "tcp_stage:chatting/prepare",
+  "family": "02-lobby-room",
+  "name": "ban_cause_no_chief_signal",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "signal dialog BanCauseNoChief",
+  "evidence_refs": [
+   "VA004B3B1F L161887 / VA004D620D L191832 no reads"
+  ],
+  "open_questions": [
+   "empty payload proved"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 118,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "ladder_wait_signal",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "signal LadderWait, pending=7",
+  "evidence_refs": [
+   "VA004D62E7 L191879-191898 no reads"
+  ],
+  "open_questions": [
+   "empty payload proved"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 119,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "ladder_cancel_signal",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "signal LadderCancel, clears pending7",
+  "evidence_refs": [
+   "VA004D639F L191921-191941 no reads"
+  ],
+  "open_questions": [
+   "empty payload proved"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 121,
+  "channel": "tcp_stage:chatting",
+  "family": "02-lobby-room",
+  "name": "slot_item_list_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004B4780 L162510"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "item_count",
+    "confidence": "inferred",
+    "evidence": "VA004B4722 L162473"
+   },
+   {
+    "index": 2,
+    "type": "u32[]",
+    "name": "item_triples",
+    "confidence": "unknown",
+    "evidence": "L162478-162480 loop 3xu32, type codes 4,5,6,10,12,19 dispatch L162526-162582"
+   }
+  ],
+  "pairing": "resp to send99 (inferred)",
+  "evidence_refs": [
+   "chatting handler L163961"
+  ],
+  "open_questions": [
+   "triple = type,item_id,value inferred"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 124,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "start_validation_error",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "error_code",
+    "confidence": "proved",
+    "evidence": "VA004D645F L191991 InvalidGrade/Lucci/Gachapon/TMItem dialogs"
+   }
+  ],
+  "pairing": "resp to send86/93 validation",
+  "evidence_refs": [
+   "prepare handler L196888"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 133,
+  "channel": "tcp_stage:session",
+  "family": "02-lobby-room",
+  "name": "slot_team_state_all",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8[]",
+    "name": "slot_pairs_8x2",
+    "confidence": "inferred",
+    "evidence": "VA004B722D L164740 loop 8: u8,u8 per slot sub_5A65C0/sub_5A65F1"
+   }
+  ],
+  "pairing": "full slot state sync",
+  "evidence_refs": [
+   "session handler L165438"
+  ],
+  "open_questions": [
+   "pair semantics unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 134,
+  "channel": "tcp_stage:session",
+  "family": "02-lobby-room",
+  "name": "session_mode",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "mode_value",
+    "confidence": "unknown",
+    "evidence": "CSessionStage handler L165454 stored j[2014]"
+   }
+  ],
+  "pairing": "mode set",
+  "evidence_refs": [
+   "VA004B7DF2 L165441"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 165,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "slot_value_u16_pair",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004D2C53 L188992 <=7"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "field_u16_1",
+    "confidence": "unknown",
+    "evidence": "L188993"
+   },
+   {
+    "index": 2,
+    "type": "u16",
+    "name": "field_u16_2",
+    "confidence": "unknown",
+    "evidence": "L188994"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "prepare handler L196861"
+  ],
+  "open_questions": [
+   "purpose unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 184,
+  "channel": "tcp_stage:chatting/prepare",
+  "family": "02-lobby-room",
+  "name": "admin_control_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "admin_code",
+    "confidence": "inferred",
+    "evidence": "VA004B2BF3 L161077 / VA004D6E1B L192508 AdminControlRoom%d format"
+   }
+  ],
+  "pairing": "admin notice",
+  "evidence_refs": [
+   "handlers L163964/L196864"
+  ],
+  "open_questions": [
+   "code enum unknown"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 185,
+  "channel": "tcp_stage:chatting",
+  "family": "02-lobby-room",
+  "name": "user_restrict_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "restrict_minutes_or_code",
+    "confidence": "inferred",
+    "evidence": "VA004B4041 L162175 UserRestrict%d/Eternal strings in segment"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "restrict_kind",
+    "confidence": "unknown",
+    "evidence": "L162176"
+   }
+  ],
+  "pairing": "notice",
+  "evidence_refs": [
+   "chatting handler L163970 vtable+296"
+  ],
+  "open_questions": [
+   "Phase1 said u8 only: corrected"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 187,
+  "channel": "tcp_stage:session",
+  "family": "02-lobby-room",
+  "name": "slot_ready_flag",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "VA004B72A9 L164769 sub_4B7272(j,slot,1)"
+   }
+  ],
+  "pairing": "ready set",
+  "evidence_refs": [
+   "session handler L165443"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 231,
+  "channel": "tcp_stage:prepare",
+  "family": "02-lobby-room",
+  "name": "password_change_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "success_flag",
+    "confidence": "proved",
+    "evidence": "VA004D3FD6 L189985 ==1 PwdChangedSuccess else PwdChangeFailed"
+   }
+  ],
+  "pairing": "resp to send84 password change (inferred)",
+  "evidence_refs": [
+   "prepare handler L196870"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "s2c",
+  "opcode": 239,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "lobby_flag_set_signal",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "signal sets lobby this+6499=1 (guild/create enable)",
+  "evidence_refs": [
+   "VA004C12AD L174297-174300 no reads; lobby handler L180398"
+  ],
+  "open_questions": [
+   "empty payload proved"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 261,
+  "channel": "tcp_stage:lobby/prepare/chatting",
+  "family": "02-lobby-room",
+  "name": "shop_redirect [cross]",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "success_flag",
+    "confidence": "inferred",
+    "evidence": "VA004B9E08 via VA004C133B L174349 / VA004D18EA L187813; CannotConnectToShopServer"
+   }
+  ],
+  "pairing": "resp to send261",
+  "evidence_refs": [
+   "handlers L180354/L196872/L163975"
+  ],
+  "open_questions": [
+   "remaining fields shop family; Phase1 empty-read was delegated"
+  ]
+ },
+ {
+  "direction": "s2c",
+  "opcode": 263,
+  "channel": "tcp_stage:lobby",
+  "family": "02-lobby-room",
+  "name": "lobby_value_set",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field_u8",
+    "confidence": "unknown",
+    "evidence": "lobby handler L180362 stored global+228"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "field_u32",
+    "confidence": "unknown",
+    "evidence": "L180363 sub_594353"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "VA004C86A2 L180360"
+  ],
+  "open_questions": [
+   "purpose unknown"
+  ]
+ }
+]

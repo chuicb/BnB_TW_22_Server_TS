@@ -1,0 +1,160 @@
+{
+ "generated_by": "scripts/apply_semantics.py",
+ "primary_rows": {
+  "registry_rows": 434,
+  "rows_with_semantic_entry": 434,
+  "rows_without_semantic_entry": 0,
+  "by_direction_semantic_confidence": {
+   "recv_tcp:inferred": 212,
+   "recv_tcp:proved": 16,
+   "recv_tcp:unknown": 17,
+   "send_tcp:inferred": 147,
+   "send_tcp:proved": 19,
+   "send_tcp:unknown": 18,
+   "send_udp:inferred": 5
+  },
+  "by_family": {
+   "01-login": 46,
+   "02-lobby-room": 76,
+   "03-ingame": 99,
+   "04-shop": 88,
+   "05-chat": 46,
+   "06-misc": 79
+  },
+  "by_direction_semantic_confidence_strict": {
+   "recv_tcp:inferred": 218,
+   "recv_tcp:proved": 10,
+   "recv_tcp:unknown": 17,
+   "send_tcp:inferred": 153,
+   "send_tcp:proved": 13,
+   "send_tcp:unknown": 18,
+   "send_udp:inferred": 5
+  },
+  "by_family_semantic_confidence_strict": {
+   "01-login:inferred": 28,
+   "01-login:proved": 7,
+   "01-login:unknown": 11,
+   "02-lobby-room:inferred": 64,
+   "02-lobby-room:unknown": 12,
+   "03-ingame:inferred": 96,
+   "03-ingame:proved": 2,
+   "03-ingame:unknown": 1,
+   "04-shop:inferred": 68,
+   "04-shop:proved": 14,
+   "04-shop:unknown": 6,
+   "05-chat:inferred": 42,
+   "05-chat:unknown": 4,
+   "06-misc:inferred": 78,
+   "06-misc:unknown": 1
+  },
+  "by_family_semantic_confidence": {
+   "01-login:inferred": 25,
+   "01-login:proved": 10,
+   "01-login:unknown": 11,
+   "02-lobby-room:inferred": 64,
+   "02-lobby-room:unknown": 12,
+   "03-ingame:inferred": 95,
+   "03-ingame:proved": 3,
+   "03-ingame:unknown": 1,
+   "04-shop:inferred": 62,
+   "04-shop:proved": 20,
+   "04-shop:unknown": 6,
+   "05-chat:inferred": 41,
+   "05-chat:proved": 1,
+   "05-chat:unknown": 4,
+   "06-misc:inferred": 77,
+   "06-misc:proved": 1,
+   "06-misc:unknown": 1
+  },
+  "primary_fields": {
+   "total": 1388,
+   "proved": 240,
+   "inferred": 595,
+   "unknown": 553
+  },
+  "rtti_proved_names": 3,
+  "readiness": {
+   "all": {
+    "blocked": 114,
+    "ready": 16,
+    "ready-with-assumptions": 304
+   },
+   "core_flow": {
+    "blocked": 48,
+    "ready": 1,
+    "ready-with-assumptions": 125
+   },
+   "core_flow_total": 174,
+   "long_tail": {
+    "blocked": 66,
+    "ready": 15,
+    "ready-with-assumptions": 179
+   },
+   "long_tail_total": 260,
+   "by_stage": {
+    "game-settlement:blocked": 15,
+    "game-settlement:ready-with-assumptions": 65,
+    "lobby-room:blocked": 19,
+    "lobby-room:ready-with-assumptions": 43,
+    "login-channel:blocked": 14,
+    "login-channel:ready": 1,
+    "login-channel:ready-with-assumptions": 17,
+    "long-tail:blocked": 66,
+    "long-tail:ready": 15,
+    "long-tail:ready-with-assumptions": 179
+   },
+   "by_family": {
+    "01-login:blocked": 21,
+    "01-login:ready": 1,
+    "01-login:ready-with-assumptions": 24,
+    "02-lobby-room:blocked": 22,
+    "02-lobby-room:ready-with-assumptions": 54,
+    "03-ingame:blocked": 18,
+    "03-ingame:ready": 1,
+    "03-ingame:ready-with-assumptions": 80,
+    "04-shop:blocked": 21,
+    "04-shop:ready": 14,
+    "04-shop:ready-with-assumptions": 53,
+    "05-chat:blocked": 7,
+    "05-chat:ready-with-assumptions": 39,
+    "06-misc:blocked": 25,
+    "06-misc:ready-with-assumptions": 54
+   }
+  }
+ },
+ "entry_level": {
+  "entries_total": 574,
+  "unique_direction_opcode": 438,
+  "by_family_entries": {
+   "01-login": 78,
+   "02-lobby-room": 101,
+   "03-ingame": 114,
+   "04-shop": 119,
+   "05-chat": 55,
+   "06-misc": 80,
+   "07-gapfill": 27
+  },
+  "by_direction_semantic_confidence": {
+   "recv_connect:proved": 1,
+   "recv_tcp:inferred": 271,
+   "recv_tcp:proved": 30,
+   "recv_tcp:unknown": 31,
+   "recv_udp:inferred": 5,
+   "recv_udp:unknown": 1,
+   "send_tcp:inferred": 173,
+   "send_tcp:proved": 24,
+   "send_tcp:unknown": 33,
+   "send_udp:inferred": 5
+  },
+  "fields_total": 1850,
+  "fields_by_confidence": {
+   "inferred": 751,
+   "proved": 364,
+   "unknown": 735
+  },
+  "non_registry_entries": {
+   "recv_connect": 1,
+   "recv_udp": 6
+  }
+ }
+}

@@ -1,0 +1,430 @@
+{
+ "entries": [
+  {
+   "direction": "send",
+   "opcode": 113,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "bomber_variant_report",
+   "name_confidence": "inferred",
+   "semantic_confidence": "inferred",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "player_low_variant_high",
+     "confidence": "proved",
+     "evidence": "17 send sites; variant 0,1,2,3,4,6,7,9,11,12,14,15"
+    },
+    {
+     "index": 1,
+     "type": "u16",
+     "name": "x_pixel",
+     "confidence": "proved",
+     "evidence": ""
+    },
+    {
+     "index": 2,
+     "type": "u16",
+     "name": "y_pixel",
+     "confidence": "proved",
+     "evidence": ""
+    },
+    {
+     "index": 3,
+     "type": "conditional",
+     "name": "variant_payload_see_variants_json",
+     "confidence": "inferred",
+     "evidence": "docs/families/08 send113 table"
+    }
+   ],
+   "pairing": "recv144 (asymmetric layouts)",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "variant 5/8/10/13 unobserved send"
+   ]
+  },
+  {
+   "direction": "recv",
+   "opcode": 144,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "bomber_variant_apply",
+   "name_confidence": "inferred",
+   "semantic_confidence": "inferred",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "player_low_variant_high",
+     "confidence": "proved",
+     "evidence": "0x004F267E L216951"
+    },
+    {
+     "index": 1,
+     "type": "u16",
+     "name": "x_pixel",
+     "confidence": "proved",
+     "evidence": "L216953"
+    },
+    {
+     "index": 2,
+     "type": "u16",
+     "name": "y_pixel",
+     "confidence": "proved",
+     "evidence": "L216955"
+    },
+    {
+     "index": 3,
+     "type": "conditional",
+     "name": "variant_payload_0_to_15_see_variants_json",
+     "confidence": "inferred",
+     "evidence": "L216959-L217136"
+    }
+   ],
+   "pairing": "send113",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "conditional reads depend on local state"
+   ]
+  },
+  {
+   "direction": "send",
+   "opcode": 148,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "desync_nack_report",
+   "name_confidence": "inferred",
+   "semantic_confidence": "proved",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "player_slot_or_255",
+     "confidence": "proved",
+     "evidence": "0x004EAB99 L210557"
+    },
+    {
+     "index": 1,
+     "type": "u32",
+     "name": "per_player_value",
+     "confidence": "unknown",
+     "evidence": "L210557-L210565"
+    },
+    {
+     "index": 2,
+     "type": "u8",
+     "name": "nack_subtype_0_to_7",
+     "confidence": "proved",
+     "evidence": "callers L54916/L211972/L212183/L212352/L210863/L70080/L236522/L70097"
+    }
+   ],
+   "pairing": "recv138/140/141/142 desync",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "u32 nature unknown"
+   ]
+  },
+  {
+   "direction": "send",
+   "opcode": 146,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "PTimebombClient",
+   "name_confidence": "proved",
+   "semantic_confidence": "proved",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "subtype_1_to_6",
+     "confidence": "proved",
+     "evidence": "sites L239405/L239288/L237129/L238325/L239076/L237170"
+    },
+    {
+     "index": 1,
+     "type": "conditional",
+     "name": "subtype_payload_see_variants_json",
+     "confidence": "proved",
+     "evidence": ""
+    }
+   ],
+   "pairing": "recv183",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "subtype3 no caller"
+   ]
+  },
+  {
+   "direction": "recv",
+   "opcode": 183,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "PTimebombServer",
+   "name_confidence": "proved",
+   "semantic_confidence": "proved",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u32",
+     "name": "state_1_to_3",
+     "confidence": "proved",
+     "evidence": "0x004379BA L53821"
+    },
+    {
+     "index": 1,
+     "type": "u32?",
+     "name": "value_state2_3_only",
+     "confidence": "proved",
+     "evidence": "L53821-L53833"
+    }
+   ],
+   "pairing": "send146",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "state2 value role inferred"
+   ]
+  },
+  {
+   "direction": "send",
+   "opcode": 73,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "character_list_report",
+   "name_confidence": "inferred",
+   "semantic_confidence": "inferred",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "character_count",
+     "confidence": "proved",
+     "evidence": "0x004BABFF L168525"
+    },
+    {
+     "index": 1,
+     "type": "u8[]",
+     "name": "character_grade_or_id_x_count",
+     "confidence": "inferred",
+     "evidence": "sub_4879BC per character"
+    }
+   ],
+   "pairing": "none proved (NOT exchange)",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "pairing unknown"
+   ]
+  },
+  {
+   "direction": "recv",
+   "opcode": 73,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "exchange_ask_result",
+   "name_confidence": "inferred",
+   "semantic_confidence": "proved",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "subtype_0_to_9",
+     "confidence": "proved",
+     "evidence": "0x004AF840 L158315 switch L158324"
+    },
+    {
+     "index": 1,
+     "type": "conditional",
+     "name": "subtype_payload_see_variants_json",
+     "confidence": "proved",
+     "evidence": "L158324-L158884"
+    }
+   ],
+   "pairing": "send70 action0/1/2",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "case0 u8 unknown"
+   ]
+  },
+  {
+   "direction": "send",
+   "opcode": 117,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "npc_script_action",
+   "name_confidence": "inferred",
+   "semantic_confidence": "inferred",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u16",
+     "name": "object_id",
+     "confidence": "inferred",
+     "evidence": ""
+    },
+    {
+     "index": 1,
+     "type": "u16",
+     "name": "subtype_0_1_2_4_5_6_7_8_9_10",
+     "confidence": "proved",
+     "evidence": "sites in variants.json"
+    },
+    {
+     "index": 2,
+     "type": "conditional",
+     "name": "subtype_payload_see_variants_json",
+     "confidence": "unknown",
+     "evidence": ""
+    }
+   ],
+   "pairing": "NPC script recv candidate",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "subtype3 unobserved"
+   ]
+  },
+  {
+   "direction": "send",
+   "opcode": 119,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "script_object_report",
+   "name_confidence": "inferred",
+   "semantic_confidence": "inferred",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u16",
+     "name": "subtype_0_to_4",
+     "confidence": "proved",
+     "evidence": "L261485-L261672"
+    },
+    {
+     "index": 1,
+     "type": "conditional",
+     "name": "per_subtype_layout_see_variants_json",
+     "confidence": "unknown",
+     "evidence": ""
+    }
+   ],
+   "pairing": "unknown",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": []
+  },
+  {
+   "direction": "recv",
+   "opcode": 120,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "event_bonus",
+   "name_confidence": "inferred",
+   "semantic_confidence": "proved",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "subtype_0_to_9",
+     "confidence": "proved",
+     "evidence": "0x004AA868 L153949"
+    },
+    {
+     "index": 1,
+     "type": "conditional",
+     "name": "subtype_payload_see_variants_json",
+     "confidence": "proved",
+     "evidence": "L153949-L154093"
+    }
+   ],
+   "pairing": "none",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": []
+  },
+  {
+   "direction": "send",
+   "opcode": 100,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "exchange_action",
+   "name_confidence": "inferred",
+   "semantic_confidence": "inferred",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "action_2_3_5_observed",
+     "confidence": "proved",
+     "evidence": "0x00558142 L308482"
+    },
+    {
+     "index": 1,
+     "type": "conditional:stock",
+     "name": "stock_container_action3_only",
+     "confidence": "proved",
+     "evidence": "0x0055CF70 L312558"
+    }
+   ],
+   "pairing": "recv126/127",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "action0/1/4 unobserved"
+   ]
+  },
+  {
+   "direction": "recv",
+   "opcode": 126,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "exchange_state_with_prefix",
+   "name_confidence": "inferred",
+   "semantic_confidence": "proved",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "prefix_state",
+     "confidence": "unknown",
+     "evidence": "0x0055C14B L311708"
+    },
+    {
+     "index": 1,
+     "type": "u8",
+     "name": "subtype_1_to_18",
+     "confidence": "proved",
+     "evidence": "delegate 0x00559DCC L309955"
+    }
+   ],
+   "pairing": "send100",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": [
+    "prefix domain unknown"
+   ]
+  },
+  {
+   "direction": "recv",
+   "opcode": 127,
+   "channel": "tcp",
+   "family": "08-variants",
+   "name": "exchange_state",
+   "name_confidence": "inferred",
+   "semantic_confidence": "proved",
+   "fields": [
+    {
+     "index": 0,
+     "type": "u8",
+     "name": "subtype_1_to_18",
+     "confidence": "proved",
+     "evidence": "0x00559DCC L309955 switch L309960"
+    },
+    {
+     "index": 1,
+     "type": "conditional",
+     "name": "subtype_payload_see_variants_json",
+     "confidence": "proved",
+     "evidence": "L309960-L310390"
+    }
+   ],
+   "pairing": "send100",
+   "evidence_refs": "evidence/semantics-08-variants.md",
+   "open_questions": []
+  }
+ ]
+}

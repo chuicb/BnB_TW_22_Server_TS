@@ -1,0 +1,2003 @@
+{
+ "meta": {
+  "confidence": "proved=direct usage/string/lookup; inferred=multi-point cross; unknown=parse/copy only or ambiguous",
+  "note": "Upgrade suggestions only; existing semantics JSON/registry not modified by this task.",
+  "phase": "3C structure usage joins",
+  "sources": [
+   "~/workspace/user/files/CA.exe",
+   "~/workspace/user/files/CA.exe_0_y06j.c (714339 lines)"
+  ]
+ },
+ "structures": [
+  {
+   "fields": [
+    {
+     "confidence": "proved",
+     "evidence": "L362442-L362460 insert; buy send270 writes +8",
+     "index": 0,
+     "name": "shop_item_id",
+     "offset": 8,
+     "type": "u32 (SmartStream)",
+     "unit": "id, map key; 0 invalid; dynamic >=0x7FFFFFFF descending synthetic",
+     "usages": [
+      "sub_593FF6 VA00593FF6 L362410 insert map key +8",
+      "sub_58B7CE lookup by id (callers L270288, L354429)"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "switches L351305-L351379",
+     "index": 1,
+     "name": "category",
+     "offset": 20,
+     "type": "u8",
+     "unit": "enum 1-38,100,101 observed",
+     "usages": [
+      "sub_588733 VA00588733 L351305 category->tab group +308",
+      "sub_588833 VA00588833 L351379 category->subtab +320",
+      "sub_5890CC VA005890CC icon branch cat 9/17"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L273714-L273740; NOT proved internal path (prior doc conflated UserItem+32)",
+     "index": 2,
+     "name": "display_name",
+     "offset": 32,
+     "type": "string (u32 len)",
+     "unit": "MBCS text, truncated ~18 chars in shop slot",
+     "usages": [
+      "sub_52DE32 VA0052DE32 L273714 shop slot name render",
+      "sub_52A7B7 VA0052A7B7 L270339 z-order admin list names"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "sub_58C2B0 VA0058C2B0 L355838 stringtable map lookup this+14",
+     "index": 3,
+     "name": "description_stringtable_id",
+     "offset": 80,
+     "type": "u16",
+     "unit": "stringtable (recv200) id; '*'->newline in tooltip",
+     "usages": [
+      "sub_52EC36 VA0052EC36 L274339 sub_58C2B0(p_n4,out,+80) tooltip text",
+      "sub_48B1F2 VA0048B1F2 L127138 slot text"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "no getter usage found in ShopItem context (all +92 getter hits are other structs); static ceiling/dead or server-only",
+     "index": 4,
+     "name": "unknown_u16_92",
+     "offset": 92,
+     "type": "u16",
+     "unit": "unknown",
+     "usages": [
+      "copy only sub_52C29A VA0052C29A L272192"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "dword_929C70=CUserItemMan init L377614-L377618; sub_597E6F returns UserItem",
+     "index": 5,
+     "name": "user_item_id",
+     "offset": 104,
+     "type": "u32",
+     "unit": "UserItem id (CUserItemMan dword_929C70), NOT ShopItem id",
+     "usages": [
+      "sub_52A75A VA0052A75A L270288 sub_597E6F(dword_929C70,+104)",
+      "sub_5890CC L351880 icon via linked UserItem",
+      "sub_58ACF3 VA0058ACF3 L354558 find ShopItem by user_item_id"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L127708-L127830 string keys ItemDay/ItemPiece/ItemDays/ItemPieces",
+     "index": 6,
+     "name": "piece_count_or_amount",
+     "offset": 116,
+     "type": "u32",
+     "unit": "pieces; ==1 => period item (show days); cat100 => Lucci amount granted",
+     "usages": [
+      "sub_48BC39 VA0048BC39 L127708 ItemDay vs ItemPiece",
+      "sub_58AC0D VA0058AC0D L354515 match/max piece_count"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L273810, L274907, L276171",
+     "index": 7,
+     "name": "internal_item_path",
+     "offset": 128,
+     "type": "string",
+     "unit": "logical path e.g. Item/Niddle; icon fallback",
+     "usages": [
+      "sub_52DE32 L273810 compare Item/Niddle",
+      "sub_5890CC L351895 icon path fallback sub_57D5C0"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L127844-L127930",
+     "index": 8,
+     "name": "sale_price",
+     "offset": 152,
+     "type": "u32",
+     "unit": "currency amount (see +260); resell = /2",
+     "usages": [
+      "sub_48BC39 L127930 ItemPrice render",
+      "sub_58BFE0 VA0058BFE0 L355737 resell half",
+      "sub_52DE32 L273786 discounted price when < +164"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L127150-L127162, L273826-L273835",
+     "index": 9,
+     "name": "list_price",
+     "offset": 164,
+     "type": "u32",
+     "unit": "original price; 0 or ==sale => no discount display; coupon % applied to this",
+     "usages": [
+      "sub_52DE32 L273746-L273835 struck/discount display",
+      "sub_48B1F2 L127150 coupon percent off +164"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L354691-L354741 four predicates",
+     "index": 10,
+     "name": "level_or_grade_limit_value",
+     "offset": 176,
+     "type": "u16",
+     "unit": "level (u16 compare) or grade (u8 compare) threshold",
+     "usages": [
+      "sub_58AFD4 VA0058AFD4 L354691 level check",
+      "sub_58C332 VA0058C332 L355896 GradeAbove/Below text",
+      "sub_52EC36 L274727 ShopLevel tooltip"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L354691-L354741",
+     "index": 11,
+     "name": "limit_direction",
+     "offset": 188,
+     "type": "u8",
+     "unit": "0=minimum (value>user => blocked), 1=maximum (value<user => blocked)",
+     "usages": [
+      "sub_58AFD4 L354691 ==0",
+      "sub_58B016 VA0058B016 L354707 ==1"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "no ShopItem getter usage; +200 hits are inventory record state",
+     "index": 12,
+     "name": "unknown_u16_200",
+     "offset": 200,
+     "type": "u16",
+     "unit": "unknown",
+     "usages": [
+      "copy only L272200"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L127708-L127794. NOTE prior 8760 check is inventory+176 hours, not this field",
+     "index": 13,
+     "name": "period_days",
+     "offset": 212,
+     "type": "u16",
+     "unit": "days; 0=permanent/no period; icon if >0",
+     "usages": [
+      "sub_48BC39 L127725 ItemDay(s) value",
+      "sub_52DE32 L273863 Shop/S_IconTime if >0"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "zero getter hits",
+     "index": 14,
+     "name": "unknown_u16_224",
+     "offset": 224,
+     "type": "u16",
+     "unit": "unknown",
+     "usages": [
+      "copy only L272202"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L270339-L270427 swap z-order; +344 dirty flag set on edit",
+     "index": 15,
+     "name": "display_z_order",
+     "offset": 236,
+     "type": "i32 (u32 wire, signed compare)",
+     "unit": "sort key; bands <=-10000, (-10000,-1000), [-1000,0), >=0 classify list placement",
+     "usages": [
+      "sub_58AAA6 VA0058AAA6 L354405 sort comparator",
+      "sub_52CD8E VA0052CD8E L272655 CZOrderDlg admin edit",
+      "sub_52B5B0/C8/F4 VA0052B5B0 L271520 band predicates",
+      "send288 report +236"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "single predicate; full enum unknown",
+     "index": 16,
+     "name": "sale_type_or_free_flag",
+     "offset": 248,
+     "type": "u8",
+     "unit": "101 with price 0 => free/special (excluded from purchasable)",
+     "usages": [
+      "sub_52B67E VA0052B67E L271543 +248==101 && +152==0"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L127875-L127930",
+     "index": 17,
+     "name": "currency_type",
+     "offset": 260,
+     "type": "u8",
+     "unit": "0=Cash, 1/nonzero=Lucci; also shop tab index",
+     "usages": [
+      "sub_48BC39 L127875 ==0 Cash else Lucci",
+      "sub_593CA5 VA00593CA5 L362353 tab list index 12*+260"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "L354586-L354614; exact label (on-sale vs visible) ambiguous",
+     "index": 18,
+     "name": "purchasable_flag",
+     "offset": 272,
+     "type": "u32 wire truncated to u8 setter",
+     "unit": "nonzero => can buy (subject to category overrides)",
+     "usages": [
+      "sub_58AD7E VA0058AD7E L354586 can-buy predicate"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "zero getter hits",
+     "index": 19,
+     "name": "unknown_u16_284",
+     "offset": 284,
+     "type": "u16 (protected-u16 container)",
+     "unit": "unknown",
+     "usages": [
+      "copy only L272207"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L273873-L274010; remaining bits unknown",
+     "index": 20,
+     "name": "flags",
+     "offset": 296,
+     "type": "u32 bitfield",
+     "unit": "bit0 niddle-plus, bit1 limit icon, bit2/3/5 tab-group, bit4 sold-out, bit6(0x40)/bit8(0x100) lottery, bit7 impend, bit9(0x200) lottery-basket",
+     "usages": [
+      "sub_52DE32 L273873-L273998 icons SoldOut/Lottery/Limit/Impend",
+      "sub_588733 L351305 bits 1/4/8/0x20 tab group",
+      "send288 report flags"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "ctor L351703, parser skips; possibly legacy",
+     "index": -1,
+     "name": "derived_string_56 (not wire)",
+     "offset": 56,
+     "type": "string",
+     "unit": "never written by parser; copy only",
+     "usages": [
+      "sub_52C29A L272190 copy"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L351305-L351379",
+     "index": -2,
+     "name": "derived_tab_group (not wire)",
+     "offset": 308,
+     "type": "u8 protected, init 255",
+     "unit": "0-6 from category/flags sub_588733",
+     "usages": [
+      "sub_593CA5 L362380 list placement"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L351379-L351640; uses UserItem+56/+68/+80",
+     "index": -3,
+     "name": "derived_subtab (not wire)",
+     "offset": 320,
+     "type": "u8 protected, init 255",
+     "unit": "0-6/255 from category+linked UserItem sub_588833",
+     "usages": [
+      "sub_593CA5 L362379"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L351834-L351835",
+     "index": -4,
+     "name": "derived_z_order_original (not wire)",
+     "offset": 356,
+     "type": "u32 protected",
+     "unit": "copy of +236 at parse",
+     "usages": [
+      "sub_588ED2 L351835 sub_440E63(+356,+236)"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "L351880-L351925",
+     "index": -5,
+     "name": "derived_icon_handle (not wire)",
+     "offset": 380,
+     "type": "u32 plain +384 valid flag, +388 loaded flag",
+     "unit": "image handle",
+     "usages": [
+      "sub_5890CC L351880",
+      "sub_589233 VA00589233 L351925"
+     ]
+    }
+   ],
+   "opcodes": [
+    "recv193",
+    "send276 (request)",
+    "recv255/257 (dynamic)",
+    "send270/309 buy (id)",
+    "send288 (id+z_order+flags report)"
+   ],
+   "parser": "sub_588ED2 VA00588ED2 L351770-L351846; wrapper sub_5891E4 L351925; ctor VA00588CDB L351690",
+   "size_bytes": 392,
+   "structure": "ShopItem (fxstock record, CShopItemMan map value)",
+   "wire": "SmartStream (recv193 / fxstock.ini cache): u16 count + records; also dynamic single record recv255/257 via sub_5915C1"
+  },
+  {
+   "fields": [
+    {
+     "confidence": "proved",
+     "evidence": "wire string -> this+2 dwords L174815",
+     "name": "room_title",
+     "offset": 8,
+     "type": "string (CNamedObject name)",
+     "unit": "text",
+     "usages": [
+      "render sub_4BFCF6 VA004BFCF6 L173100"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "set 1 L174828; not wire",
+     "name": "valid",
+     "offset": 32,
+     "type": "u32 protected (local)",
+     "unit": "1 after parse, 0 cleared",
+     "usages": [
+      "sub_4C2083 VA004C2083 L175067 joinable",
+      "sub_4C20E9 L175090 remove on session match"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "not wire; leading u16 of recv82/84/85 selects slot",
+     "name": "list_index (local derived)",
+     "offset": 44,
+     "type": "u16 protected",
+     "unit": "array index i; -1 invalid",
+     "usages": [
+      "init loop L181651 sub_4A5F5C(entry+44,i)",
+      "send67/76 first field"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "not wire",
+     "name": "display_room_number (local derived)",
+     "offset": 56,
+     "type": "u16 protected",
+     "unit": "i+16 for i<50 else i-50; >=10000 special render",
+     "usages": [
+      "init L181663-L181672",
+      "search by number sub_4C29DD L175601",
+      "render L173172"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L174814, L176115",
+     "name": "session_id",
+     "offset": 68,
+     "type": "u32 plain",
+     "unit": "room session key; delta must match",
+     "usages": [
+      "recv85 match L176115",
+      "send67/76/21 second field"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "wire u8 L174816",
+     "name": "locked_flag",
+     "offset": 72,
+     "type": "u8 protected",
+     "unit": "nonzero=password room, lock icon+password dialog",
+     "usages": [
+      "render L173409",
+      "join password L177566"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "wire u8 L174818; enum labels unknown",
+     "name": "room_mode",
+     "offset": 84,
+     "type": "u8 protected",
+     "unit": "0/ nonzero icon frame (mode enum values unnamed)",
+     "usages": [
+      "render L173417 frame=(mode==0)+1",
+      "join store L177088"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "wire u8 recv82 L174829, recv84 (after current/max order, see doc), recv85 bit0x80 L176168; semantic label unknown",
+     "name": "room_badge_type",
+     "offset": 96,
+     "type": "u8 wire -> u32 protected",
+     "unit": "10,11,12,13 => icon frames 6,7,5,8; 0=none",
+     "usages": [
+      "render sub_4BFCF6 L173377-L173407"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "wire u8 recv82 L174820; recv84 defaults 0",
+     "name": "playing_flag",
+     "offset": 108,
+     "type": "u8 protected",
+     "unit": "nonzero=in game, not joinable",
+     "usages": [
+      "sub_4C2083 L175067",
+      "render L173180"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "render map name join not fully traced",
+     "name": "map_id",
+     "offset": 120,
+     "type": "u16 protected",
+     "unit": "map list index; 255=none (recv84 default)",
+     "usages": [
+      "recv82 L174822",
+      "recv85 bit2 L176126"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "wire u8 L174824",
+     "name": "current_players",
+     "offset": 132,
+     "type": "u8 protected",
+     "unit": "count",
+     "usages": [
+      "render %d/%d L173438",
+      "joinable cur<max L175067"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "wire u8 L174826",
+     "name": "max_players",
+     "offset": 144,
+     "type": "u8 protected",
+     "unit": "count",
+     "usages": [
+      "render L173438",
+      "joinable L175067"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "wire u8 L174833",
+     "name": "guild_room_flag",
+     "offset": 156,
+     "type": "u8 protected",
+     "unit": "nonzero=guild room render branch",
+     "usages": [
+      "render L173161 valid&&guild_flag"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "wire u32 L174831",
+     "name": "guild_id",
+     "offset": 168,
+     "type": "u32 protected",
+     "unit": "guild lookup, UnknownGuild fallback",
+     "usages": [
+      "render L173341-L173377 guild emblem/name"
+     ]
+    }
+   ],
+   "opcodes": [
+    "recv82",
+    "recv84",
+    "recv85",
+    "recv66",
+    "send67/76 (index+session_id)",
+    "send21 invite (index+session_id)"
+   ],
+   "parser": "sub_4C1B1B VA004C1B1B L174814 (full), sub_4C1C0A VA004C1C0A L174848 (short), sub_4C32E4 VA004C32E4 L176115 (delta); ctor VA004C30BD L176009",
+   "size_bytes": 180,
+   "structure": "CGameSessionSlot (room list entry)",
+   "wire": "recv82 full / recv84 short / recv85 delta(mask) / recv66 page entries; leading u16 list index not stored in entry"
+  },
+  {
+   "fields": [
+    {
+     "confidence": "proved",
+     "evidence": "L52933-L52935",
+     "index": 0,
+     "name": "has_user_info",
+     "offset": 36,
+     "type": "u32",
+     "unit": "0 => rest absent",
+     "usages": [
+      "deserializer gate L52934"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "L295679, L296147",
+     "index": 1,
+     "name": "info_kind_or_self_flag",
+     "offset": 28,
+     "type": "u32",
+     "unit": "==1 => extra u8 +32; ==1 also bypasses Private masking",
+     "usages": [
+      "L52937",
+      "dialog sub_548F22 VA00548F22 L295679"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse only L52939",
+     "index": 2,
+     "name": "conditional_u8_kind1",
+     "offset": 32,
+     "type": "u8",
+     "unit": "only if +28==1",
+     "usages": []
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "vs +44 user_id",
+     "index": 3,
+     "name": "nickname",
+     "offset": 68,
+     "type": "string",
+     "unit": "display name, len check 12",
+     "usages": [
+      "sub_548F22 L295664",
+      "sub_549904 VA00549904 L296142"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "string keys Male/Female/Private",
+     "index": 4,
+     "name": "gender",
+     "offset": 140,
+     "type": "u8",
+     "unit": "0=Male, nonzero=Female (Private if masked)",
+     "usages": [
+      "sub_549904 L296157-L296220"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "L298396-L298406",
+     "index": 5,
+     "name": "profile_text_long",
+     "offset": 428,
+     "type": "string",
+     "unit": "len check 90, Private-masked",
+     "usages": [
+      "sub_54CA70 VA0054CA70 L298396"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "exact profile slot unknown",
+     "index": 6,
+     "name": "profile_text",
+     "offset": 404,
+     "type": "string",
+     "unit": "Private-masked unless public/self",
+     "usages": [
+      "sub_548F22 L295681-L295705"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "masking gate",
+     "index": 7,
+     "name": "public_flag",
+     "offset": 400,
+     "type": "u8",
+     "unit": "nonzero=public profile",
+     "usages": [
+      "sub_548F22 L295653",
+      "sub_549904 L296142"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L52948 only",
+     "index": 8,
+     "name": "feature4_string",
+     "offset": 308,
+     "type": "string conditional feature4",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "order win/draw/lose assumed from key; verify values",
+     "index": 9,
+     "name": "win_count",
+     "offset": 144,
+     "type": "u32",
+     "unit": "WinDrawLose trio (+144,+148,+152)",
+     "usages": [
+      "sub_54CA70 L298455 WinDrawLose"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "trio middle",
+     "index": 10,
+     "name": "draw_count",
+     "offset": 148,
+     "type": "u32",
+     "unit": "count",
+     "usages": [
+      "sub_54CA70 L298455"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "trio last",
+     "index": 11,
+     "name": "lose_count",
+     "offset": 152,
+     "type": "u32",
+     "unit": "count",
+     "usages": [
+      "sub_54CA70 L298455"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "exact stat unknown",
+     "index": 12,
+     "name": "ladder_point_or_score_a",
+     "offset": 164,
+     "type": "u32",
+     "unit": "paired +168, Infinity display",
+     "usages": [
+      "sub_54CA70 L298480-L298495"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 13,
+     "name": "ladder_point_or_score_b",
+     "offset": 168,
+     "type": "u32",
+     "unit": "paired +164",
+     "usages": [
+      "sub_54CA70 L298480"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 14,
+     "name": "unknown_u8_341",
+     "offset": 341,
+     "type": "u8",
+     "unit": "stored dialog+6460",
+     "usages": [
+      "sub_54CA70 L298762"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L52958",
+     "index": 15,
+     "name": "unknown_u32_344",
+     "offset": 344,
+     "type": "u32",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "label not traced",
+     "index": 16,
+     "name": "guild_or_title_string",
+     "offset": 348,
+     "type": "string",
+     "unit": "stored dialog+6208 with +372/+376",
+     "usages": [
+      "sub_54CA70 L298763"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 17,
+     "name": "unknown_u16_372",
+     "offset": 372,
+     "type": "u16",
+     "unit": "stored dialog+6464",
+     "usages": [
+      "sub_54CA70 L298764"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 18,
+     "name": "unknown_string_376",
+     "offset": 376,
+     "type": "string",
+     "unit": "stored dialog+6232",
+     "usages": [
+      "sub_54CA70 L298765"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "per-field split unknown",
+     "index": 19,
+     "name": "grade_stat_a",
+     "offset": 180,
+     "type": "u32",
+     "unit": "FirstGrade/AnyGrade/NoGrade block +180..+212",
+     "usages": [
+      "sub_54CA70 L298529-L298600"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 20,
+     "name": "grade_index",
+     "offset": 184,
+     "type": "u8",
+     "unit": "stored dialog grade slot",
+     "usages": [
+      "sub_549904 L296302",
+      "sub_54CA70 L298527"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 21,
+     "name": "win_point_a",
+     "offset": 188,
+     "type": "u32",
+     "unit": "WinPoint block",
+     "usages": [
+      "sub_54CA70 L298624"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 22,
+     "name": "win_point_b",
+     "offset": 192,
+     "type": "u32",
+     "unit": "WinPoint/WinLose",
+     "usages": [
+      "sub_54CA70 L298650"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 23,
+     "name": "win_lose_stat",
+     "offset": 196,
+     "type": "u32",
+     "unit": "count",
+     "usages": [
+      "sub_54CA70 L298702 WinLose"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "string key Rank",
+     "index": 24,
+     "name": "rank",
+     "offset": 200,
+     "type": "u32",
+     "unit": "<=0 => no rank display",
+     "usages": [
+      "sub_54CA70 L298723-L298743 Rank"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 25,
+     "name": "unknown_u32_204",
+     "offset": 204,
+     "type": "u32",
+     "unit": "grade block",
+     "usages": [
+      "sub_54CA70 L298533"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 26,
+     "name": "unknown_u32_208",
+     "offset": 208,
+     "type": "u32",
+     "unit": "stored with grade",
+     "usages": [
+      "sub_549904 L296303"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L52973",
+     "index": 27,
+     "name": "unknown_u32_212",
+     "offset": 212,
+     "type": "u32",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L52974-L52986",
+     "index": 28,
+     "name": "feature9_array_a[10]",
+     "offset": 216,
+     "type": "10x u32 conditional feature9",
+     "unit": "interleaved with u8[10]@256 and u32[10]@268",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 29,
+     "name": "feature9_array_b[10]",
+     "offset": 256,
+     "type": "10x u8 conditional",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 30,
+     "name": "feature9_array_c[10]",
+     "offset": 268,
+     "type": "10x u32 conditional",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L52987",
+     "index": 31,
+     "name": "unknown_u32_156",
+     "offset": 156,
+     "type": "u32",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 32,
+     "name": "unknown_u32_160",
+     "offset": 160,
+     "type": "u32",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L52989",
+     "index": 33,
+     "name": "unknown_string_452",
+     "offset": 452,
+     "type": "string",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 34,
+     "name": "unknown_u16_476",
+     "offset": 476,
+     "type": "u16",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "proved",
+     "evidence": "NotRegisteredId branch nearby",
+     "index": 35,
+     "name": "user_id",
+     "offset": 44,
+     "type": "string",
+     "unit": "account id",
+     "usages": [
+      "sub_54CA70 L298378",
+      "sub_549904 L296313"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "exact label unknown",
+     "index": 36,
+     "name": "title_or_guild_string",
+     "offset": 92,
+     "type": "string",
+     "unit": "tooltip, truncated 9 chars in one dialog",
+     "usages": [
+      "sub_548F22 L295732",
+      "sub_54CA70 L298766"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 37,
+     "name": "guild_name_or_motto",
+     "offset": 116,
+     "type": "string",
+     "unit": "shown if gender byte branch",
+     "usages": [
+      "sub_548F22 L295792"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 38,
+     "name": "unknown_u32_172",
+     "offset": 172,
+     "type": "u32",
+     "unit": "stored dialog+3864",
+     "usages": [
+      "sub_549904 L296305"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 39,
+     "name": "unknown_u32_176",
+     "offset": 176,
+     "type": "u32",
+     "unit": "stored with grade block",
+     "usages": [
+      "sub_549904 L296304"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 40,
+     "name": "unknown_u32_332",
+     "offset": 332,
+     "type": "u32",
+     "unit": "paired +336",
+     "usages": [
+      "sub_549904 L296307"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 41,
+     "name": "unknown_u32_336",
+     "offset": 336,
+     "type": "u32",
+     "unit": "paired +332",
+     "usages": [
+      "sub_549904 L296308"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L53000",
+     "index": 42,
+     "name": "unknown_u8_340",
+     "offset": 340,
+     "type": "u8",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "conditional gate proved, label inferred",
+     "index": 43,
+     "name": "guild_id_or_couple_flag",
+     "offset": 480,
+     "type": "u32",
+     "unit": "nonzero => 4 extra u32 +484..+496",
+     "usages": [
+      "sub_548F22 L295846"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L53003-L53008",
+     "index": 44,
+     "name": "conditional_u32_x4",
+     "offset": 484,
+     "type": "4x u32 if +480!=0",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 45,
+     "name": "unknown_u32_40",
+     "offset": 40,
+     "type": "u32",
+     "unit": "stored dialog+6480",
+     "usages": [
+      "sub_54CA70 L298768"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 46,
+     "name": "couple_or_partner_flag",
+     "offset": 500,
+     "type": "u32",
+     "unit": "nonzero => show +508 string",
+     "usages": [
+      "sub_548F22 L295843"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L53011",
+     "index": 47,
+     "name": "unknown_u8_504",
+     "offset": 504,
+     "type": "u8",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 48,
+     "name": "partner_name",
+     "offset": 508,
+     "type": "string",
+     "unit": "shown if +500!=0",
+     "usages": [
+      "sub_548F22 L295844"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L53013",
+     "index": 49,
+     "name": "unknown_u32_532",
+     "offset": 532,
+     "type": "u32",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 50,
+     "name": "unknown_string_536",
+     "offset": 536,
+     "type": "string",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L53015",
+     "index": 51,
+     "name": "unknown_string_560",
+     "offset": 560,
+     "type": "string",
+     "unit": "unknown",
+     "usages": []
+    }
+   ],
+   "opcodes": [
+    "recv70",
+    "send66 request"
+   ],
+   "parser": "PUserInfoResult::sub_4368BF L52925-L53017; ctor L53081 strings at 44,68,92,116,308,348,376,404,428,452,508,536,560",
+   "size_bytes": 584,
+   "structure": "PUserInfoResult (recv70 typed packet)",
+   "wire": "typed packet deserializer sub_4368BF VA004368BF L52925; conditional feature4/feature9 and +480!=0 blocks"
+  },
+  {
+   "fields": [
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 0,
+     "name": "user_id",
+     "offset": 8,
+     "type": "string -> char buffer +8",
+     "unit": "id text",
+     "usages": [
+      "lstrcpyA L148837"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "L148839",
+     "index": 1,
+     "name": "unknown_u8_80",
+     "offset": 80,
+     "type": "u8 protected",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 2,
+     "name": "unknown_u8_32",
+     "offset": 32,
+     "type": "u8 protected",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 3,
+     "name": "unknown_u32_44",
+     "offset": 44,
+     "type": "u32 protected",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 4,
+     "name": "unknown_u16_56",
+     "offset": 56,
+     "type": "u16 protected",
+     "unit": "unknown (room number candidate in recv66 context)",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 5,
+     "name": "guild_id_candidate",
+     "offset": 112,
+     "type": "u32 protected",
+     "unit": "passed sub_5B46F6(+128)",
+     "usages": [
+      "L148851"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 6,
+     "name": "unknown_u32_124",
+     "offset": 124,
+     "type": "u32 plain",
+     "unit": "passed sub_5B3FD5(+224)",
+     "usages": [
+      "L148854"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 7,
+     "name": "unknown_u32_92",
+     "offset": 92,
+     "type": "u32 plain",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "setter sub_444C00",
+     "index": 8,
+     "name": "unknown_u32_96",
+     "offset": 96,
+     "type": "u32 protected-alt",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 9,
+     "name": "unknown_u8_276",
+     "offset": 276,
+     "type": "u8 protected",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 10,
+     "name": "unknown_u16_108",
+     "offset": 108,
+     "type": "u16 plain",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "L148864-L148866; render join not traced in this task",
+     "index": 11,
+     "name": "unknown_u16_x3",
+     "offset": 356,
+     "type": "3x u16 plain +356/+360/+364",
+     "unit": "unknown",
+     "usages": []
+    }
+   ],
+   "opcodes": [
+    "recv69",
+    "recv66",
+    "send64"
+   ],
+   "parser": "sub_4A4FBD VA004A4FBD L148813",
+   "size_bytes": 368,
+   "structure": "UserListEntry (lobby user list, 368B)",
+   "wire": "recv69 user page / recv66 room page share parser sub_4A4FBD; page u16 + count u8 + entries"
+  },
+  {
+   "fields": [
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": 0,
+     "name": "user_item_id",
+     "offset": 8,
+     "type": "u32",
+     "unit": "map key",
+     "usages": [
+      "sub_597E6F VA00597E6F L366091 lookup"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": 1,
+     "name": "category",
+     "offset": 20,
+     "type": "u8",
+     "unit": "same category space as ShopItem (3=emotion/text,19,12...)",
+     "usages": [
+      "sub_5971F6 VA005971F6 L365219 icon switch",
+      "sub_597716 cat 3/19"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "prior ShopItem+32 claim actually this field",
+     "index": 2,
+     "name": "internal_item_path",
+     "offset": 32,
+     "type": "string",
+     "unit": "e.g. Item/ItemSpeaker, Item/NiddlePlus",
+     "usages": [
+      "sub_597E9B VA00597E9B L366103 find by path"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": 3,
+     "name": "character_id",
+     "offset": 56,
+     "type": "u32 protected (i32, -2 sentinel seen)",
+     "unit": "BomberAttr index; match avatar character",
+     "usages": [
+      "sub_49CF2B VA0049CF2B L140940 compare avatar+687",
+      "sub_597BC2 VA00597BC2 L365950 cat19 character match"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "exact per-category meaning varies",
+     "index": 4,
+     "name": "deco_code_a",
+     "offset": 68,
+     "type": "u32 protected",
+     "unit": "icon/deco code, category-dependent format",
+     "usages": [
+      "sub_5971F6 L365260-L365360 icon builders",
+      "sub_597F3B find cat+code"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 5,
+     "name": "deco_code_b",
+     "offset": 80,
+     "type": "u32 protected",
+     "unit": "second deco/icon code; cat13 subtype 0/1",
+     "usages": [
+      "sub_5971F6 icon builders",
+      "sub_58AAD4 L354434 cat13 +80==1 vs sub_58AB97 ==0"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 6,
+     "name": "name_string",
+     "offset": 92,
+     "type": "string",
+     "unit": "searchable name/path",
+     "usages": [
+      "sub_597EEB VA00597EEB L366123 find by +92 string"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parser L365450",
+     "index": 7,
+     "name": "unknown_u32_116",
+     "offset": 116,
+     "type": "u32 (packet u32? sub_697510 in export, verify width)",
+     "unit": "unknown",
+     "usages": [
+      "copy to inventory derived field sub_595272 L363600"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 8,
+     "name": "unknown_u8_128",
+     "offset": 128,
+     "type": "u8 plain",
+     "unit": "passed sub_440ECF avatar slot init",
+     "usages": [
+      "sub_52D3DF VA0052D3DF L272976"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "parse L365452",
+     "index": 9,
+     "name": "feature28_u8",
+     "offset": 156,
+     "type": "u8 conditional feature28",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": -1,
+     "name": "derived_icon_path (not wire)",
+     "offset": 132,
+     "type": "string",
+     "unit": "built by sub_5971F6 per category",
+     "usages": [
+      "sub_597509 VA00597509 L365379 display/icon getter"
+     ]
+    }
+   ],
+   "opcodes": [
+    "recv63",
+    "recv194 (lookup)",
+    "recv220/221 (lookup)"
+   ],
+   "parser": "sub_597611 VA00597611 L365427; ctor VA00597569 L365379",
+   "size_bytes": 160,
+   "structure": "UserItem (CUserItemMan value, avatar/inventory definition)",
+   "wire": "recv63 list records via sub_597611 packet primitives; referenced by ShopItem+104 and inventory+0"
+  },
+  {
+   "fields": [
+    {
+     "confidence": "proved",
+     "evidence": "namespace corrected to UserItem",
+     "index": 0,
+     "name": "user_item_id",
+     "offset": 0,
+     "type": "u32 protected",
+     "unit": "UserItem lookup key (prior doc: shopItemId)",
+     "usages": [
+      "sub_595272 L363567 sub_597E6F lookup"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "parse L363349",
+     "index": 1,
+     "name": "equip_slot_or_category",
+     "offset": 84,
+     "type": "u8 protected",
+     "unit": "slot/category; dirty flag is +132 not this",
+     "usages": [
+      "send273 dirty list context"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 2,
+     "name": "quantity",
+     "offset": 96,
+     "type": "u32 protected",
+     "unit": "count display %d",
+     "usages": [
+      "sub_57DF94 L341127 quantity render"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 3,
+     "name": "custom_text",
+     "offset": 108,
+     "type": "string",
+     "unit": "user deco text (send274/275)",
+     "usages": [
+      "sub_594D46 VA00594D46 L363260 getter"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": 4,
+     "name": "expiry_ole_date",
+     "offset": 144,
+     "type": "bytes[8] OLE double -> CTime +144",
+     "unit": "date",
+     "usages": [
+      "VariantTimeToSystemTime L363361",
+      "recv188 copies +148..163"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "L290161-L290180",
+     "index": 5,
+     "name": "remaining_period_hours",
+     "offset": 176,
+     "type": "u32 protected",
+     "unit": "hours; /24 days, %24 hours; <8760 show time icon; >240000 permanent-ish",
+     "usages": [
+      "sub_5424D1 L290161 ItemRemainsPeriod",
+      "sub_58AD7E L354596 >240000",
+      "sub_580648 L342882 resell gate <=0||>8760"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "other values unknown",
+     "index": 6,
+     "name": "state_flag",
+     "offset": 200,
+     "type": "u8 protected",
+     "unit": "2=on sale in UserMarket (sale icon, excluded from usable)",
+     "usages": [
+      "sub_57DF94 L341146 UM_IconSale if ==2",
+      "sub_594CD9 L363228 !=2 usable"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "not wire",
+     "index": -1,
+     "name": "derived_category (from UserItem+20)",
+     "offset": 12,
+     "type": "u8 protected",
+     "unit": "category",
+     "usages": [
+      "sub_595272 L363572"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": -2,
+     "name": "derived_internal_path (UserItem+32)",
+     "offset": 24,
+     "type": "string",
+     "unit": "path",
+     "usages": [
+      "sub_595272 L363573"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "stack mapping inferred",
+     "index": -3,
+     "name": "derived_character_id (UserItem+56)",
+     "offset": 48,
+     "type": "u32 protected",
+     "unit": "character",
+     "usages": [
+      "sub_595272 L363574"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": -4,
+     "name": "derived_deco_code_a (UserItem+68)",
+     "offset": 60,
+     "type": "u32 protected",
+     "unit": "code",
+     "usages": [
+      "sub_595272 L363575"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": -5,
+     "name": "derived_deco_code_b (UserItem+80)",
+     "offset": 72,
+     "type": "u32 protected",
+     "unit": "code",
+     "usages": [
+      "sub_595272 L363576"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "not wire",
+     "index": -6,
+     "name": "derived_dirty_flag",
+     "offset": 132,
+     "type": "u32 protected",
+     "unit": "equip change dirty (send273)",
+     "usages": [
+      "family04 doc"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": -7,
+     "name": "derived_unknown_164_188",
+     "offset": 164,
+     "type": "3x u32 protected +164/+176wire/+188",
+     "unit": "+188 derived unknown",
+     "usages": [
+      "copy sub_58291F L345351"
+     ]
+    }
+   ],
+   "opcodes": [
+    "recv194",
+    "recv188",
+    "send271 delete",
+    "send273 equip dirty",
+    "send274/275 text",
+    "send283 resell"
+   ],
+   "parser": "sub_594ECF VA00594ECF L363342; rebuild sub_595272 VA00595272 L363550; copy sub_58291F VA0058291F L345291",
+   "size_bytes": 212,
+   "structure": "InventoryRecord (212B, per character)",
+   "wire": "recv194 full / recv188 expiry-only-copy: u8 charCount, per char u32 count + records(7 wire fields)"
+  },
+  {
+   "fields": [
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": 0,
+     "name": "deco_count",
+     "type": "u8",
+     "unit": "pairs following",
+     "usages": [
+      "sub_49BE1B L139850"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 1,
+     "name": "deco_slot",
+     "type": "u8 repeat",
+     "unit": "slot (<=8 stored per family04)",
+     "usages": [
+      "sub_49BDFB(this,slot,code) L139856"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 2,
+     "name": "deco_code",
+     "type": "u16 repeat",
+     "unit": "deco/avatar code namespace unknown",
+     "usages": [
+      "sub_49BDFB L139856"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 3,
+     "name": "unknown_u16",
+     "type": "u16",
+     "unit": "sub_49C0DF setter",
+     "usages": [
+      "L141067"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": 4,
+     "name": "character_id",
+     "type": "u8",
+     "unit": "BomberAttr index; compared UserItem+56",
+     "usages": [
+      "this+687 L141068",
+      "sub_49CF2B L140940"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "countA/countB distinction still inferred",
+     "index": 5,
+     "name": "owned_or_equipped_count_a",
+     "type": "u16",
+     "unit": "UserItem ids; split equipped(this+679) vs other(this+682) by character match",
+     "usages": [
+      "sub_49CF2B L140940-L140960"
+     ]
+    },
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": 6,
+     "name": "user_item_id_a",
+     "type": "u32 repeat",
+     "unit": "UserItem id",
+     "usages": [
+      "lookup L140949"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 7,
+     "name": "count_b",
+     "type": "u16",
+     "unit": "ids sorted into this+675 list",
+     "usages": [
+      "sub_49D06F VA0049D06F L141017"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 8,
+     "name": "user_item_id_b",
+     "type": "u32 repeat",
+     "unit": "UserItem id (no lookup)",
+     "usages": [
+      "L141080"
+     ]
+    }
+   ],
+   "opcodes": [
+    "recv220",
+    "recv221",
+    "send68/290/293 query (inferred)"
+   ],
+   "parser": "sub_49BE1B VA0049BE1B L139841 + sub_49D0A6 L141027",
+   "size_bytes": null,
+   "structure": "AvatarContext (recv220/221 payload)",
+   "wire": "sub_49D0A6 VA0049D0A6 L141027: deco pairs, u16, u8, countA ids, countB ids"
+  },
+  {
+   "fields": [
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": 0,
+     "name": "map_id",
+     "offset": 0,
+     "type": "u32",
+     "unit": "lookup key",
+     "usages": [
+      "search L197773"
+     ]
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "",
+     "index": 1,
+     "name": "map_category_filter",
+     "offset": 4,
+     "type": "u8",
+     "unit": "filtered list by current category this+18",
+     "usages": [
+      "sub_4DFD98 VA004DFD98 L199492"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "sub_5BE9A2 setter L199560",
+     "index": 2,
+     "name": "name_string_encrypted",
+     "offset": 8,
+     "type": "string (72B protected-string object)",
+     "unit": "map name candidate",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 3,
+     "name": "description_string_encrypted",
+     "offset": 80,
+     "type": "string (72B object)",
+     "unit": "unknown",
+     "usages": []
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "labels unknown",
+     "index": 4,
+     "name": "map_type",
+     "offset": 152,
+     "type": "u8",
+     "unit": "1,2,3,4,5,6,7 branches in getters",
+     "usages": [
+      "L197929-L198029 type predicates"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 5,
+     "name": "map_subtype_or_flags",
+     "offset": 153,
+     "type": "u8",
+     "unit": "0xFE/0xFC/0xF8 special, else small",
+     "usages": [
+      "L197854",
+      "L197950"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 6,
+     "name": "theme_or_path_string_a",
+     "offset": 156,
+     "type": "string",
+     "unit": "path candidate",
+     "usages": []
+    },
+    {
+     "confidence": "inferred",
+     "evidence": "which string is theme needs varargs recovery",
+     "index": 7,
+     "name": "theme_name",
+     "offset": 180,
+     "type": "string",
+     "unit": "Theme/%s image load (one of +156/+180)",
+     "usages": [
+      "L199600 Theme/ prefix, sub_59D4FF load, handle +232"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 8,
+     "name": "unknown_u8_204",
+     "offset": 204,
+     "type": "u8",
+     "unit": "getter L197871",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 9,
+     "name": "unknown_u8_205",
+     "offset": 205,
+     "type": "u8",
+     "unit": "getter L197916",
+     "usages": []
+    },
+    {
+     "confidence": "proved",
+     "evidence": "",
+     "index": 10,
+     "name": "theme_color_rgb",
+     "offset": 208,
+     "type": "u32",
+     "unit": "RGB bytes -> sub_66C560(B,G,R) stored +208",
+     "usages": [
+      "L199595 color convert",
+      "getter L197829"
+     ]
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 11,
+     "name": "unknown_u8_212",
+     "offset": 212,
+     "type": "u8",
+     "unit": "==1 / ==2 predicates L198035-L198041",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 12,
+     "name": "unknown_u8_213",
+     "offset": 213,
+     "type": "u8",
+     "unit": "getter L198023",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 13,
+     "name": "unknown_u8_214",
+     "offset": 214,
+     "type": "u8",
+     "unit": "getter L197898",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 14,
+     "name": "unknown_u32_216",
+     "offset": 216,
+     "type": "u32",
+     "unit": "getter L197796",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 15,
+     "name": "unknown_u8_220",
+     "offset": 220,
+     "type": "u8",
+     "unit": "getter L197907",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 16,
+     "name": "unknown_u32_224",
+     "offset": 224,
+     "type": "u32",
+     "unit": "getter L197880",
+     "usages": []
+    },
+    {
+     "confidence": "unknown",
+     "evidence": "",
+     "index": 17,
+     "name": "unknown_u32_228",
+     "offset": 228,
+     "type": "u32",
+     "unit": "getter L197841",
+     "usages": []
+    }
+   ],
+   "opcodes": [
+    "send87 map change (map_id)",
+    "recv109 map changed",
+    "recv82/85 map_id"
+   ],
+   "parser": "sub_4DFE20 VA004DFE20 L199509; getters VA004DD9B4 area L197760-L198100",
+   "size_bytes": 236,
+   "structure": "DynamicMapEntry (fxdynmapinfo.ssd record)",
+   "wire": "SmartStream cache/payload: u16 count + records; version adler gate"
+  },
+  {
+   "fields": [
+    {
+     "confidence": "inferred",
+     "evidence": "docs/05; entry internal fields unknown, needs pack sample",
+     "index": 0,
+     "name": "map_name",
+     "type": "string (entry name minus Map/)",
+     "unit": "logical path",
+     "usages": [
+      "sub_4EF35C VA004EF35C L214359 Map/%s load by id"
+     ]
+    }
+   ],
+   "opcodes": [
+    "recv82/85 map_id",
+    "send87"
+   ],
+   "parser": "sub_4E8597 VA004E8597 L207952 (docs/05 §4)",
+   "size_bytes": null,
+   "structure": "MapInfoList entry (pack Map/*, CGameMapInfoList)",
+   "wire": "not wire; pack entry enumeration, map_id = list index (inferred)"
+  }
+ ],
+ "upgrade_suggestions": [
+  {
+   "change": "expand single blob field into 21 ShopItem fields per structures.json; unknown only +92/+200/+224/+284",
+   "target": "semantics_04 recv193 / semantics_01 recv193"
+  },
+  {
+   "change": "replace user_info_payload unknown with 52 wire fields; ~24 named (proved/inferred), rest unknown",
+   "target": "semantics_02 recv70"
+  },
+  {
+   "change": "field_u8_entry96 unknown -> room_badge_type inferred (values 10-13 icon)",
+   "target": "semantics_02 recv82 field9 / recv85 field13"
+  },
+  {
+   "change": "CORRECT order: index,session,title,locked,mode,current,max,badge96,guild_id,guild_flag; playing/map are local defaults, not wire",
+   "target": "semantics_02 recv84"
+  },
+  {
+   "change": "recordVia597611 unknown -> UserItem 10 fields",
+   "target": "semantics_04 recv63"
+  },
+  {
+   "change": "shopItemId->user_item_id proved; quantityOrInstance_+96->quantity inferred; unknown_+176->remaining_period_hours proved; unknownFlag_+200->state_flag(2=on sale) proved",
+   "target": "semantics_04 recv194"
+  },
+  {
+   "change": "avatarContext inferred -> 9 fields, character_id/user_item_id proved",
+   "target": "semantics_04 recv220/221"
+  },
+  {
+   "change": "entries -> UserListEntry 12 wire fields, mostly unknown (render join not done)",
+   "target": "semantics_02 recv66/69"
+  }
+ ]
+}

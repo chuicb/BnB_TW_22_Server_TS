@@ -1,0 +1,2145 @@
+[
+ {
+  "direction": "send",
+  "opcode": 13,
+  "channel": "tcp_general_candidate(ctor_2)",
+  "family": "05-chat",
+  "name": "lobby_refresh_request_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "recv13? unproved",
+  "evidence_refs": [
+   "0x004BF661 L172741 CLobbyStageGuild empty send",
+   "0x004C1944 L174683 CLobbyStage empty send"
+  ],
+  "open_questions": [
+   "caller is vtable-only; purpose (room/user list refresh?) unproved statically"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 16,
+  "channel": "tcp_general_candidate(ctor_2)",
+  "family": "05-chat",
+  "name": "chat_message",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "message_text",
+    "confidence": "inferred",
+    "evidence": "0x004AD598 L156702-156704 write; chat input handler, DenyAllChatOn L156712"
+   }
+  ],
+  "pairing": "recv21 chat display (inferred)",
+  "evidence_refs": [
+   "0x004AD598 L156316 chat submit; flood control CantChat30Sec L156453",
+   "0x004A3E36 L148054 reset(16) re-send after shout 72"
+  ],
+  "open_questions": [
+   "scope (channel/lobby/room) decided by server-side stage state, not a field; ChatToAll/ChatToOurTeam UI strings L158100/L158123 have no wire field found"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 20,
+  "channel": "tcp_general_candidate(ctor_2)",
+  "family": "05-chat",
+  "name": "whisper_message",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "recipient_id",
+    "confidence": "inferred",
+    "evidence": "L156524 this+1959 whisper target set by /whisper handler sub_4A7507 (slash code 16, table L706432)"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "message_text",
+    "confidence": "inferred",
+    "evidence": "L156525"
+   }
+  ],
+  "pairing": "recv23 whisper display / recv24 failure (inferred)",
+  "evidence_refs": [
+   "0x004AD598 L156510-156526; local echo ' -> ' L156580"
+  ],
+  "open_questions": [
+   "recipient field is stage state, not parsed from this input line"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 21,
+  "channel": "tcp_general_candidate(ctor_2)",
+  "family": "05-chat",
+  "name": "invite_user_to_room",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_no",
+    "confidence": "inferred",
+    "evidence": "0x004B4F83 L163028 v35; slash case21 L162967"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "room_key_or_channel_key",
+    "confidence": "unknown",
+    "evidence": "L163029 j[92] global"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "invitee_id",
+    "confidence": "inferred",
+    "evidence": "L163030; CantInviteSelf L163003, InviteUser L163038"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "invite_kind(1=room,0=exchange; absent in guild/prepare sites)",
+    "confidence": "inferred",
+    "evidence": "L163031 u8(1) chatting; 0x0055AAF0 L310630 u8(0) exchange; 0x004DB16C L195581 no 4th field"
+   }
+  ],
+  "pairing": "recv25 invite received (inferred)",
+  "evidence_refs": [
+   "sites: CChattingStage L163025, CPrepareStageGuild L195581, CExchangeStage L310624, CNM popup 0x005E9F86 L442184"
+  ],
+  "open_questions": [
+   "conditional 4th field: present in chatting/exchange sites, absent in prepare-guild and NM-popup sites - server must tolerate both lengths (static fact)"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 22,
+  "channel": "tcp_general_candidate(ctor_2)",
+  "family": "05-chat",
+  "name": "room_or_game_chat",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "sender_slot_index",
+    "confidence": "inferred",
+    "evidence": "0x004B3EB0 L162137 v9 slot; 0x004EF58C L214557 a2; 0x004F18E1 L216264 v27"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "message_text",
+    "confidence": "inferred",
+    "evidence": "L162140 / L214560 / L216270"
+   }
+  ],
+  "pairing": "recv21 (game stage string+u8) inferred",
+  "evidence_refs": [
+   "7 sites: 0x0044E8A1 L74791, 0x004B2B37 L161049, 0x004B3EB0 L162135, 0x004D3EED L189951, 0x004D9A28 L194437, 0x004EF58C L214555, 0x004F18E1 L216262"
+  ],
+  "open_questions": [
+   "why slot is client-supplied (server presumably validates); team/all scope not in fields"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 27,
+  "channel": "tcp_general_candidate(ctor_2)",
+  "family": "05-chat",
+  "name": "guild_emblem_request_alt_socket",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "guild_id",
+    "confidence": "inferred",
+    "evidence": "0x0059A700 L368617-368619; caller 0x0059CE8B L371342 emblem cache miss, Etc/GuildIcon L371278"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "cached_emblem_version",
+    "confidence": "inferred",
+    "evidence": "L368620 a2; cache entry v6[18] version compare L371272"
+   }
+  ],
+  "pairing": "recv33 emblem data (inferred)",
+  "evidence_refs": [
+   "sent via alternate socket object *(dword_929D6C+96) vtable+64 L368621-368624, NOT main send sub_57B757"
+  ],
+  "open_questions": [
+   "which connection this alternate socket is (general server?) unproved; 720000ms throttle L371322"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 28,
+  "channel": "tcp_general_candidate(ctor_2)",
+  "family": "05-chat",
+  "name": "guild_emblem_request_or_ack",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "guild_id",
+    "confidence": "inferred",
+    "evidence": "0x0059B5A2 L369636-369638"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "emblem_version",
+    "confidence": "inferred",
+    "evidence": "L369639; caller 0x0059D0D4 L371383 when received version > cached"
+   }
+  ],
+  "pairing": "recv33 (inferred)",
+  "evidence_refs": [
+   "main send sub_57B757 L369640, unlike send27"
+  ],
+  "open_questions": [
+   "request-newer vs ack semantics ambiguous statically"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 66,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "user_info_query",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "target_user_id",
+    "confidence": "inferred",
+    "evidence": "0x004BC193 L169648; 0x00465373 L96446 CGameIdListDlg; 0x005BDD85 L401720 couple dlg"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "query_kind(0=plain,1=with_extra)",
+    "confidence": "inferred",
+    "evidence": "L96447 u8(0); L169651 u8(1); L401721 u8(0)"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "extra_param_only_when_kind_1",
+    "confidence": "unknown",
+    "evidence": "L169652 v1 / L169705 v6; absent in kind-0 sites"
+   }
+  ],
+  "pairing": "recv70 PUserInfoResult (proved name; pairing inferred)",
+  "evidence_refs": [
+   "0x004BC236 L169696 preceded by empty send302 when stage type !=14 L169687-169691"
+  ],
+  "open_questions": [
+   "conditional 3rd field; extra_param meaning unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 68,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "where_is_user_query",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "target_user_id",
+    "confidence": "inferred",
+    "evidence": "0x004AEB10 L157509-157511 CChatStage, WaitPlease L157485; slash /where code15 -> sub_4ABED9 L157789"
+   }
+  ],
+  "pairing": "recv71 where result (inferred)",
+  "evidence_refs": [
+   "also 0x0053DEEA L286680 reset(68) same id string as send290/293"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "send",
+  "opcode": 70,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "exchange_ask_or_respond",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "action(0=ask,1=accept,2=reject_or_ignore)",
+    "confidence": "inferred",
+    "evidence": "0x004ABBDE L154853 u8(0) AskExWaitPlease; 0x004AF840 L158479 u8(1) AskExRespondYes; L158522/L158563 u8(2) No/Deny; L158337 u8(2) AskExIgnore"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "counterparty_id",
+    "confidence": "inferred",
+    "evidence": "L154854 / L158341 / L158484"
+   }
+  ],
+  "pairing": "recv73 exchange ask/result (inferred)",
+  "evidence_refs": [
+   "throttled send sub_5D8174 200ms L154855"
+  ],
+  "open_questions": [
+   "action 2 overloaded: reject vs ignore distinguished only by local UI state"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 72,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "shout_speaker_message",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "speaker_item_type",
+    "confidence": "inferred",
+    "evidence": "0x004A3E36 L148048-148050 a1; inventory lookup sub_594822 type15 L147985, CNoSpeakerDlg L147990"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "speaker_subtype",
+    "confidence": "inferred",
+    "evidence": "L148051 a8; range check (a8-1)<=4 L148004"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "message_text",
+    "confidence": "inferred",
+    "evidence": "L148052; then reset(16) and re-send same text L148054-148056"
+   }
+  ],
+  "pairing": "recv77 shout display (inferred)",
+  "evidence_refs": [
+   "item consumed locally sub_442449/sub_437FB8 L148043-148046 before send"
+  ],
+  "open_questions": [
+   "server-side item validation assumed, not observable"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 76,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "join_room_accept_invite",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_no",
+    "confidence": "inferred",
+    "evidence": "0x004C7D37 L180096 after ReceiveInvite dialog"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "room_key",
+    "confidence": "unknown",
+    "evidence": "L180097 j[92]"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "flag0",
+    "confidence": "unknown",
+    "evidence": "L180098 u8(0); contrast 0x004C4D93 L177604 u8(1) only if locale==128 then string password L177607"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "slot_count",
+    "confidence": "inferred",
+    "evidence": "L180099 j_1 loop bound"
+   },
+   {
+    "index": 4,
+    "type": "u8[]",
+    "name": "per_slot_state_x_slot_count",
+    "confidence": "unknown",
+    "evidence": "L180100-180106 loop writes"
+   }
+  ],
+  "pairing": "recv80/81 join result (room family, cross-ref)",
+  "evidence_refs": [
+   "conditional password string in locale-128 branch L177603-177610"
+  ],
+  "open_questions": [
+   "locale-conditional field layout is a static fact; exact condition value 128 = sub_59DBD9() result"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 91,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "room_ban_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "target_user_key",
+    "confidence": "inferred",
+    "evidence": "0x004B4A3E L162688-162690 j[4*a2+564]; SureToBan L162649"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "ban_mode_or_reason",
+    "confidence": "unknown",
+    "evidence": "L162692 v17"
+   }
+  ],
+  "pairing": "recv110 vote request to others / recv111 result (inferred)",
+  "evidence_refs": [
+   "CantRequestBanned L162728 on throttled-send failure"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "send",
+  "opcode": 92,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "room_ban_vote",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "ban_vote_id_echo",
+    "confidence": "inferred",
+    "evidence": "0x004B3310 L161518-161520 echoes recv110 u32"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "agree_flag",
+    "confidence": "inferred",
+    "evidence": "L161521 v6 after BanAgree dialog L161475"
+   }
+  ],
+  "pairing": "recv110 (proved echo structure)",
+  "evidence_refs": [
+   "also 0x004D54B1 L191117 prepare stage"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "send",
+  "opcode": 94,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "set_room_title",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "room_title_max_22_bytes",
+    "confidence": "inferred",
+    "evidence": "0x004B4F83 slash case25 L163215-163354; length>0x16 rejected L163345; curse check L163284"
+   }
+  ],
+  "pairing": "recv114 room title (inferred)",
+  "evidence_refs": [
+   "sites L163352, L195911, L310790"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "send",
+  "opcode": 97,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "chat_message_alt_stage",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "message_text",
+    "confidence": "inferred",
+    "evidence": "0x004AD598 L156552-156554; branch: whisper target equals stage field and stage type==1 L156510-156538"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "local echo lists recipients ' -> ' L156580"
+  ],
+  "open_questions": [
+   "which stage/scope (guild chat candidate, unproved); no recipient field"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 105,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "admin_restrict_user",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "target_user_id",
+    "confidence": "inferred",
+    "evidence": "0x00476AD6 L110886-110888 CUserRestrictDlg this+6284"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "permission_code_1021_to_1024",
+    "confidence": "inferred",
+    "evidence": "L110889; mapping L110862-110880"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "period_days_1_3_7_or_0",
+    "confidence": "inferred",
+    "evidence": "L110890; mapping L110811-110828"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "reason",
+    "confidence": "inferred",
+    "evidence": "L110892 edit text; InsertReason L110917"
+   }
+  ],
+  "pairing": "recv185 restrict notice (inferred)",
+  "evidence_refs": [
+   "if code!=1021 also send337 '/kickoff' + target L110896-110904"
+  ],
+  "open_questions": [
+   "permission code meanings unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 274,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "item_message_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "item_type",
+    "confidence": "unknown",
+    "evidence": "0x00541682 L289438 this+3248; inventory consume sub_595127 L289433"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "item_subtype",
+    "confidence": "unknown",
+    "evidence": "L289439 this+3244"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "item_id_or_count",
+    "confidence": "unknown",
+    "evidence": "L289440 this+814"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "message_text",
+    "confidence": "inferred",
+    "evidence": "L289446; CurseWarnMsg L289459"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "dialog class not identified statically"
+  ],
+  "open_questions": [
+   "couple/speaker-like item message candidate only"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 297,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "sms_send",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "sender_id",
+    "confidence": "inferred",
+    "evidence": "0x004810F3 L119020-119022 this+9360 own id; CannotSendMsgMySelf check L119069"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "recipient_id",
+    "confidence": "inferred",
+    "evidence": "L119023 v24 recipient edit L118393 MessageDlgReceiverId"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "message_text_max_200_bytes",
+    "confidence": "inferred",
+    "evidence": "L119024 v25; length<=0xC8 L118986, MsgLengthTooLong L119037"
+   }
+  ],
+  "pairing": "recv242 sms send result (inferred)",
+  "evidence_refs": [
+   "CSmsDlg; cost in Lucci MessageDlgCost L118557 (no wire field)"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "send",
+  "opcode": 298,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "sms_list_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "own_user_id",
+    "confidence": "inferred",
+    "evidence": "0x0047F58F L117320-117322 this+9360"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "box_type(0=received,1=sent)",
+    "confidence": "inferred",
+    "evidence": "L117323 u8(0); 0x005E415C L437246/L437264 u8(1) from NM msg dlg"
+   }
+  ],
+  "pairing": "recv243 sms list (inferred)",
+  "evidence_refs": [],
+  "open_questions": [
+   "box_type assignment inferred from call sites, not proved"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 299,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "sms_delete_one",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "own_user_id",
+    "confidence": "inferred",
+    "evidence": "0x0047FDCB L117825-117827"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "message_id",
+    "confidence": "inferred",
+    "evidence": "L117828 selected entry first u32 (80-byte records this+2337)"
+   }
+  ],
+  "pairing": "recv244 or 245 delete result (inferred)",
+  "evidence_refs": [
+   "UI case7003 NMDeleteDlgMsg L119789"
+  ],
+  "open_questions": [
+   "which of recv244/245 answers delete-one vs delete-all unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 300,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "sms_delete_all",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "own_user_id",
+    "confidence": "inferred",
+    "evidence": "0x0047F5F7 L117335-117337"
+   }
+  ],
+  "pairing": "recv244 or 245 (inferred)",
+  "evidence_refs": [
+   "UI case7002 NMDeleteDlgMsg L119757"
+  ],
+  "open_questions": [
+   "see send299 open question"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 302,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "pre_user_info_query_signal",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "send66 follows (proved sequence)",
+  "evidence_refs": [
+   "0x004BC236 L169689-169691 empty, only when stage type !=14, immediately before send66 L169696"
+  ],
+  "open_questions": [
+   "purpose unknown; empty payload proved at this site"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 322,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "dialog_reply_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "own_user_id",
+    "confidence": "inferred",
+    "evidence": "0x004B0A63 L159434-159439 first id from sub_5D92C8(...,0)"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "dialog_input_text",
+    "confidence": "unknown",
+    "evidence": "L159442 v56 from sub_49808A dialog L159432"
+   }
+  ],
+  "pairing": "recv287 dialog prompt (proved sequence)",
+  "evidence_refs": [
+   "decompiler stack for dialog object uninitialized (v54/v55) - class unidentified"
+  ],
+  "open_questions": [
+   "report-like candidate only; NOT proved to be report"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 337,
+  "channel": "tcp_game_candidate(ctor_3)",
+  "family": "05-chat",
+  "name": "slash_command_forward",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "command_text",
+    "confidence": "proved",
+    "evidence": "0x00476AD6 L110900 literal '/kickoff'; 0x004AEE8E L157803 unknown slash command v11, stage types 2/3/6/11 L157796"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "command_argument_or_target",
+    "confidence": "inferred",
+    "evidence": "L110903 target id; L157804 arg n2"
+   }
+  ],
+  "pairing": "unknown (server executes command)",
+  "evidence_refs": [
+   "also 0x0053809C L282014 '/sc' both fields"
+  ],
+  "open_questions": [
+   "server command set unknown; client only forwards unrecognized commands in some stages"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 13,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "lobby_state_u8_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "value",
+    "confidence": "unknown",
+    "evidence": "0x004B96B1 L167160 read then sub_5AAA5C(global,11) L167163"
+   }
+  ],
+  "pairing": "send13? unproved",
+  "evidence_refs": [
+   "dispatch CStage 0x004BDBF5 L171253"
+  ],
+  "open_questions": [
+   "value discarded except read; semantics unknown"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 21,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "chat_message_display",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "formatted_chat_line_or_slash_marker",
+    "confidence": "inferred",
+    "evidence": "0x004B070C L158958; if starts '//' and bytes remain, second string replaces it L158964-158967"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "chat_line_conditional_second",
+    "confidence": "inferred",
+    "evidence": "L158967 conditional"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "highlight_flag",
+    "confidence": "inferred",
+    "evidence": "L158969; nonzero -> color 0xFFD800 L158978-158980"
+   }
+  ],
+  "pairing": "send16/send22 (inferred)",
+  "evidence_refs": [
+   "ignore-list filter sub_59E6A9 L158962; whisper-log sender extraction ' : ' L158985-159022; game stage variant 0x004F4D49 L218850 string+u8 only"
+  ],
+  "open_questions": [
+   "conditional second string makes naive fixed-layout parsing wrong; '//' marker meaning inferred"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 23,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "whisper_message_display",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "formatted_whisper_line",
+    "confidence": "inferred",
+    "evidence": "0x004A8727 L152374; sender parsed into whisper target this+1959 L152383-152399"
+   }
+  ],
+  "pairing": "send20 (inferred)",
+  "evidence_refs": [
+   "suppressed if ignore/mute flags set: dispatch L159230 checks this+9/this+43"
+  ],
+  "open_questions": [
+   "sender/message not separate fields - preformatted by server"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 24,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "whisper_failure",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "unknown",
+    "evidence": "0x004AE106 L156924; string read only if code==0"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "target_id_conditional",
+    "confidence": "inferred",
+    "evidence": "L156928; NotInSameChannel format L156934"
+   }
+  ],
+  "pairing": "send20 (inferred)",
+  "evidence_refs": [],
+  "open_questions": [
+   "nonzero codes: no string, no UI (empty-read trap)"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 25,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "invite_received",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "room_no",
+    "confidence": "inferred",
+    "evidence": "0x004C7D37 L179894"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "room_key",
+    "confidence": "unknown",
+    "evidence": "L179895"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "inviter_id",
+    "confidence": "inferred",
+    "evidence": "L179898; ReceiveInvite L179930"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "invite_kind_locale128_only",
+    "confidence": "unknown",
+    "evidence": "L179901 read only if sub_59DBD9()==128"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "room_title_or_password_if_kind_0",
+    "confidence": "unknown",
+    "evidence": "L179909 conditional"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "extra_locale128_only",
+    "confidence": "unknown",
+    "evidence": "L179912 conditional"
+   }
+  ],
+  "pairing": "send21 -> send76 accept (inferred)",
+  "evidence_refs": [
+   "ReceiveInviteExchange L180040 when kind!=0; RoomDestroyed L180000"
+  ],
+  "open_questions": [
+   "locale-conditional tail fields; extraction in docs/04 (u32 string u8 string u8) is incomplete"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 28,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "chat_notice_string",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "notice_text",
+    "confidence": "inferred",
+    "evidence": "0x004AA81D L153865 -> sub_4A9B50 chat append"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [],
+  "open_questions": [
+   "distinct from recv49 only by append helper; purpose split unknown"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 31,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "event_list_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i16",
+    "name": "line_count",
+    "confidence": "inferred",
+    "evidence": "0x004AE20E L156988"
+   },
+   {
+    "index": 1,
+    "type": "string[]",
+    "name": "lines_x_count",
+    "confidence": "inferred",
+    "evidence": "L156991-156995 loop; '--- end of events ---' L157003"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [],
+  "open_questions": [
+   "negative count = no lines (loop guard)"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 33,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "guild_emblem_data",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "guild_id",
+    "confidence": "inferred",
+    "evidence": "0x004B8D5F L166325-166334 v6"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "emblem_version",
+    "confidence": "inferred",
+    "evidence": "L166335"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "image_byte_size",
+    "confidence": "inferred",
+    "evidence": "L166336 Size, operator new(Size)"
+   },
+   {
+    "index": 3,
+    "type": "bytes",
+    "name": "i16_image_data_size_bytes",
+    "confidence": "inferred",
+    "evidence": "L166338 sub_697640; stored via sub_59D0D4 L166341 into emblem cache"
+   }
+  ],
+  "pairing": "send27/send28 (inferred)",
+  "evidence_refs": [
+   "dispatch CStage L171336 case33"
+  ],
+  "open_questions": [
+   "size trusted for allocation (static fact); image format = I16 (docs/05)"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 49,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "system_notice_string",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "notice_text",
+    "confidence": "inferred",
+    "evidence": "0x004ABB7B L154825, newline appended, chat append sub_4AB796"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 70,
+  "channel": "tcp_typed_enGameServerPacket",
+  "family": "05-chat",
+  "name": "PUserInfoResult",
+  "name_confidence": "proved",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "has_user_info",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 36"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "info_kind_or_self_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 28"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "conditional_u8_kind1",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 32"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "nickname",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 68"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "gender",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 140"
+   },
+   {
+    "index": 5,
+    "type": "string",
+    "name": "profile_text_long",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 428"
+   },
+   {
+    "index": 6,
+    "type": "string",
+    "name": "profile_text",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 404"
+   },
+   {
+    "index": 7,
+    "type": "u8",
+    "name": "public_flag",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 400"
+   },
+   {
+    "index": 8,
+    "type": "string conditional feature4",
+    "name": "feature4_string",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 308"
+   },
+   {
+    "index": 9,
+    "type": "u32",
+    "name": "win_count",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 144"
+   },
+   {
+    "index": 10,
+    "type": "u32",
+    "name": "draw_count",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 148"
+   },
+   {
+    "index": 11,
+    "type": "u32",
+    "name": "lose_count",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 152"
+   },
+   {
+    "index": 12,
+    "type": "u32",
+    "name": "ladder_point_or_score_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 164"
+   },
+   {
+    "index": 13,
+    "type": "u32",
+    "name": "ladder_point_or_score_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 168"
+   },
+   {
+    "index": 14,
+    "type": "u8",
+    "name": "unknown_u8_341",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 341"
+   },
+   {
+    "index": 15,
+    "type": "u32",
+    "name": "unknown_u32_344",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 344"
+   },
+   {
+    "index": 16,
+    "type": "string",
+    "name": "guild_or_title_string",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 348"
+   },
+   {
+    "index": 17,
+    "type": "u16",
+    "name": "unknown_u16_372",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 372"
+   },
+   {
+    "index": 18,
+    "type": "string",
+    "name": "unknown_string_376",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 376"
+   },
+   {
+    "index": 19,
+    "type": "u32",
+    "name": "grade_stat_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 180"
+   },
+   {
+    "index": 20,
+    "type": "u8",
+    "name": "grade_index",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 184"
+   },
+   {
+    "index": 21,
+    "type": "u32",
+    "name": "win_point_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 188"
+   },
+   {
+    "index": 22,
+    "type": "u32",
+    "name": "win_point_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 192"
+   },
+   {
+    "index": 23,
+    "type": "u32",
+    "name": "win_lose_stat",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 196"
+   },
+   {
+    "index": 24,
+    "type": "u32",
+    "name": "rank",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 200"
+   },
+   {
+    "index": 25,
+    "type": "u32",
+    "name": "unknown_u32_204",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 204"
+   },
+   {
+    "index": 26,
+    "type": "u32",
+    "name": "unknown_u32_208",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 208"
+   },
+   {
+    "index": 27,
+    "type": "u32",
+    "name": "unknown_u32_212",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 212"
+   },
+   {
+    "index": 28,
+    "type": "10x u32 conditional feature9",
+    "name": "feature9_array_a[10]",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 216"
+   },
+   {
+    "index": 29,
+    "type": "10x u8 conditional",
+    "name": "feature9_array_b[10]",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 256"
+   },
+   {
+    "index": 30,
+    "type": "10x u32 conditional",
+    "name": "feature9_array_c[10]",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 268"
+   },
+   {
+    "index": 31,
+    "type": "u32",
+    "name": "unknown_u32_156",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 156"
+   },
+   {
+    "index": 32,
+    "type": "u32",
+    "name": "unknown_u32_160",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 160"
+   },
+   {
+    "index": 33,
+    "type": "string",
+    "name": "unknown_string_452",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 452"
+   },
+   {
+    "index": 34,
+    "type": "u16",
+    "name": "unknown_u16_476",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 476"
+   },
+   {
+    "index": 35,
+    "type": "string",
+    "name": "user_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 44"
+   },
+   {
+    "index": 36,
+    "type": "string",
+    "name": "title_or_guild_string",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 92"
+   },
+   {
+    "index": 37,
+    "type": "string",
+    "name": "guild_name_or_motto",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 116"
+   },
+   {
+    "index": 38,
+    "type": "u32",
+    "name": "unknown_u32_172",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 172"
+   },
+   {
+    "index": 39,
+    "type": "u32",
+    "name": "unknown_u32_176",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 176"
+   },
+   {
+    "index": 40,
+    "type": "u32",
+    "name": "unknown_u32_332",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 332"
+   },
+   {
+    "index": 41,
+    "type": "u32",
+    "name": "unknown_u32_336",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 336"
+   },
+   {
+    "index": 42,
+    "type": "u8",
+    "name": "unknown_u8_340",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 340"
+   },
+   {
+    "index": 43,
+    "type": "u32",
+    "name": "guild_id_or_couple_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 480"
+   },
+   {
+    "index": 44,
+    "type": "4x u32 if +480!=0",
+    "name": "conditional_u32_x4",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 484"
+   },
+   {
+    "index": 45,
+    "type": "u32",
+    "name": "unknown_u32_40",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 40"
+   },
+   {
+    "index": 46,
+    "type": "u32",
+    "name": "couple_or_partner_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 500"
+   },
+   {
+    "index": 47,
+    "type": "u8",
+    "name": "unknown_u8_504",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 504"
+   },
+   {
+    "index": 48,
+    "type": "string",
+    "name": "partner_name",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 508"
+   },
+   {
+    "index": 49,
+    "type": "u32",
+    "name": "unknown_u32_532",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 532"
+   },
+   {
+    "index": 50,
+    "type": "string",
+    "name": "unknown_string_536",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 536"
+   },
+   {
+    "index": 51,
+    "type": "string",
+    "name": "unknown_string_560",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 560"
+   }
+  ],
+  "pairing": "send66 (inferred)",
+  "evidence_refs": [
+   "RTTI CPacket<PUserInfoResult,enGameServerPacket,70> docs/06; registration L170612"
+  ],
+  "open_questions": [
+   "per-field semantics belong to user-info family; not re-derived here (no inflation)"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 71,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "where_is_user_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "found_flag",
+    "confidence": "inferred",
+    "evidence": "0x004ACB63 L155841; if 0 -> NotRegisteredId L156164"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "user_id",
+    "confidence": "inferred",
+    "evidence": "L155847"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "location_kind",
+    "confidence": "inferred",
+    "evidence": "L155848 switch: 1=login server,11=shop,10=channel/room,0=not logged L155857-156122"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "discarded_value",
+    "confidence": "unknown",
+    "evidence": "L155849 read and unused"
+   },
+   {
+    "index": 4,
+    "type": "u16",
+    "name": "room_no_or_sentinel",
+    "confidence": "inferred",
+    "evidence": "L155852; -1=wait room, -2=in game L155916-155950"
+   },
+   {
+    "index": 5,
+    "type": "string",
+    "name": "channel_or_room_name_conditional",
+    "confidence": "unknown",
+    "evidence": "docs/04 extraction tail strings; conditional by kind"
+   }
+  ],
+  "pairing": "send68 (inferred)",
+  "evidence_refs": [],
+  "open_questions": [
+   "tail conditional layout not fully re-derived; u32 discarded = empty-read trap in reverse"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 73,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "exchange_ask_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "subtype_0_to_9",
+    "confidence": "proved",
+    "evidence": "0x004AF840 L158315 switch L158324"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "counterparty_id_cases_0_1_2_5_6_8_9",
+    "confidence": "inferred",
+    "evidence": "L158327/158607/158637/158729/158761/158816/158846"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "ask_flag_case0_only",
+    "confidence": "unknown",
+    "evidence": "L158329"
+   },
+   {
+    "index": 3,
+    "type": "i16",
+    "name": "value_case3_only",
+    "confidence": "unknown",
+    "evidence": "L158687"
+   },
+   {
+    "index": 4,
+    "type": "u32",
+    "name": "value_case3_only",
+    "confidence": "unknown",
+    "evidence": "L158688"
+   }
+  ],
+  "pairing": "send70 (inferred)",
+  "evidence_refs": "['case0 ask dialog AskExYesOrNo L158425, auto-reject if ignored L158333-158344; cases4/7 no payload NoAvailableExchangeSlot/AskExCantEnter']; evidence/semantics-08-variants.md",
+  "open_questions": [
+   "docs/04 merged all case reads into one sequence - actual layout is per-subtype conditional"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 77,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "shout_message_display",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "shout_kind",
+    "confidence": "unknown",
+    "evidence": "0x004A9245 L153026; skipped entirely if stage type 10 L153024"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "formatted_shout_line",
+    "confidence": "inferred",
+    "evidence": "L153029; admin prefix check L153037 (6-byte CP949 'operator :')"
+   }
+  ],
+  "pairing": "send72 (inferred)",
+  "evidence_refs": [
+   "chat-balloon rendering this+1584 L153076"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 87,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "guild_prepare_list_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "count_or_key",
+    "confidence": "unknown",
+    "evidence": "0x004CF9D8 L186244 stored this+9146"
+   },
+   {
+    "index": 1,
+    "type": "u32[3][]",
+    "name": "triples_x_count",
+    "confidence": "unknown",
+    "evidence": "L186254-186264 loop 3 u32 per entry into arrays this+9149/+9173/+9197"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "only CPrepareStageGuild handler 0x004CFA4F L186273"
+  ],
+  "open_questions": [
+   "docs/04 'u32 u32 u32 u32' is one loop iteration, not fixed layout"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 103,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "room_ban_or_kick_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "0x004B2CD1 L161166"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "target_user_key",
+    "confidence": "unknown",
+    "evidence": "L161167"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "ban_source_flag",
+    "confidence": "inferred",
+    "evidence": "L161168; BannedBySuperChief/BannedBySuper/BannedByLeader/ChiefBanned/LeaveSession L161182-161331"
+   }
+  ],
+  "pairing": "send91 (inferred)",
+  "evidence_refs": [],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 110,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "room_ban_vote_request",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "ban_vote_id",
+    "confidence": "inferred",
+    "evidence": "0x004B3310 L161463"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "target_id",
+    "confidence": "inferred",
+    "evidence": "L161466; BanAgree dialog L161475"
+   }
+  ],
+  "pairing": "send92 vote (proved echo)",
+  "evidence_refs": [],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 111,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "room_ban_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_subtype_0_1_2_3_5",
+    "confidence": "proved",
+    "evidence": "0x004B5F62 L163714; 0=SendBanMsg,1=ProcessBanMsg L163717-163747"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "target_id_cases_2_3_5",
+    "confidence": "inferred",
+    "evidence": "L163771 BanUser / L163805 CannotBan / L163871 BanReflect"
+   }
+  ],
+  "pairing": "send91 (inferred)",
+  "evidence_refs": [
+   "subtype4: no read, no UI"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 114,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "room_title_changed",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "room_title",
+    "confidence": "inferred",
+    "evidence": "0x004B3509 L161546; >22 bytes truncated/ignored L161550"
+   }
+  ],
+  "pairing": "send94 (inferred)",
+  "evidence_refs": [],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 116,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "chief_ban_warning",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "warning_kind",
+    "confidence": "inferred",
+    "evidence": "0x004B359C L161603"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "value_if_kind_0",
+    "confidence": "unknown",
+    "evidence": "L161619 BanChiefWarning / L161648 BanChiefOddSlotWarning; other kinds BanChiefNoPlay/OddSlot/NotStart"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [],
+  "open_questions": [
+   "second u16 conditional; docs/04 u8 u16 u16 merges branches"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 184,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "admin_control_room_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "admin_action_code",
+    "confidence": "inferred",
+    "evidence": "0x004B2BF3 L161077; AdminControlRoom%d format"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [],
+  "open_questions": [
+   "code meanings in string table only"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 185,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "user_restrict_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i16",
+    "name": "restrict_days",
+    "confidence": "inferred",
+    "evidence": "0x004B4041 L162175"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "eternal_flag",
+    "confidence": "inferred",
+    "evidence": "L162176; UserRestrict%d vs UserRestrictEternal%d"
+   }
+  ],
+  "pairing": "send105 (inferred)",
+  "evidence_refs": [],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 191,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "hack_ban_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "0x004AD3CA L156232 j[v2+153] member; BannedByHack2 L156241, BannedByHack L156278"
+   }
+  ],
+  "pairing": "unknown (server anti-cheat)",
+  "evidence_refs": [
+   "also CGameStage handler"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 232,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "two_u32_unknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "value1",
+    "confidence": "unknown",
+    "evidence": "0x004B9423 L166990"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "value2",
+    "confidence": "unknown",
+    "evidence": "L166991; sub_5ED36F(global,v1,v2) L166992"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [],
+  "open_questions": [
+   "delegated from CStage dispatch; purpose unproved"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 242,
+  "channel": "tcp_secondary",
+  "family": "05-chat",
+  "name": "sms_send_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "proved",
+    "evidence": "0x004838E8 L121033 code-10 chain: 10=success,11=WrongIDForSMS,12=CannotSendMsgMySelf,13=WrongLengthSMS,14=ReceiverMsgBoxFull,17=NotEnoughLucci"
+   }
+  ],
+  "pairing": "send297 (inferred)",
+  "evidence_refs": [
+   "dispatch 0x00484668 L121653; codes 15/16 no UI"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 243,
+  "channel": "tcp_secondary",
+  "family": "05-chat",
+  "name": "sms_list",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "box_echo_must_be_15",
+    "confidence": "unknown",
+    "evidence": "0x00484465 L121576; if !=15 whole packet ignored"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "message_count",
+    "confidence": "inferred",
+    "evidence": "L121578; >=20 MsgBoxIsFull L121604"
+   },
+   {
+    "index": 2,
+    "type": "u32[]",
+    "name": "message_id_per_entry",
+    "confidence": "inferred",
+    "evidence": "L121586 loop"
+   },
+   {
+    "index": 3,
+    "type": "string[]",
+    "name": "sender_or_recipient_per_entry",
+    "confidence": "inferred",
+    "evidence": "L121587"
+   },
+   {
+    "index": 4,
+    "type": "string[]",
+    "name": "content_per_entry",
+    "confidence": "inferred",
+    "evidence": "L121588"
+   },
+   {
+    "index": 5,
+    "type": "u16[4][]",
+    "name": "month_day_hour_minute_per_entry",
+    "confidence": "inferred",
+    "evidence": "L121589-121592 format %02d/%02d %02d:%02d"
+   },
+   {
+    "index": 6,
+    "type": "u8[]",
+    "name": "flag_per_entry",
+    "confidence": "unknown",
+    "evidence": "L121593 read/couple flag candidate"
+   }
+  ],
+  "pairing": "send298 (inferred)",
+  "evidence_refs": [],
+  "open_questions": [
+   "first u8 value 15 unexplained (box type echo?); sender vs recipient depends on box"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 244,
+  "channel": "tcp_secondary",
+  "family": "05-chat",
+  "name": "sms_delete_result_a",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_discarded",
+    "confidence": "unknown",
+    "evidence": "0x0047F653 L117345 read+discard, then refresh send298"
+   }
+  ],
+  "pairing": "send299 or 300 (inferred)",
+  "evidence_refs": [],
+  "open_questions": [
+   "see send299"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 245,
+  "channel": "tcp_secondary",
+  "family": "05-chat",
+  "name": "sms_delete_result_b",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_discarded",
+    "confidence": "unknown",
+    "evidence": "0x0047F66A L117352 read+discard, then refresh send298"
+   }
+  ],
+  "pairing": "send300 or 299 (inferred)",
+  "evidence_refs": [],
+  "open_questions": [
+   "see send299"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 246,
+  "channel": "tcp_secondary",
+  "family": "05-chat",
+  "name": "new_mail_indicator",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "has_new_mail_flag",
+    "confidence": "inferred",
+    "evidence": "0x005E369D L436675; nonzero -> NM mail-new icon sub_4B93CE L436683"
+   }
+  ],
+  "pairing": "unknown (server push)",
+  "evidence_refs": [
+   "main-socket opcode driving NM UI icon - boundary cross-over"
+  ],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 249,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "colored_chat_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "notice_text",
+    "confidence": "inferred",
+    "evidence": "0x004A743C L151411 sub_698290"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "foreground_rgb",
+    "confidence": "inferred",
+    "evidence": "L151413 sub_677370 split RGB"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "background_rgb",
+    "confidence": "inferred",
+    "evidence": "L151414"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [],
+  "open_questions": []
+ },
+ {
+  "direction": "recv",
+  "opcode": 264,
+  "channel": "tcp_stage",
+  "family": "05-chat",
+  "name": "server_notice_localized",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "value1",
+    "confidence": "unknown",
+    "evidence": "dispatch 0x004B0A63 L159334"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "value2",
+    "confidence": "unknown",
+    "evidence": "L159335"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "localization_key_or_text",
+    "confidence": "inferred",
+    "evidence": "0x004AC937 L155654; if flag!=0 key looked up in string table L155655-155660"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "is_localization_key_flag",
+    "confidence": "inferred",
+    "evidence": "L155655"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [],
+  "open_questions": []
+ }
+]

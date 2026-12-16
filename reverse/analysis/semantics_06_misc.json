@@ -1,0 +1,2994 @@
+[
+ {
+  "direction": "recv_tcp",
+  "opcode": 9,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "CrashDumpOffsetRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004B8D42 L166321 lDistanceToMove = sub_697580(a1);"
+   }
+  ],
+  "pairing": "send 8",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171260 stage=CStage/CTitleStage reads=u32 strings=[]"
+  ],
+  "open_questions": [
+   "u32 passed as file offset to crash-dump sender sub_5D06FA"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 14,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "TimeSyncReplyStub",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "send14",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171235 stage=CStage/CTitleStage reads=(none extracted) strings=[]",
+   "Phase3 caller/handler join: vtable+200 impl 0x4B8D5C ret 4 stub; payload ignored; pairing send14 time ping"
+  ],
+  "open_questions": [
+   "分類已解：stub/server-only；server 回覆內容 client 不讀"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 16,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "QMarkDataSync",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004BB82A L169197 v1 = (unsigned __int8)sub_6974B0(a1);"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field1",
+    "confidence": "unknown",
+    "evidence": "VA 004BB82A L169198 v2 = sub_6974B0(a1);"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "field2",
+    "confidence": "unknown",
+    "evidence": "VA 004BB82A L169199 v6 = sub_697580(a1);"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "field3",
+    "confidence": "unknown",
+    "evidence": "VA 004BB82A L169200 v7 = sub_697580(a1);"
+   },
+   {
+    "index": 4,
+    "type": "u32",
+    "name": "field4",
+    "confidence": "unknown",
+    "evidence": "VA 004BB82A L169204 v3 = sub_697580(a1);"
+   },
+   {
+    "index": 5,
+    "type": "u32",
+    "name": "field5",
+    "confidence": "unknown",
+    "evidence": "VA 004BB82A L169205 v4 = sub_697580(a1);"
+   },
+   {
+    "index": 6,
+    "type": "u32",
+    "name": "field6",
+    "confidence": "unknown",
+    "evidence": "VA 004BB82A L169206 v8 = sub_697580(a1);"
+   },
+   {
+    "index": 7,
+    "type": "string",
+    "name": "field7",
+    "confidence": "unknown",
+    "evidence": "VA 004BB82A L169212 sub_698270(a1, v10);"
+   },
+   {
+    "index": 8,
+    "type": "u8",
+    "name": "field8",
+    "confidence": "unknown",
+    "evidence": "VA 004BB82A L169219 if ( sub_6974B0(a1) != 0 )"
+   },
+   {
+    "index": 9,
+    "type": "bytes_compressed",
+    "name": "field9",
+    "confidence": "unknown",
+    "evidence": "VA 005B988A L398214 sub_697660(a2, (int)v8);"
+   },
+   {
+    "index": 10,
+    "type": "u32",
+    "name": "field10",
+    "confidence": "unknown",
+    "evidence": "VA 005935DC L361935 i_1 = sub_697580(a2);"
+   },
+   {
+    "index": 11,
+    "type": "u8",
+    "name": "field11",
+    "confidence": "unknown",
+    "evidence": "VA 005935DC L361945 v5 = sub_6974B0(a2);"
+   },
+   {
+    "index": 12,
+    "type": "u32",
+    "name": "field12",
+    "confidence": "unknown",
+    "evidence": "VA 005935DC L361948 *(_DWORD *)(v7 + v6) = sub_697580(a2);"
+   },
+   {
+    "index": 13,
+    "type": "string",
+    "name": "field13",
+    "confidence": "unknown",
+    "evidence": "VA 005935DC L361949 v8 = (void **)sub_698290(a2, v10);"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171238 stage=CStage/CTitleStage reads=u8 u8 u32 u32 u32 u32 u32 string u8 bytes_compressed u32 u8 u32 string strings=['Cannot open a file called as QMARK_STREAM_FILE_NAME with a write right.', 'qmarksfn.ssd']",
+   "0x004F672F dispatch L220188 stage=CGameStage reads=(none extracted) strings=[]"
+  ],
+  "open_questions": [
+   "writes qmarksfn.ssd cache; field semantics unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 17,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "GlobalStateSignal17",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171240 stage=CStage/CTitleStage reads=(none extracted) strings=[]",
+   "Phase3 caller/handler join: sub_4B96E5 L167166 -> sub_5AAA5C(dword_929D6C,16); state setter sub_5AAA5C L383950 stores previous state"
+  ],
+  "open_questions": [
+   "state16 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 18,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "TimeSyncPair18",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "server_tick",
+    "confidence": "inferred",
+    "evidence": "VA 004BDBF5 L171225 v9 = sub_697580(a3); | Phase3: two u32; first server tick into sub_5AA025 L383232 latency average (timeGetTime-tick, 3 samples), vtable+196(second,first)"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "time_sync_value_b",
+    "confidence": "unknown",
+    "evidence": "VA 004BDBF5 L171226 v10 = sub_697580(a3); | Phase3: two u32; first server tick into sub_5AA025 L383232 latency average (timeGetTime-tick, 3 samples), vtable+196(second,first)"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171223 stage=CStage/CTitleStage reads=u32 u32 strings=[]",
+   "Phase3 caller/handler join: two u32; first server tick into sub_5AA025 L383232 latency average (timeGetTime-tick, 3 samples), vtable+196(second,first)"
+  ],
+  "open_questions": [
+   "second u32 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 22,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "LadderChannelAlert",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004BB98F L169258 v3 = (unsigned __int8)sub_6974B0(a2);"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "field1",
+    "confidence": "unknown",
+    "evidence": "VA 004BB98F L169263 v4 = sub_697580(a2);"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "field2",
+    "confidence": "unknown",
+    "evidence": "VA 004BB98F L169291 sub_698270(a2, v12);"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171298 stage=CStage/CTitleStage reads=u8 u32 string strings=['AlertLosingChannelConnection_Ladder']"
+  ],
+  "open_questions": [
+   "AlertLosingChannelConnection_Ladder string"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 26,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "SystemMessage",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "show_flag",
+    "confidence": "inferred",
+    "evidence": "L155655 VA 004AC937"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "message_text",
+    "confidence": "inferred",
+    "evidence": "sub_698270 in sub_4AC937 L155644-155679"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159238 stage=CChatStage reads=(none extracted) strings=[]"
+  ],
+  "open_questions": [
+   "u8 flag + string shown as system/chat message (sub_4AC937); extractor empty-read is false"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 27,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "EventCouponGoldFlagNotice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004AC9BE L155703 n21 = sub_6974B0(i);"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "field1",
+    "confidence": "unknown",
+    "evidence": "VA 004AC9BE L155706 sub_698270(i, v15);"
+   }
+  ],
+  "pairing": "send 303 (inferred)",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159241 stage=CChatStage reads=u8 string strings=['eventCoupon', 'eventGoldFlag']"
+  ],
+  "open_questions": [
+   "eventCoupon/eventGoldFlag strings"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 31,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "EventListText",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "count",
+    "confidence": "inferred",
+    "evidence": "L156988 VA 004AE20E loop"
+   },
+   {
+    "index": 1,
+    "type": "string[count]",
+    "name": "event_lines",
+    "confidence": "inferred",
+    "evidence": "loop in sub_4AE20E L156971-157024; --- end of events ---"
+   }
+  ],
+  "pairing": "send 303 (inferred)",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159246 stage=CChatStage reads=string strings=['    --- end of events ---\\\\n']"
+  ],
+  "open_questions": [
+   "string list terminated by --- end of events ---; count u16 in delegate"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 33,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "DynamicImageData",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "image_id",
+    "confidence": "inferred",
+    "evidence": "VA 004B8D5F L166335 v6 = sub_697580(a1); | Phase3: sub_4B8D5F L166335-166339; u32,u16,u32 size,bytes -> sub_59D0D4 dynamic/guild image cache"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "image_subtype",
+    "confidence": "inferred",
+    "evidence": "VA 004B8D5F L166336 v2 = (_DWORD *)(unsigned __int16)sub_697510(a1); | Phase3: sub_4B8D5F L166335-166339; u32,u16,u32 size,bytes -> sub_59D0D4 dynamic/guild image cache"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "byte_size",
+    "confidence": "inferred",
+    "evidence": "VA 004B8D5F L166337 Size = sub_697580(a1); | Phase3: sub_4B8D5F L166335-166339; u32,u16,u32 size,bytes -> sub_59D0D4 dynamic/guild image cache"
+   },
+   {
+    "index": 3,
+    "type": "bytes",
+    "name": "image_bytes",
+    "confidence": "inferred",
+    "evidence": "VA 004B8D5F L166339 sub_697640(a1, lpBuffer, Size); | Phase3: sub_4B8D5F L166335-166339; u32,u16,u32 size,bytes -> sub_59D0D4 dynamic/guild image cache"
+   }
+  ],
+  "pairing": "send 27/28 guild-icon request (inferred)",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171336 stage=CStage/CTitleStage reads=u32 u16 u32 bytes strings=[]",
+   "Phase3 caller/handler join: sub_4B8D5F L166335-166339; u32,u16,u32 size,bytes -> sub_59D0D4 dynamic/guild image cache"
+  ],
+  "open_questions": [
+   "id/subtype enum unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 40,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "ClientNoticeMessage",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "bytes_compressed",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 005643A0 L318663 sub_697660(a1, (int)v2);"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x005654E8 dispatch L319344 stage=CLoginStageChina reads=bytes_compressed strings=['Client_NoticeMsg']"
+  ],
+  "open_questions": [
+   "compressed blob -> Client_NoticeMsg (LoginStageChina only)"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 50,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "PermissionList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004A27CB L146524 v6 = sub_697580(a2);"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field1",
+    "confidence": "unknown",
+    "evidence": "VA 004A27CB L146529 v12 = sub_6974B0(a2);"
+   }
+  ],
+  "pairing": "send 40",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171342 stage=CStage/CTitleStage reads=u32 u8 strings=[]"
+  ],
+  "open_questions": [
+   "CPermissionMan (dword_92DB70) delegate sub_4A27CB"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 55,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "GlobalSignal55",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171347 stage=CStage/CTitleStage reads=(none extracted) strings=[]",
+   "Phase3 residual: CStage dispatch L171347 fallthrough；secondary handlers 全掃無 opcode55 handler，無讀取、無 UI/send 後續"
+  ],
+  "open_questions": [
+   "分類：no-handler/server-only + 無字串",
+   "CStage dispatch L171347 fallthrough；secondary handlers 全掃無 opcode55 handler，無讀取、無 UI/send 後續"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 57,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "ServerScheduleAndTime",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32[14]",
+    "name": "open_h,open_m,close_h,close_m,rankgen_start_h,rankgen_start_m,rankgen_finish_h,rankgen_finish_m,freeze_h,freeze_m,release_h,release_m,server_h,server_m",
+    "confidence": "inferred",
+    "evidence": "reads L153589-153602 VA 004A9D9E; format strings L153610-153629; discarded u32s are the minute fields by format pairing"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159178 stage=CChatStage reads=u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 strings=['CLOSE = %02d:%02d\\\\n', 'CLOSE = Not defined\\\\n', 'OPEN  = %02d:%02d\\\\n', 'OPEN  = Not defined\\\\n', 'RANKGEN START  = %02d:%02d\\\\nRANKGEN FINISH = %02d:%02d\\\\n', 'SERVER FROZE   = %02d:%02d\\\\nSERVER RELEASE = %02d:%02d\\\\n']"
+  ],
+  "open_questions": [
+   "14 u32: open/close/rankgen/freeze/release/server-time HH:MM pairs (proved by format strings)"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 58,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "PrizeAnnouncement",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004A8537 L152282 v3 = sub_697580(i);"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "field1",
+    "confidence": "unknown",
+    "evidence": "VA 004A8537 L152283 v13 = sub_697580(i);"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "field2",
+    "confidence": "unknown",
+    "evidence": "VA 004A8537 L152284 sub_698270(i, v17);"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "field3",
+    "confidence": "unknown",
+    "evidence": "VA 004A8537 L152285 sub_698270(i, v20);"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159184 stage=CChatStage reads=u32 u32 string string strings=['BasketItemPrize%d', 'GachaponItemPrize%d']"
+  ],
+  "open_questions": [
+   "BasketItemPrize/GachaponItemPrize strings"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 60,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "SessionKeyValueList60",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "entry_count",
+    "confidence": "inferred",
+    "evidence": "0x005C578E L408730"
+   },
+   {
+    "index": 1,
+    "type": "record_loop",
+    "name": "key_value_entries_u32_string",
+    "confidence": "inferred",
+    "evidence": "0x005C578E L408737-408748"
+   }
+  ],
+  "pairing": "recv75 shares delegate",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171216 stage=CStage/CTitleStage reads=u32 u32 string strings=[]",
+   "Phase3 caller/handler join: sub_5D9F0B -> sub_5C578E L408711; u32 count + count*(u32 id,string) map L408730-408748"
+  ],
+  "open_questions": [
+   "key/value 語意 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 63,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "user_item_list_63",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "count",
+    "confidence": "proved",
+    "evidence": "docs/families/09"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "user_item_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 8"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u8",
+    "name": "category",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 20"
+   },
+   {
+    "index": 3,
+    "type": "repeat:string",
+    "name": "internal_item_path",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 32"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32 protected",
+    "name": "character_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 56"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u32 protected",
+    "name": "deco_code_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 68"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u32 protected",
+    "name": "deco_code_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 80"
+   },
+   {
+    "index": 7,
+    "type": "repeat:string",
+    "name": "name_string",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 92"
+   },
+   {
+    "index": 8,
+    "type": "repeat:u32",
+    "name": "unknown_u32_116",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 116"
+   },
+   {
+    "index": 9,
+    "type": "repeat:u8 plain",
+    "name": "unknown_u8_128",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 128"
+   },
+   {
+    "index": 10,
+    "type": "repeat:u8 conditional feature28",
+    "name": "feature28_u8",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 156"
+   }
+  ],
+  "pairing": "recv197 same handler",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171167 stage=CStage/CTitleStage reads=u16 strings=[]",
+   "Phase3 caller/handler join: sub_4B9654 L167126 -> sub_598BEC L366792; u16 count + UserItem records L366803-366821"
+  ],
+  "open_questions": [
+   "UserItem record 內部欄位 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 75,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "SessionResyncTrigger",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "entry_count",
+    "confidence": "inferred",
+    "evidence": "0x005C578E L408730"
+   },
+   {
+    "index": 1,
+    "type": "record_loop",
+    "name": "key_value_entries_u32_string",
+    "confidence": "inferred",
+    "evidence": "0x005C578E L408737-408748"
+   }
+  ],
+  "pairing": "send9/83/338 trigger",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171186 stage=CStage/CTitleStage reads=(none extracted) strings=[]",
+   "Phase3 caller/handler join: sub_5D9F0B -> sub_5C578E L408711 session key-value list; then sub_4B94A6 L167025 triggers send9/83/338"
+  ],
+  "open_questions": [
+   "key/value 語意 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 76,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "SessionTokenConfirm",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004B945F L167011 v2 = sub_697580(a1);"
+   }
+  ],
+  "pairing": "send 9",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171189 stage=CStage/CTitleStage reads=u32 strings=[]"
+  ],
+  "open_questions": [
+   "u32 compared with same token sent in send 9; on match loads channel data + reconnect step"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 77,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "OperatorAnnouncement",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004A9245 L153026 v46 = (char *)(unsigned __int8)sub_6974B0(i);"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "field1",
+    "confidence": "unknown",
+    "evidence": "VA 004A9245 L153029 sub_698270(i, v57);"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159193 stage=CChatStage reads=u8 string strings=['\\ueff5 :']"
+  ],
+  "open_questions": [
+   "u8 + string prefixed operator marker"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 89,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "PlayerRecordValue89",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "player_index",
+    "confidence": "inferred",
+    "evidence": "VA 004B992F L167327 v1 = (unsigned __int8)sub_6974B0(a1); | Phase3: sub_4B992F L167321; u8 player index + u32 value, sub_5ED327 L444854 stores per-index value and derives value/24"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "player_record_value",
+    "confidence": "inferred",
+    "evidence": "VA 004B992F L167328 v2 = sub_697580(a1); | Phase3: sub_4B992F L167321; u8 player index + u32 value, sub_5ED327 L444854 stores per-index value and derives value/24"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171160 stage=CStage/CTitleStage reads=u8 u32 strings=[]",
+   "Phase3 caller/handler join: sub_4B992F L167321; u8 player index + u32 value, sub_5ED327 L444854 stores per-index value and derives value/24"
+  ],
+  "open_questions": [
+   "value 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 99,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "StageTransitionTrigger99",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "result_code",
+    "confidence": "inferred",
+    "evidence": "L167559-167565 VA 004B9D81 | Phase3: sub_4B9D81 L167554; u16 result==11 -> sub_5AA580() + state11"
+   }
+  ],
+  "pairing": "send 78 when u16==11",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171113 stage=CStage/CTitleStage reads=(none extracted) strings=[]",
+   "0x0053C550 dispatch L285343 stage=CShopStageNew reads=(none extracted) strings=[]",
+   "0x00574380 dispatch L331723 stage=CUserMarketStage reads=(none extracted) strings=[]",
+   "Phase3 caller/handler join: sub_4B9D81 L167554; u16 result==11 -> sub_5AA580() + state11"
+  ],
+  "open_questions": [
+   "result 其他值名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 120,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "event_bonus",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "bonus_subtype",
+    "confidence": "proved",
+    "evidence": "switch L153949 VA 004AA868; cases 0.. in delegate"
+   },
+   {
+    "index": 1,
+    "type": "variable",
+    "name": "subtype_payload",
+    "confidence": "unknown",
+    "evidence": "per-case u16/u8/string reads L153952-154283"
+   }
+  ],
+  "pairing": "send 303 (inferred)",
+  "evidence_refs": "[\"0x004B0A63 dispatch L159195 stage=CChatStage reads=u8 string u16 u16 u8 u16 u16 u8 u16 u8 u16 u8 string u16 u16 strings=['BossKillLucciBonus', 'CoupleLucciBonus', 'ImperialLoseBonus', 'ImperialUpgradeRoom', 'RabbitHunterLucciBonus', 'eventExpUp']\"]; evidence/semantics-08-variants.md",
+  "open_questions": [
+   "first u8 is sub-type switch (eventExpUp/eventNice*/Imperial/Couple/BossKill/RabbitHunter)"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 122,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "GlobalNotice122",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "notice_type",
+    "confidence": "inferred",
+    "evidence": "VA 004BB3AE L168953 v3 = (unsigned __int8)sub_6974B0(a2); | Phase3: sub_4BB3AE L168945; u8,u32,string -> stage vtable+188(this,u8,u32,string)"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "notice_value",
+    "confidence": "unknown",
+    "evidence": "VA 004BB3AE L168954 v4 = sub_697580(a2); | Phase3: sub_4BB3AE L168945; u8,u32,string -> stage vtable+188(this,u8,u32,string)"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "notice_text",
+    "confidence": "inferred",
+    "evidence": "VA 004BB3AE L168955 sub_698290(a2, v5); | Phase3: sub_4BB3AE L168945; u8,u32,string -> stage vtable+188(this,u8,u32,string)"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171119 stage=CStage/CTitleStage reads=u8 u32 string strings=[]",
+   "Phase3 caller/handler join: sub_4BB3AE L168945; u8,u32,string -> stage vtable+188(this,u8,u32,string)"
+  ],
+  "open_questions": [
+   "vtable+188 各 stage 顯示細節未全追"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 123,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "PlayerRecordPairList123",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "entry_count",
+    "confidence": "inferred",
+    "evidence": "VA 004B956B L167070 result = sub_6974B0(a1); | Phase3: sub_4B956B L167062; u8 count + count*(u8 index 0/1,u8 value), sub_5ED2DC->sub_5ED196 L444722"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "player_index_value_pairs",
+    "confidence": "inferred",
+    "evidence": "VA 004B956B L167077 v3 = (unsigned __int8)sub_6974B0(a1); | Phase3: sub_4B956B L167062; u8 count + count*(u8 index 0/1,u8 value), sub_5ED2DC->sub_5ED196 L444722"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "trailer_or_value",
+    "confidence": "unknown",
+    "evidence": "VA 004B956B L167078 v4 = sub_6974B0(a1); | Phase3: sub_4B956B L167062; u8 count + count*(u8 index 0/1,u8 value), sub_5ED2DC->sub_5ED196 L444722"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171122 stage=CStage/CTitleStage reads=u8 u8 u8 strings=[]",
+   "Phase3 caller/handler join: sub_4B956B L167062; u8 count + count*(u8 index 0/1,u8 value), sub_5ED2DC->sub_5ED196 L444722"
+  ],
+  "open_questions": [
+   "value 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 131,
+  "channel": "tcp",
+  "family": "06-misc",
+  "name": "Event2004NameMatch",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "event_name",
+    "confidence": "inferred",
+    "evidence": "sub_698290 L228596 VA 004FF169; compared to slot names"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [],
+  "open_questions": [
+   "string compared with slot names; sets event flag per slot (CEvent2004Component)"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 185,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "UserRestrictNotice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004B4041 L162176 v3 = sub_6974B0(a2);"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004B6418 dispatch L163970 stage=CChattingStage reads=u8 strings=['UserRestrict%d', 'UserRestrictEternal%d']",
+   "0x004BDBF5 dispatch L171125 stage=CStage/CTitleStage reads=u8 strings=['UserRestrict%d', 'UserRestrictEternal%d']"
+  ],
+  "open_questions": [
+   "UserRestrict%d/UserRestrictEternal%d; u8 restrict code"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 186,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "PlayerRecordPair186",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "player_record_value_a",
+    "confidence": "inferred",
+    "evidence": "VA 004B93FD L166978 v1 = sub_697580(a1); | Phase3: sub_4B93FD L166972; two u32 -> sub_5ED36F per-player record setter"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "player_record_value_b",
+    "confidence": "unknown",
+    "evidence": "VA 004B93FD L166979 v2 = sub_697580(a1); | Phase3: sub_4B93FD L166972; two u32 -> sub_5ED36F per-player record setter"
+   }
+  ],
+  "pairing": "recv 232 same setter",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171131 stage=CStage/CTitleStage reads=u32 u32 strings=[]",
+   "Phase3 caller/handler join: sub_4B93FD L166972; two u32 -> sub_5ED36F per-player record setter"
+  ],
+  "open_questions": [
+   "兩 u32 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 188,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "UserItemSlotUpdate188",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_count",
+    "confidence": "inferred",
+    "evidence": "0x005953FE L363618"
+   },
+   {
+    "index": 1,
+    "type": "i32_loop",
+    "name": "per_slot_item_count",
+    "confidence": "inferred",
+    "evidence": "0x005953FE L363625"
+   },
+   {
+    "index": 2,
+    "type": "record_loop",
+    "name": "item_records",
+    "confidence": "inferred",
+    "evidence": "sub_594ECF L363630"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171134 stage=CStage/CTitleStage reads=u8 u32 strings=[]",
+   "Phase3 caller/handler join: sub_5953FE L363606; u8 slot count, per slot i32 count + item records sub_594ECF, copies fields 37-40 L363618-363639"
+  ],
+  "open_questions": [
+   "item record 欄位 37-40 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 189,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "DynamicImageCacheSync",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 0049E093 L141925 if ( sub_6974B0(a2) == 0 )"
+   },
+   {
+    "index": 1,
+    "type": "bytes_compressed",
+    "name": "field1",
+    "confidence": "unknown",
+    "evidence": "VA 0049E093 L141929 sub_697660(a2, (int)v9);"
+   }
+  ],
+  "pairing": "bootstrap recv 189 also in sub_5A1E40",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171139 stage=CStage/CTitleStage reads=u8 bytes_compressed strings=['Cannot open a file called as DYNAMICIMG_CACHE_FILE with a write right.', 'fxdynimginfo.ssd']"
+  ],
+  "open_questions": [
+   "u8 flag + compressed fxdynimginfo.ssd"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 191,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "BannedByHackNotice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "player_slot",
+    "confidence": "inferred",
+    "evidence": "L156232-156233 VA 004AD3CA j[slot+153]"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159170 stage=CChatStage reads=u8 strings=['BannedByHack', 'BannedByHack2']",
+   "0x004F672F dispatch L220100 stage=CGameStage reads=u8 strings=['BannedByHack', 'BannedByHack2']"
+  ],
+  "open_questions": [
+   "u8 player slot; BannedByHack/BannedByHack2; chat+game stages"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 193,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "FxstockTableBlob193",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "record_count",
+    "confidence": "proved",
+    "evidence": "SmartStream count; docs/families/09"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "shop_item_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 8"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u8",
+    "name": "category",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 20"
+   },
+   {
+    "index": 3,
+    "type": "repeat:string",
+    "name": "display_name",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 32"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u16",
+    "name": "description_stringtable_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 80"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u16",
+    "name": "unknown_u16_92",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 92"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u32",
+    "name": "user_item_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 104"
+   },
+   {
+    "index": 7,
+    "type": "repeat:u32",
+    "name": "piece_count_or_amount",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 116"
+   },
+   {
+    "index": 8,
+    "type": "repeat:string",
+    "name": "internal_item_path",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 128"
+   },
+   {
+    "index": 9,
+    "type": "repeat:u32",
+    "name": "sale_price",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 152"
+   },
+   {
+    "index": 10,
+    "type": "repeat:u32",
+    "name": "list_price",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 164"
+   },
+   {
+    "index": 11,
+    "type": "repeat:u16",
+    "name": "level_or_grade_limit_value",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 176"
+   },
+   {
+    "index": 12,
+    "type": "repeat:u8",
+    "name": "limit_direction",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 188"
+   },
+   {
+    "index": 13,
+    "type": "repeat:u16",
+    "name": "unknown_u16_200",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 200"
+   },
+   {
+    "index": 14,
+    "type": "repeat:u16",
+    "name": "period_days",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 212"
+   },
+   {
+    "index": 15,
+    "type": "repeat:u16",
+    "name": "unknown_u16_224",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 224"
+   },
+   {
+    "index": 16,
+    "type": "repeat:i32",
+    "name": "display_z_order",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 236"
+   },
+   {
+    "index": 17,
+    "type": "repeat:u8",
+    "name": "sale_type_or_free_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 248"
+   },
+   {
+    "index": 18,
+    "type": "repeat:u8",
+    "name": "currency_type",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 260"
+   },
+   {
+    "index": 19,
+    "type": "repeat:u32 wire truncated to u8 setter",
+    "name": "purchasable_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 272"
+   },
+   {
+    "index": 20,
+    "type": "repeat:u16",
+    "name": "unknown_u16_284",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 284"
+   },
+   {
+    "index": 21,
+    "type": "repeat:u32 bitfield",
+    "name": "flags",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 296"
+   }
+  ],
+  "pairing": "send276 reply",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171103 stage=CStage/CTitleStage reads=bytes_compressed strings=[]",
+   "Phase3 caller/handler join: sub_4B95B0 L167092-167095 sub_697660 -> sub_593FF6; writes fxstock.ini L362442; reply to send276"
+  ],
+  "open_questions": [
+   "ShopItem record 數值欄 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 194,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "UserItemSlotList194",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_count",
+    "confidence": "inferred",
+    "evidence": "0x00595272 L363552"
+   },
+   {
+    "index": 1,
+    "type": "i32_loop",
+    "name": "per_slot_item_count",
+    "confidence": "inferred",
+    "evidence": "0x00595272 L363560"
+   },
+   {
+    "index": 2,
+    "type": "record_loop",
+    "name": "item_records",
+    "confidence": "inferred",
+    "evidence": "sub_594ECF L363566"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L170997 stage=CStage/CTitleStage reads=u8 u32 strings=[]",
+   "Phase3 caller/handler join: sub_595272 L363527; u8 slot count, per slot i32 count + item records, lookup UserItem table L363552-363578"
+  ],
+  "open_questions": [
+   "item record 內部欄位 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 196,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "UserEquipSlotList196",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_count",
+    "confidence": "inferred",
+    "evidence": "0x00597040 L365152"
+   },
+   {
+    "index": 1,
+    "type": "record_loop",
+    "name": "eight_item_id_string_slots",
+    "confidence": "inferred",
+    "evidence": "0x00597040 L365170-365183"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171000 stage=CStage/CTitleStage reads=u8 u32 string strings=[]",
+   "Phase3 caller/handler join: sub_597040 L365137; u8 slot count, per slot 8*(u32 item id,string), validates item table L365152-365183"
+  ],
+  "open_questions": [
+   "string 欄位名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 197,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "UserItemList197",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "item_count",
+    "confidence": "inferred",
+    "evidence": "L366803 VA 00598BEC | Phase3: sub_598BEC L366792; u16 count + UserItem records L366803-366821"
+   },
+   {
+    "index": 1,
+    "type": "UserItem[count]",
+    "name": "user_item_records",
+    "confidence": "inferred",
+    "evidence": "loop sub_598BEC L366792-366829 | Phase3: sub_598BEC L366792; u16 count + UserItem records L366803-366821"
+   }
+  ],
+  "pairing": "recv63 same handler",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171003 stage=CStage/CTitleStage reads=(none extracted) strings=[]",
+   "Phase3 caller/handler join: sub_598BEC L366792; u16 count + UserItem records L366803-366821"
+  ],
+  "open_questions": [
+   "UserItem record 內部欄位 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 200,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "StringtableBlob200",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "bytes_compressed",
+    "name": "stringtable_smartstream_blob",
+    "confidence": "proved",
+    "evidence": "VA 004B95F7 L167108 sub_697660(a1, (int)v1); | Phase3: sub_4B95F7 L167106-167109 sub_697660 -> sub_594136; writes stringtable.ini L362530; reply to send278"
+   }
+  ],
+  "pairing": "send278 reply",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171005 stage=CStage/CTitleStage reads=bytes_compressed strings=[]",
+   "Phase3 caller/handler join: sub_4B95F7 L167106-167109 sub_697660 -> sub_594136; writes stringtable.ini L362530; reply to send278"
+  ],
+  "open_questions": [
+   "string id 對照表內容 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 203,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "EventGiftNotice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 005954D2 L363811 v139 = (unsigned __int8)sub_6974B0(a2);"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field1",
+    "confidence": "unknown",
+    "evidence": "VA 005954D2 L363821 v2 = sub_6974B0(v143);"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "field2",
+    "confidence": "unknown",
+    "evidence": "VA 005954D2 L363833 n201 = (unsigned __int8)sub_6974B0(v143);"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "field3",
+    "confidence": "unknown",
+    "evidence": "VA 005954D2 L363834 v146 = sub_697580(v3);"
+   },
+   {
+    "index": 4,
+    "type": "u32",
+    "name": "field4",
+    "confidence": "unknown",
+    "evidence": "VA 005954D2 L363835 n0x10000000_5 = sub_697580(v3);"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "field5",
+    "confidence": "unknown",
+    "evidence": "VA 005954D2 L363836 v5 = (unsigned __int8)sub_6974B0(v3);"
+   },
+   {
+    "index": 6,
+    "type": "u16",
+    "name": "field6",
+    "confidence": "unknown",
+    "evidence": "VA 005954D2 L363837 v6 = sub_697510(v3);"
+   },
+   {
+    "index": 7,
+    "type": "string",
+    "name": "field7",
+    "confidence": "unknown",
+    "evidence": "VA 005954D2 L363838 sub_698270(v143, n0x10000000_24);"
+   },
+   {
+    "index": 8,
+    "type": "string",
+    "name": "field8",
+    "confidence": "unknown",
+    "evidence": "VA 005954D2 L363839 sub_698270(v143, v150);"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171008 stage=CStage/CTitleStage reads=u8 u8 u8 u32 u32 u8 u16 string string strings=['BuyItemBagForImperialPresent', 'BuyItemBagForPresent', 'EventExp', 'EventLucci', 'GivePresent2', 'GivePresentCoupleNiddle']"
+  ],
+  "open_questions": [
+   "EventExp/EventLucci/ReceiveEventGift/ReceivePremium strings; shop boundary"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 205,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "DynamicMapCacheSync",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "bytes_compressed",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004E0131 L199659 sub_697660(a2, (int)v8);"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171011 stage=CStage/CTitleStage reads=bytes_compressed strings=['Cannot open a file called as DYNAMICMAP_CACHE_FILE with a write right.', 'fxdynmapinfo.ssd']"
+  ],
+  "open_questions": [
+   "compressed fxdynmapinfo.ssd"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 206,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "CompressedRecordList206",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "smartstream_blob",
+    "name": "record_list_blob_u16_count_3xu32_string",
+    "confidence": "inferred",
+    "evidence": "0x005180A6 L251600-251629"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171014 stage=CStage/CTitleStage reads=bytes_compressed strings=[]",
+   "Phase3 caller/handler join: sub_5180A6 L251585; SmartStream u16 count + records (u32,u32,u32,string) L251600-251629"
+  ],
+  "open_questions": [
+   "record 三 u32 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 207,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "AntiCheatMacroConfig",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "flag_929D6C_92",
+    "confidence": "unknown",
+    "evidence": "L170141 VA 004BCABF"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "value_4E0207",
+    "confidence": "unknown",
+    "evidence": "L170142-170143"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "macro_detector_param",
+    "confidence": "inferred",
+    "evidence": "L170144-170145 CHighLevelMacroDetector"
+   },
+   {
+    "index": 3,
+    "type": "u16",
+    "name": "global_9757A0",
+    "confidence": "unknown",
+    "evidence": "L170146"
+   },
+   {
+    "index": 4,
+    "type": "u32",
+    "name": "global_9757A4",
+    "confidence": "unknown",
+    "evidence": "L170147"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "count",
+    "confidence": "inferred",
+    "evidence": "L170148-170155 loop"
+   },
+   {
+    "index": 6,
+    "type": "u8[count]",
+    "name": "entries",
+    "confidence": "unknown",
+    "evidence": "L170157-170158"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171017 stage=CStage/CTitleStage reads=u8 u32 u8 u16 u32 u8 u8 strings=[]"
+  ],
+  "open_questions": [
+   "feeds CHighLevelMacroDetector (RTTI global) + globals dword_9757A0/A4"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 210,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "PackagemapBlob210",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "bytes_compressed",
+    "name": "packagemap_smartstream_blob",
+    "confidence": "proved",
+    "evidence": "VA 004B966A L167146 sub_697660(a1, (int)v1); | Phase3: sub_4B966A L167144-167147 sub_697660 -> sub_59426D; writes packagemap.ini L362578; reply to send281"
+   }
+  ],
+  "pairing": "send281 reply (not recv281)",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171020 stage=CStage/CTitleStage reads=bytes_compressed strings=[]",
+   "Phase3 caller/handler join: sub_4B966A L167144-167147 sub_697660 -> sub_59426D; writes packagemap.ini L362578; reply to send281"
+  ],
+  "open_questions": [
+   "packagemap 後三 u32 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 211,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "StockContainerDelta211",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "stock_container",
+    "name": "stock_container_before",
+    "confidence": "inferred",
+    "evidence": "0x004B987B L167290; sub_55D805 L313048-313062"
+   },
+   {
+    "index": 1,
+    "type": "stock_container",
+    "name": "stock_container_after",
+    "confidence": "inferred",
+    "evidence": "0x004B987B L167295; delta sub_5ED522"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171023 stage=CStage/CTitleStage reads=u32 u8 u32 u8 strings=[]",
+   "Phase3 caller/handler join: sub_4B987B L167276; two CStockContainer reads sub_55D805 L313039 (u32 total,u8 count,records), delta applied via sub_5ED522 L167292-167297"
+  ],
+  "open_questions": [
+   "stock record 內部欄位 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 213,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "NexonClubChangeResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 004BC337 L169736 v1 = (unsigned __int8)sub_6974B0(a1);"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "field1",
+    "confidence": "unknown",
+    "evidence": "VA 004BC337 L169737 v11 = (unsigned __int8)sub_6974B0(a1);"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "field2",
+    "confidence": "unknown",
+    "evidence": "VA 004BC337 L169742 sub_698270(a1, v13);"
+   }
+  ],
+  "pairing": "send 322 (inferred)",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171026 stage=CStage/CTitleStage reads=u8 u8 string strings=['ErrInChangeNXClub', 'NXClubHasChanged']"
+  ],
+  "open_questions": [
+   "ErrInChangeNXClub/NXClubHasChanged"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 224,
+  "channel": "tcp_secondary",
+  "family": "06-misc",
+  "name": "ShopTableResync224",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "gate_must_one",
+    "confidence": "inferred",
+    "evidence": "0x005493B7 L295866"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "fxstock_adler",
+    "confidence": "inferred",
+    "evidence": "sub_594353 L293721"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "stringtable_adler",
+    "confidence": "inferred",
+    "evidence": "sub_59449A L293723"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "packagemap_adler",
+    "confidence": "inferred",
+    "evidence": "sub_5943FB L293725"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "global_text",
+    "confidence": "unknown",
+    "evidence": "sub_698270 L293728"
+   },
+   {
+    "index": 5,
+    "type": "variant",
+    "name": "qmark_variant_feature23",
+    "confidence": "inferred",
+    "evidence": "L293733-293738"
+   },
+   {
+    "index": 6,
+    "type": "table",
+    "name": "tail_indexed_table",
+    "confidence": "inferred",
+    "evidence": "sub_5935DC L293740"
+   }
+  ],
+  "pairing": "recv16 tail analogue",
+  "evidence_refs": [
+   "0x00549E03 dispatch L296396 stage=via 0x004BDBF5 L171315 reads=u8 u32 u32 u32 string u8 strings=[]",
+   "0x004BDBF5 dispatch L171029 stage=CStage/CTitleStage reads=(none extracted) strings=[]",
+   "Phase3 caller/handler join: secondary shop sub_5493B7 L295863 gate u8==1 -> sub_546C6B L293707; fxstock/stringtable/packagemap adler, global string, feature23 qmark variant, tail table sub_5935DC L293720-293740"
+  ],
+  "open_questions": [
+   "global string 與 tail table 語意 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 232,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "PlayerRecordPair232",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "player_record_value_a",
+    "confidence": "inferred",
+    "evidence": "VA 004B9423 L166990 v1 = sub_697580(a1); | Phase3: sub_4B93FD L166972; two u32 -> sub_5ED36F per-player record setter"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "player_record_value_b",
+    "confidence": "unknown",
+    "evidence": "VA 004B9423 L166991 v2 = sub_697580(a1); | Phase3: sub_4B93FD L166972; two u32 -> sub_5ED36F per-player record setter"
+   }
+  ],
+  "pairing": "recv 186 same setter",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171032 stage=CStage/CTitleStage reads=u32 u32 strings=[]",
+   "Phase3 caller/handler join: sub_4B93FD L166972; two u32 -> sub_5ED36F per-player record setter"
+  ],
+  "open_questions": [
+   "兩 u32 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 235,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "PlayerRecordValue235",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "player_index",
+    "confidence": "inferred",
+    "evidence": "VA 004B9D05 L167526 v1 = sub_697580(a1); | Phase3: player record single-field update; per-player setter family with recv89/123/186/232"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "player_record_value",
+    "confidence": "inferred",
+    "evidence": "VA 004B9D05 L167527 v2 = sub_697580(a1); | Phase3: player record single-field update; per-player setter family with recv89/123/186/232"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171035 stage=CStage/CTitleStage reads=u32 u32 strings=[]",
+   "Phase3 caller/handler join: player record single-field update; per-player setter family with recv89/123/186/232"
+  ],
+  "open_questions": [
+   "value 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 237,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "GlobalTable237",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "row_count",
+    "confidence": "inferred",
+    "evidence": "0x004BA3ED L168103"
+   },
+   {
+    "index": 1,
+    "type": "record_loop",
+    "name": "table_rows_id_3xu16",
+    "confidence": "inferred",
+    "evidence": "0x004BA3ED L168108-168114"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171038 stage=CStage/CTitleStage reads=u16 u16 u16 u16 strings=[]",
+   "Phase3 caller/handler join: sub_4BA3ED L168092; u16 count + count*(u16 id,u16,u16,u16) table rows, sets flag L168103-168117"
+  ],
+  "open_questions": [
+   "row 後三 u16 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 240,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "UserSimpleInfoList240",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "user_count",
+    "confidence": "inferred",
+    "evidence": "0x004A522B L148954"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "user_name",
+    "confidence": "inferred",
+    "evidence": "sub_4A4FBD L148834-148838"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "record_value_a",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148839"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "record_value_b",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148841"
+   },
+   {
+    "index": 4,
+    "type": "u32",
+    "name": "record_value_c",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148843"
+   },
+   {
+    "index": 5,
+    "type": "u16",
+    "name": "record_value_d",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148845"
+   },
+   {
+    "index": 6,
+    "type": "u32",
+    "name": "record_value_e",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148847"
+   },
+   {
+    "index": 7,
+    "type": "u32",
+    "name": "record_value_f",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148851"
+   },
+   {
+    "index": 8,
+    "type": "u32",
+    "name": "record_value_g",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148854"
+   },
+   {
+    "index": 9,
+    "type": "u32",
+    "name": "record_value_h",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148855"
+   },
+   {
+    "index": 10,
+    "type": "u8",
+    "name": "record_value_i",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148857"
+   },
+   {
+    "index": 11,
+    "type": "u16",
+    "name": "record_value_j",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148859"
+   },
+   {
+    "index": 12,
+    "type": "u16",
+    "name": "record_value_k",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148860"
+   },
+   {
+    "index": 13,
+    "type": "u16",
+    "name": "record_value_l",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148861"
+   },
+   {
+    "index": 14,
+    "type": "u16",
+    "name": "record_value_m",
+    "confidence": "unknown",
+    "evidence": "sub_4A4FBD L148862"
+   }
+  ],
+  "pairing": "recv 66/69 same shape",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171041 stage=CStage/CTitleStage reads=u8 string u8 u8 u32 u16 u32 u32 u32 u32 u8 u16 u16 u16 u16 strings=[]",
+   "Phase3 caller/handler join: sub_4A522B L148945; u8 count + user records sub_4A4FBD L148813 (name string first) L148954-148965"
+  ],
+  "open_questions": [
+   "record 數值欄名稱多 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 241,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "GradeLadderNotice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "user_name",
+    "confidence": "inferred",
+    "evidence": "L178526 VA 004C5FB4"
+   },
+   {
+    "index": 1,
+    "type": "i32",
+    "name": "grade_value",
+    "confidence": "inferred",
+    "evidence": "L178527,178554"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "wp_value",
+    "confidence": "unknown",
+    "evidence": "L178528"
+   },
+   {
+    "index": 3,
+    "type": "i32",
+    "name": "ladder_rank",
+    "confidence": "inferred",
+    "evidence": "L178529,178609"
+   },
+   {
+    "index": 4,
+    "type": "i32",
+    "name": "grade_delta_signed",
+    "confidence": "inferred",
+    "evidence": "L178530,178536-178564"
+   },
+   {
+    "index": 5,
+    "type": "i32",
+    "name": "wp_delta_signed",
+    "confidence": "inferred",
+    "evidence": "L178531,178757"
+   },
+   {
+    "index": 6,
+    "type": "i32",
+    "name": "ladder_delta_signed",
+    "confidence": "inferred",
+    "evidence": "L178532,178591-178745"
+   },
+   {
+    "index": 7,
+    "type": "u32",
+    "name": "value_20",
+    "confidence": "unknown",
+    "evidence": "L178533"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004C86A2 dispatch L180383 stage=CLobbyStage/CLobbyStageGuild reads=string u32 u32 u32 u32 u32 u32 u32 strings=['GradeNotice_InformGradeDown', 'GradeNotice_InformGradeUp', 'GradeNotice_InformLadderRank', 'GradeNotice_InformLadderRank_Down', 'GradeNotice_InformLadderRank_Up', 'GradeNotice_InformWPDecrease']"
+  ],
+  "open_questions": [
+   "GradeNotice_* strings; signed deltas proved by sign branches"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 246,
+  "channel": "tcp_secondary",
+  "family": "06-misc",
+  "name": "NewMailNotice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0",
+    "confidence": "unknown",
+    "evidence": "VA 005E369D L436675 result = sub_6974B0(a2);"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x005E3AC9 dispatch L436906 stage=via 0x004BDBF5 L171310 reads=u8 strings=['NM/Dlg_NM-ListBt_MailNew']"
+  ],
+  "open_questions": [
+   "NM/Dlg_NM-ListBt_MailNew; u8 flag"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 248,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "QuestUpdate248",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "quest_slot",
+    "confidence": "inferred",
+    "evidence": "L167582-167586 VA 004B9DB6"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "discarded_or_quest_id",
+    "confidence": "unknown",
+    "evidence": "L167583"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "quest_field",
+    "confidence": "unknown",
+    "evidence": "L409645 VA 005C649C"
+   },
+   {
+    "index": 3,
+    "type": "bytes[28]",
+    "name": "quest_record",
+    "confidence": "unknown",
+    "evidence": "L409651 VA 005C649C"
+   }
+  ],
+  "pairing": "send 44 (inferred)",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171044 stage=CStage/CTitleStage reads=u8 u32 u32 bytes[0x1Cu] strings=[]",
+   "0x00552332 dispatch L302886 stage=via 0x00549E03 L296415 reads=u8 u32 u32 bytes[0x1Cu] strings=[]"
+  ],
+  "open_questions": [
+   "u8 slot + u32 + 28-byte quest record (sub_5C649C); also secondary shop handler"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 256,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "UserMapSync256",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "slot_loop",
+    "name": "present_flag_per_player_slot",
+    "confidence": "inferred",
+    "evidence": "0x004A527F L148993"
+   },
+   {
+    "index": 1,
+    "type": "record_loop",
+    "name": "user_records_when_present",
+    "confidence": "inferred",
+    "evidence": "sub_4A4FBD L148996"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "trailing_value",
+    "confidence": "unknown",
+    "evidence": "0x004A527F L149002"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "trailing_flag",
+    "confidence": "unknown",
+    "evidence": "0x004A527F L149004"
+   }
+  ],
+  "pairing": "send311 candidate reply",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171062 stage=CStage/CTitleStage reads=u8 u32 u8 strings=[]",
+   "Phase3 caller/handler join: sub_4B96F3 L167173 -> sub_4A527F L148973; per player slot present u8 + user record + u32 + u8 L148993-149005; copies slot bytes L167188"
+  ],
+  "open_questions": [
+   "trailing u32/u8 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 260,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "GlobalFlag260",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "stage_flag_value",
+    "confidence": "inferred",
+    "evidence": "VA 004BDBF5 L171067 v30 = sub_6974B0(a3); | Phase3: CStage dispatch L171067; u8 -> stage vtable+300 setter"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171065 stage=CStage/CTitleStage reads=u8 strings=[]",
+   "Phase3 caller/handler join: CStage dispatch L171067; u8 -> stage vtable+300 setter"
+  ],
+  "open_questions": [
+   "vtable+300 各 stage 語意未全追"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 262,
+  "channel": "tcp_secondary",
+  "family": "06-misc",
+  "name": "ShopIndexedTable262",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i32",
+    "name": "entry_count",
+    "confidence": "inferred",
+    "evidence": "0x005935DC L361935"
+   },
+   {
+    "index": 1,
+    "type": "record_loop",
+    "name": "indexed_entries_u8_u32_string",
+    "confidence": "inferred",
+    "evidence": "0x005935DC L361945-361951"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x00549E03 dispatch L296398 stage=via 0x004BDBF5 L171315 reads=u32 u8 u32 string strings=[]",
+   "Phase3 caller/handler join: secondary shop sub_54466F L291888 -> sub_5935DC L361918; i32 count + count*(u8 index,u32 value,string) L361935-361951"
+  ],
+  "open_questions": [
+   "index/value/string 語意 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 265,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "ChallengeEchoRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "challenge_a",
+    "confidence": "unknown",
+    "evidence": "L168972 VA 004BB408"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "challenge_text",
+    "confidence": "unknown",
+    "evidence": "L168973"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "challenge_b",
+    "confidence": "unknown",
+    "evidence": "L168975"
+   }
+  ],
+  "pairing": "send 320 echo (proved)",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171070 stage=CStage/CTitleStage reads=u32 string u32 strings=[]"
+  ],
+  "open_questions": [
+   "u32,string,u32 echoed verbatim in send 320"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 268,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "UserSlotData268",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_count",
+    "confidence": "inferred",
+    "evidence": "0x004B9E20 L167611"
+   },
+   {
+    "index": 1,
+    "type": "i32_loop",
+    "name": "per_slot_entry_count",
+    "confidence": "inferred",
+    "evidence": "sub_5832DB L345838"
+   },
+   {
+    "index": 2,
+    "type": "record_loop",
+    "name": "u32_triples",
+    "confidence": "inferred",
+    "evidence": "sub_5832DB L345844-345847"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171073 stage=CStage/CTitleStage reads=u8 u32 u32 u32 u32 strings=[]",
+   "Phase3 caller/handler join: sub_4B9E20 L167602; u8 slot count + per slot i32 count + u32 triples sub_5832DB L345831 L167611-167617"
+  ],
+  "open_questions": [
+   "triple 三 u32 名稱 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 281,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "FeatureFlagRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "send332 trigger",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171079 stage=CStage/CTitleStage reads=(none extracted) strings=[]",
+   "Phase3 caller/handler join: no payload read; delegate sub_4B8F3F L166419 sends send332 feature code"
+  ],
+  "open_questions": [
+   "server 觸發時機 inferred"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 282,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "GlobalList282",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "count",
+    "confidence": "inferred",
+    "evidence": "L168620 VA 004BAD83 | Phase3: sub_4BAD83 L168607; u16 count + u32 list + u32 trailer L168620-168643"
+   },
+   {
+    "index": 1,
+    "type": "u32[count]",
+    "name": "value_list",
+    "confidence": "unknown",
+    "evidence": "L168630 loop | Phase3: sub_4BAD83 L168607; u16 count + u32 list + u32 trailer L168620-168643"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "trailer_value",
+    "confidence": "unknown",
+    "evidence": "L168640 | Phase3: sub_4BAD83 L168607; u16 count + u32 list + u32 trailer L168620-168643"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171082 stage=CStage/CTitleStage reads=u32 u32 strings=[]",
+   "Phase3 caller/handler join: sub_4BAD83 L168607; u16 count + u32 list + u32 trailer L168620-168643"
+  ],
+  "open_questions": [
+   "list/trailer 語意 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 283,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "GlobalList283",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "count",
+    "confidence": "inferred",
+    "evidence": "L170895 VA 004BDA18 | Phase3: sub_4BDA18 L170867; u16 count + two u32 lists + u32 trailer L170895-170919"
+   },
+   {
+    "index": 1,
+    "type": "u32[count]",
+    "name": "value_list_a",
+    "confidence": "unknown",
+    "evidence": "L170900 loop | Phase3: sub_4BDA18 L170867; u16 count + two u32 lists + u32 trailer L170895-170919"
+   },
+   {
+    "index": 2,
+    "type": "u32[count]",
+    "name": "value_list_b",
+    "confidence": "unknown",
+    "evidence": "L170909 loop | Phase3: sub_4BDA18 L170867; u16 count + two u32 lists + u32 trailer L170895-170919"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "trailer_value",
+    "confidence": "unknown",
+    "evidence": "L170916 | Phase3: sub_4BDA18 L170867; u16 count + two u32 lists + u32 trailer L170895-170919"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171085 stage=CStage/CTitleStage reads=u32 u32 u32 strings=[]",
+   "Phase3 caller/handler join: sub_4BDA18 L170867; u16 count + two u32 lists + u32 trailer L170895-170919"
+  ],
+  "open_questions": [
+   "兩 list/trailer 語意 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 284,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "StateHashRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "send333 trigger",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171088 stage=CStage/CTitleStage reads=(none extracted) strings=[]",
+   "Phase3 caller/handler join: no payload read; triggers sub_4BAE58 L168650 send333 state hash"
+  ],
+  "open_questions": [
+   "hash 輸入細節 unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 286,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "SystemMessageTrigger286",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159417 stage=CChatStage reads=(none extracted) strings=[]",
+   "Phase3 caller/handler join: CChatStage dispatch L159417; no payload read, shows stored system string"
+  ],
+  "open_questions": [
+   "stored string 來源 inferred"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 287,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "NexonClubDialogTrigger",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "send 322",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159420 stage=CChatStage reads=(none extracted) strings=[]"
+  ],
+  "open_questions": [
+   "no payload read; opens CNexonClubDlg then sends 322"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 288,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "ToggleItemUnlimitedNotice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004B0A63 dispatch L159453 stage=CChatStage reads=(none extracted) strings=[]"
+  ],
+  "open_questions": [
+   "no payload read; ToggleItemUnlimited On/Off from local state"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 289,
+  "channel": "tcp_stage",
+  "family": "06-misc",
+  "name": "Feature32Flag289",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "feature32_flag_value",
+    "confidence": "inferred",
+    "evidence": "VA 004BDBF5 L171094 n2 = sub_6974B0(a3); | Phase3: CStage dispatch L171094; u8 -> sub_55F830 when feature32 enabled"
+   }
+  ],
+  "pairing": "none",
+  "evidence_refs": [
+   "0x004BDBF5 dispatch L171091 stage=CStage/CTitleStage reads=u8 strings=[]",
+   "Phase3 caller/handler join: CStage dispatch L171094; u8 -> sub_55F830 when feature32 enabled"
+  ],
+  "open_questions": [
+   "flag enum unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 7,
+  "channel": "general(ctor_2)",
+  "family": "06-misc",
+  "name": "CrashInfoFilenameReport",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "str_u16len",
+    "name": "field0((int)v2)",
+    "confidence": "unknown",
+    "evidence": "0x005A885A L381951 CSendPacket::sub_6956C0(v3, (int)v2);"
+   }
+  ],
+  "pairing": "recv 9 (dump offset request) / send 8",
+  "evidence_refs": [
+   "0x005A885A L381947  str_u16len((int)v2)@L381951",
+   "0x005D090B L419571  str_u16len((int)v1)@L419575"
+  ],
+  "open_questions": [
+   "string is crash-info/log filename built from %s\\%s + CA_Crash_info.nfo or .log; exact server use unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 8,
+  "channel": "general(ctor_2)",
+  "family": "06-misc",
+  "name": "CrashDumpChunkOrEnd",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "chunk_flag_1_or_end_0",
+    "confidence": "inferred",
+    "evidence": "L419484 VA 005D06FA; L420068 VA 005D137C"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "byte_count_or_end_value",
+    "confidence": "inferred",
+    "evidence": "L419485; L420069"
+   },
+   {
+    "index": 2,
+    "type": "bytes_raw",
+    "name": "dump_bytes_chunk_only",
+    "confidence": "inferred",
+    "evidence": "L419486 Crash_CA.dmp"
+   }
+  ],
+  "pairing": "recv 9 -> send 8",
+  "evidence_refs": [
+   "0x005D06FA L419482  u8(1)@L419484; u32(NumberOfBytesRead)@L419485; bytes_raw((int)lpValueName, NumberOfBytesRead)@L419486",
+   "0x005D137C L420066  u8(0)@L420068; u32(v6)@L420069"
+  ],
+  "open_questions": [
+   "u8=1 chunk (u32 len + raw bytes from Crash_CA.dmp) vs u8=0 end (u32); sub-opcode-like flag proved by two sites"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 14,
+  "channel": "general(ctor_2)",
+  "family": "06-misc",
+  "name": "TimeSyncPing",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "client_time_ms",
+    "confidence": "proved",
+    "evidence": "timeGetTime() L383929-383933 VA 005AA9CC"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "stored_value_974D8C_24",
+    "confidence": "unknown",
+    "evidence": "L383930,383934 VA 005AA9CC"
+   }
+  ],
+  "pairing": "recv 14 (stub, no read)",
+  "evidence_refs": [
+   "0x005AA9CC L383931  u32(Time)@L383933; u32(v3)@L383934"
+  ],
+  "open_questions": [
+   "field0=timeGetTime() proved; field1=stored dword_974D8C+24 unknown (prev server time?)"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 40,
+  "channel": "general(reset_57B68E)",
+  "family": "06-misc",
+  "name": "PermissionListRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "field0(0)",
+    "confidence": "unknown",
+    "evidence": "0x004A29A1 L146633 CSendPacketBase::sub_695630(v1, 0);"
+   }
+  ],
+  "pairing": "recv 50",
+  "evidence_refs": [
+   "0x004A29A1 L146632  u8(0)@L146633"
+  ],
+  "open_questions": [
+   "sent from CSelectServerStage init after CPermissionMan clear; u8=0 constant, meaning unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 44,
+  "channel": "general(ctor_2)",
+  "family": "06-misc",
+  "name": "QuestActionRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "quest_tab_or_type",
+    "confidence": "unknown",
+    "evidence": "L302546 VA 00551AE2"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "quest_value",
+    "confidence": "unknown",
+    "evidence": "L302547"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "quest_index",
+    "confidence": "inferred",
+    "evidence": "L302548; marks this+10*idx+114"
+   }
+  ],
+  "pairing": "recv 248 (quest update, inferred)",
+  "evidence_refs": [
+   "0x00551AE2 L302544 CQuestWnd u8(*((unsigned __int8 *)this + 304))@L302546; u32(v12)@L302547; u32(n0x14)@L302548"
+  ],
+  "open_questions": [
+   "CQuestWnd; blocked in shop (CannotQuestInShop)"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 83,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "SessionResyncRequest83",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "recv75 trigger",
+  "evidence_refs": [
+   "0x004B94A6 L167045  ",
+   "Phase3 caller/handler join: empty payload; sent by sub_4B94A6 L167025 after recv75 session resync"
+  ],
+  "open_questions": [
+   "與 send338 分工 unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 284,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "RegistrationUrlLog",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "registration_type",
+    "confidence": "unknown",
+    "evidence": "0x004BCB70 L170291 CSendPacketBase::sub_695630(v33, n0xB); | Phase3: registration URL opener; u8 + two strings L170291-170305, VinaIDRegUrl/Nexon register context"
+   },
+   {
+    "index": 1,
+    "type": "str_u16len",
+    "name": "registration_text_a",
+    "confidence": "unknown",
+    "evidence": "0x004BCB70 L170297 CSendPacket::sub_6956C0(v33, (int)v64); | Phase3: registration URL opener; u8 + two strings L170291-170305, VinaIDRegUrl/Nexon register context"
+   },
+   {
+    "index": 2,
+    "type": "str_u16len",
+    "name": "registration_text_b",
+    "confidence": "unknown",
+    "evidence": "0x004BCB70 L170305 CSendPacket::sub_6956C0(v33, (int)v64); | Phase3: registration URL opener; u8 + two strings L170291-170305, VinaIDRegUrl/Nexon register context"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "0x004BCB70 L170285  u8(n0xB)@L170291; str_u16len((int)v64)@L170297; str_u16len((int)v64)@L170305",
+   "0x004BCB70 L170408  u8(n0xB)@L170410; str_u16len((int)v61)@L170416; str_u16len((int)v61)@L170424",
+   "0x004BCB70 L170453  u8(n0xB)@L170457; str_u16len((int)v64)@L170463; str_u16len((int)v64)@L170471",
+   "Phase3 caller/handler join: registration URL opener; u8 + two strings L170291-170305, VinaIDRegUrl/Nexon register context"
+  ],
+  "open_questions": [
+   "三欄位逐欄名稱 unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 303,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "EventQuestInfoRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "inferred",
+    "evidence": "L168854-168856 VA 004BB107 loop i"
+   }
+  ],
+  "pairing": "recv 120/27/31 (inferred, not proved)",
+  "evidence_refs": [
+   "0x004BB107 L168854 CStage u8(i)@L168856",
+   "0x0055195E L302416  u8(a2)@L302418",
+   "0x005382EA L282270  "
+  ],
+  "open_questions": [
+   "per-slot u8; sites in CStage init (Glob_EventToolTip), shop, QuestWnd/MyInfo event deco"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 320,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "ChallengeEchoResponse",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "echo_a",
+    "confidence": "proved",
+    "evidence": "L168978 VA 004BB408 = recv265 field0"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "echo_text",
+    "confidence": "proved",
+    "evidence": "L168979"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "echo_b",
+    "confidence": "proved",
+    "evidence": "L168980"
+   }
+  ],
+  "pairing": "recv 265 -> send 320 (echo, proved)",
+  "evidence_refs": [
+   "0x004BB408 L168976  u32(v1)@L168978; str_u16len((int)v4)@L168979; u32(v2)@L168980"
+  ],
+  "open_questions": [
+   "echoes recv265 fields verbatim; anti-cheat/heartbeat challenge inferred, not proved"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 332,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "FeatureFlagReport",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "feature_code",
+    "confidence": "inferred",
+    "evidence": "0x004B8F3F L166429 CSendPacket::sub_695670(v1, v0); | Phase3: sub_4B8F3F L166419; u32 feature code from sub_4B8B1B L166213 (163/1/36/22/13/4/0 by feature bits)"
+   }
+  ],
+  "pairing": "recv281 trigger",
+  "evidence_refs": [
+   "0x004B8F3F L166426  u32(v0)@L166429",
+   "Phase3 caller/handler join: sub_4B8F3F L166419; u32 feature code from sub_4B8B1B L166213 (163/1/36/22/13/4/0 by feature bits)"
+  ],
+  "open_questions": [
+   "code 對照表 inferred"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 333,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "StateHashReport",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "state_hash_value",
+    "confidence": "inferred",
+    "evidence": "0x004BAE58 L168664 CSendPacket::sub_695670(v2, v1); | Phase3: sub_4BAE58 L168650; u32 hash/checksum-like value sub_4A237F L168663"
+   }
+  ],
+  "pairing": "recv284 trigger",
+  "evidence_refs": [
+   "0x004BAE58 L168661  u32(v1)@L168664",
+   "Phase3 caller/handler join: sub_4BAE58 L168650; u32 hash/checksum-like value sub_4A237F L168663"
+  ],
+  "open_questions": [
+   "hash 輸入 unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 338,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "SessionResyncRequest338",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "recv75 trigger",
+  "evidence_refs": [
+   "0x004B94A6 L167050  ",
+   "Phase3 caller/handler join: empty payload; sent after recv75 when feature32 gated, sub_4B94A6 L167025"
+  ],
+  "open_questions": [
+   "與 send83 分工 unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 74,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "UserStateReport74",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "user_or_item_id",
+    "confidence": "inferred",
+    "evidence": "sub_5ED25A L444779-444782"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "state_value_0_or_1",
+    "confidence": "inferred",
+    "evidence": "callers pass 0/1 L284032/L292170/L359084/L364209"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "Phase3 gapfill caller join: sub_5ED25A L444773; callers L284032, L292170, L359084, L364209"
+  ],
+  "open_questions": [
+   "id 對象名稱 unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 296,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "LobbySyncRequest296",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "send311 companion",
+  "evidence_refs": [
+   "Phase3 gapfill caller join: sub_4A49D8 L148536 empty payload; caller CLobbyStage::sub_4C99DC L181699 after send311"
+  ],
+  "open_questions": [
+   "exact request purpose unknown; adjacent SMS 297-300 context only"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 311,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "UserMapSyncRequest311",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "recv256 candidate reply",
+  "evidence_refs": [
+   "Phase3 gapfill caller join: sub_4A4A0F L148549 empty payload, once-only flag this+2491; caller CLobbyStage::sub_4C99DC L181694"
+  ],
+  "open_questions": [
+   "reply opcode inferred (recv256 candidate)"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 323,
+  "channel": "game(ctor_3)",
+  "family": "06-misc",
+  "name": "UserTargetSelect323",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "target_index_or_minus1",
+    "confidence": "inferred",
+    "evidence": "sub_4BAC7B L168594-168596"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "global_value_dword_929C70_2",
+    "confidence": "unknown",
+    "evidence": "sub_4BAC7B L168597"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "Phase3 gapfill caller join: sub_4BAC7B L168561; global button/menu callers L100905/L100957, stage callers L174267/L191805"
+  ],
+  "open_questions": [
+   "second u8 名稱 unknown"
+  ]
+ }
+]

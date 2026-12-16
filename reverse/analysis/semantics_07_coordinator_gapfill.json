@@ -1,0 +1,998 @@
+[
+ {
+  "direction": "recv_tcp",
+  "opcode": 29,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "02-lobby",
+  "name": "event_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "unknown_string_a",
+    "confidence": "unknown",
+    "evidence": "sub_4C5EB3 0x004C5EB3 L178461 sub_698270(i,v6); no visible use except stack-adjacent CEventNoticeDlg construction L178469"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "unknown_string_b",
+    "confidence": "unknown",
+    "evidence": "L178464 sub_698270(i,v5); role not proved (title/body guess only)"
+   },
+   {
+    "index": 2,
+    "type": "u16",
+    "name": "unknown_discarded",
+    "confidence": "unknown",
+    "evidence": "L178465 sub_697510(i) result discarded"
+   },
+   {
+    "index": 3,
+    "type": "u16[8]",
+    "name": "dialog_values",
+    "confidence": "inferred",
+    "evidence": "L178467-178468 loop j<8 v2[j]=u16; L178471 sub_46D718(dlg,v2) stores to dlg+360..367 (0x0046D718 L103040-103048); per-value meaning unknown"
+   }
+  ],
+  "pairing": "unknown (server push in lobby; no request found)",
+  "evidence_refs": [
+   "CLobbyStage/CLobbyStageGuild 0x004C86A2 case29 L180450-180452 -> sub_4C5EB3(i)",
+   "delegate sub_4C5EB3 0x004C5EB3 L178446-178482; CEventNoticeDlg ctor L178469, sub_470938 show L178472",
+   "phase-1 sequence string,string,u16,u16 undercounted the u16 loop (now u16[8])"
+  ],
+  "open_questions": [
+   "roles of the two strings and discarded u16 unknown",
+   "meaning of the 8 dialog u16 values unknown"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 32,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "02-lobby",
+  "name": "notice_subtype_dialog",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "subtype",
+    "confidence": "proved",
+    "evidence": "CLobbyStage::sub_4C5CD4 0x004C5CD4 L178357; 1=CPracticeDlg L178385, 3=DlgPcRoom (feature sub_5CDBF7(4), once) L178363-178373, else cursor reset+opcode re-read+base L178377-178379; base CStage::sub_4BBAE1 0x004BBAE1 L169349 re-reads subtype, 0=message"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "message_key_or_text",
+    "confidence": "inferred",
+    "evidence": "only subtype 0: sub_4BBAE1 L169354 sub_698270, stringtable lookup sub_5CFDA3(dword_929D68) L169357, dialog sub_46EF40 L169369"
+   }
+  ],
+  "pairing": "unknown (server push; stage-dependent: lobby intercepts 1/3, other stages base subtype-0 only)",
+  "evidence_refs": [
+   "CStage/CTitleStage 0x004BDBF5 opcode32 -> vtable+224, then LABEL_14 secondary re-offer L171304-171333 (extractor aggregation, not layout)",
+   "CLobbyStage case32 L180453-180455 vtable+224 -> CLobbyStage::sub_4C5CD4 0x004C5CD4 L178345-178396",
+   "base CStage::sub_4BBAE1 0x004BBAE1 L169336-169376"
+  ],
+  "open_questions": [
+   "subtype values other than 0/1/3 are ignored by both handlers; server-side meaning unknown",
+   "whether string is a stringtable key or literal text (lookup suggests key)"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 34,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "nc_block_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "proved",
+    "evidence": "sub_55B6DB 0x0055B6DB L311161 code-1 chain: 1=NCNotExistUser L311408, 2=NCPWNotMatch L311371, 3=NCBlackByFail L311334, 4=NCBlockByWarning L311297, 5=NCBlockByParentAuthen L311260, 6=NCStolenSSN L311223, 7=NCFailed L311186; 0/other=no dialog"
+   }
+  ],
+  "pairing": "unknown (only CExchangeStage dispatch found; request side not identified)",
+  "evidence_refs": [
+   "CExchangeStage 0x0055C714 L312107-312109 -> sub_55B6DB(a2,i); packet via *(a1+108) L311161",
+   "delegate sub_55B6DB 0x0055B6DB L311118-311445, dialog sub_46EF40 per code"
+  ],
+  "open_questions": [
+   "what NC operation this answers (login/auth block?) and why only exchange stage handles it",
+   "code 0 meaning (silent success?) unproved"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 48,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "04-shop",
+  "name": "shop_server_redirect",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "success_flag",
+    "confidence": "inferred",
+    "evidence": "sub_529E8D 0x00529E8D L269686; 0=CannotConnectToShopServer dialog only, no further reads L269758-269787"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "unknown_discarded",
+    "confidence": "unknown",
+    "evidence": "only if flag!=0: L269688 sub_6974B0 discarded"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "unknown_discarded",
+    "confidence": "unknown",
+    "evidence": "only if flag!=0: L269689 sub_697580 discarded"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "shop_server_ipv4",
+    "confidence": "proved",
+    "evidence": "L269690 hostlong passed to connect sub_5AA410(dword_929D6C,hostlong,hostshort) L269694"
+   },
+   {
+    "index": 4,
+    "type": "u16",
+    "name": "shop_server_port",
+    "confidence": "proved",
+    "evidence": "L269691 hostshort, same connect call L269694; zero ip/port = error dialog L269727-269756"
+   }
+  ],
+  "pairing": "shop-server connect redirect (client reconnects to given ip:port); request side is shop entry flow, exact send not pinned here",
+  "evidence_refs": [
+   "vtable+228 chains: CChattingStage L164063-164065, CSessionStage L165426-165428, CLobbyStage L180437-180439, CPrepareStage L196978-196981",
+   "CLobbyStage::sub_4C1314 0x004C1314 L174338 -> CStage::sub_4B9CED 0x004B9CED L167517 -> sub_529E8D((_DWORD*)dword_92E6F4,pkt)",
+   "delegate sub_529E8D 0x00529E8D L269662-269794; extractor now follows the 4-hop chain (was empty-read)"
+  ],
+  "open_questions": [
+   "discarded u8/u32 before ip:port unknown (maybe server id / channel)",
+   "byte order of ipv4 as stored by server (hostlong naming is IDA's)"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 78,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "04-shop",
+  "name": "slot_table_update_78",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "entry_count",
+    "confidence": "proved",
+    "evidence": "sub_5935DC 0x005935DC L361935 count; loop L361941-361954; table reset to 12 entries L361938 sub_59331B(v,0xC)"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "proved",
+    "evidence": "per entry L361945; entry stride 28 bytes at index*28 L361947"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "entry_value",
+    "confidence": "unknown",
+    "evidence": "per entry L361948 stored entry+0; meaning unknown"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "entry_text",
+    "confidence": "unknown",
+    "evidence": "per entry L361949-361951 sub_698290 stored entry+4 (std::string); meaning unknown"
+   }
+  ],
+  "pairing": "unknown (also embedded in larger handlers sub_54466F L291891 / L293740 after other reads; standalone opcode78 via sub_4B990D)",
+  "evidence_refs": [
+   "CStage/CTitleStage opcode78 L171191 -> sub_4B990D 0x004B990D L167307 -> sub_5935DC(p_n4,pkt)",
+   "delegate sub_5935DC 0x005935DC L361918-361956; p_n4 singleton getter sub_46D76C L103062"
+  ],
+  "open_questions": [
+   "identity of p_n4 object / 12-slot table (userinfo/shop guess unproved)",
+   "entry_value/entry_text semantics; index >=12 would write out of the 12-entry table (server must bound it)"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 226,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "zzang_notify",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "notify_flag",
+    "confidence": "inferred",
+    "evidence": "sub_4A83B3 0x004A83B3 L152186; 0=vtable+244 handler(this,name) L152211, !=0=CNotifyZzangDlg L152194"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "user_id_or_name",
+    "confidence": "inferred",
+    "evidence": "L152187 sub_698270; stored sub_4372D5(this+60) L152189 and shown in dialog L152200-152202"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "count_or_duration",
+    "confidence": "inferred",
+    "evidence": "L152188 sub_697580; clamped >=1 L152196-152197; stored dlg+1416 via sub_47E26D 0x0047E26D L116383"
+   }
+  ],
+  "pairing": "unknown (zzang social push in CChatStage)",
+  "evidence_refs": [
+   "CChatStage 0x004B0A63 L159284-159286 -> sub_4A83B3 0x004A83B3 L152171-152216",
+   "CNotifyZzangDlg ctor L152194, dialog result 3 stores j[2012] L152203-152204"
+  ],
+  "open_questions": [
+   "exact meaning of u32 (zzang count vs duration) and flag values >1",
+   "vtable+244 handler identity for flag 0"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 227,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "change_zzang_id_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "error_flag",
+    "confidence": "inferred",
+    "evidence": "sub_4A7C9F 0x004A7C9F L151870; 0=return silently (success), !=0=CantChangeZzangId dialog L151878-151898"
+   }
+  ],
+  "pairing": "response to zzang-id change request (send side not in gapfill set)",
+  "evidence_refs": [
+   "CChatStage L159287-159289 -> sub_4A7C9F 0x004A7C9F L151860-151901"
+  ],
+  "open_questions": [
+   "whether 0 is success or no-op; error values >1 unmapped"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 228,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "pm_changed_ongamenet_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "error_flag",
+    "confidence": "inferred",
+    "evidence": "sub_4A7DA0 0x004A7DA0 L151922; 0=PmChangedOngameNet L151960, !=0=DbErrOrNotExistId L151931"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "target_id",
+    "confidence": "inferred",
+    "evidence": "L151925 sub_698270; %s argument of both messages L151945/L151974"
+   }
+  ],
+  "pairing": "response to PM (zzang mark) change request",
+  "evidence_refs": [
+   "CChatStage L159290-159292 -> sub_4A7DA0 0x004A7DA0 L151903-151990"
+  ],
+  "open_questions": [
+   "PM expansion / exact operation distinction vs 229/230 beyond message keys"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 229,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "pm_changed_normal_from_zzang_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "error_flag",
+    "confidence": "inferred",
+    "evidence": "sub_4A7F72 0x004A7F72 L152011; 0=PmChangedNormalFromZzang L152049, !=0=DbErrOrNotExistId L152020"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "target_id",
+    "confidence": "inferred",
+    "evidence": "L152014 sub_698270; %s argument L152034/L152063"
+   }
+  ],
+  "pairing": "response to PM change request",
+  "evidence_refs": [
+   "CChatStage L159293-159295 -> sub_4A7F72 0x004A7F72 L151992-152079"
+  ],
+  "open_questions": [
+   "exact operation distinction vs 228/230 beyond message keys"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 230,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "pm_changed_normal_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "error_flag",
+    "confidence": "inferred",
+    "evidence": "sub_4A8144 0x004A8144 L152100; 0=PmChangedNormal L152138, !=0=NotHaveMark L152109"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "target_id",
+    "confidence": "inferred",
+    "evidence": "L152103 sub_698270; %s argument L152123/L152152"
+   }
+  ],
+  "pairing": "response to PM change request",
+  "evidence_refs": [
+   "CChatStage L159296-159298 -> sub_4A8144 0x004A8144 L152081-152169"
+  ],
+  "open_questions": [
+   "exact operation distinction vs 228/229 beyond message keys"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 233,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "school_zzang_give_take_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "target_id",
+    "confidence": "inferred",
+    "evidence": "sub_4A8CBB 0x004A8CBB L152709 sub_698270; first %s of result messages"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "proved",
+    "evidence": "L152710; 0=SchoolZzangNonexistentId L152719, 1=AlreadyHas L152750, 2=DoesntHave L152784, 3=GiveSuccess L152818, 4=TakeSuccess L152852, 5=GiveFail L152886, 6=TakeFail L152919; other=no message"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "zzang_type",
+    "confidence": "inferred",
+    "evidence": "L152711; sub_4A8B52 0x004A8B52 L152589 maps 1/2/4 to legacy-encoded names, else empty; second %s"
+   }
+  ],
+  "pairing": "response to school-zzang give/take request",
+  "evidence_refs": [
+   "CChatStage L159298 -> sub_4A8CBB 0x004A8CBB L152657-152960"
+  ],
+  "open_questions": [
+   "zzang_type names are legacy-encoded strings in export (1/2/4 only)",
+   "give vs take request distinction is in result code, not a separate field"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 234,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "user_state_update_by_name_234",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "target_id_or_name",
+    "confidence": "inferred",
+    "evidence": "sub_4A84B5 0x004A84B5 L152231 sub_698270; matched against objects j[153..160] by name sub_460316 L152233-152240"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "value_low_byte",
+    "confidence": "unknown",
+    "evidence": "L152232 sub_697580 truncated to char v1; sub_4A43F7 0x004A43F7 L148225 setter sub_437FB8(obj+45,v1); meaning unknown"
+   }
+  ],
+  "pairing": "unknown (social/user state push in CChatStage)",
+  "evidence_refs": [
+   "CChatStage L159277-159279 -> sub_4A84B5 0x004A84B5 L152218-152246"
+  ],
+  "open_questions": [
+   "what state byte is set on the matched object; why u32 on wire for a byte value",
+   "identity of j[153..160] objects"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 250,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "couple_list_anniversary",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_count",
+    "confidence": "proved",
+    "evidence": "sub_5BBF91 0x005BBF91 L400229 count; loop L400236-400284"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "present_flag",
+    "confidence": "inferred",
+    "evidence": "per slot L400238; 0=skip level/name, !=0=read them L400240-400255"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "couple_level_or_grade",
+    "confidence": "inferred",
+    "evidence": "only present: L400242, clamped 1..6 L400244-400247, stored slot + global byte table L400253"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "partner_name",
+    "confidence": "inferred",
+    "evidence": "only present: L400248 sub_698290 stored slot string L400250"
+   },
+   {
+    "index": 4,
+    "type": "u16",
+    "name": "anniversary_value",
+    "confidence": "inferred",
+    "evidence": "per slot only if feature sub_5CEA88(30): L400258-400261; 0=no dialog; passed to CCoupleAnniversaryCongratulateDlg via sub_5BC41C L400272"
+   },
+   {
+    "index": 5,
+    "type": "string",
+    "name": "anniversary_message",
+    "confidence": "inferred",
+    "evidence": "only feature30 and anniversary_value!=0: L400270 sub_698290"
+   }
+  ],
+  "pairing": "couple state push; related sends 304-306 (inferred cluster, now dialog-proved couple family)",
+  "evidence_refs": [
+   "CStage/CTitleStage L171047-171049 -> sub_5BBF91 0x005BBF91 L400205-400287",
+   "CCoupleAnniversaryCongratulateDlg ctor L400267"
+  ],
+  "open_questions": [
+   "feature-30 gate is client-side: server layout depends on enabled feature set",
+   "anniversary u16 unit (days?) and level/grade exact meaning"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 251,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "couple_proposal_incoming",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "proved",
+    "evidence": "sub_5BAA90 0x005BAA90 L399109; 60-byte entry at this+60*slot L399121, stored entry+20 L399125"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "proposer_name",
+    "confidence": "inferred",
+    "evidence": "L399110 sub_698290 stored entry+24 L399126; CCoupleProposeMsgDlg built from entry L398611"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "message_or_second_name",
+    "confidence": "unknown",
+    "evidence": "L399112 sub_698290 stored entry+48 L399127; dialog use not pinned"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "unknown_flag",
+    "confidence": "unknown",
+    "evidence": "L399114 stored entry+72 L399128"
+   }
+  ],
+  "pairing": "answered by send 305 couple_proposal_response(slot, accept); auto-reject send305(slot,0) if sub_59EB02 L399115-399118",
+  "evidence_refs": [
+   "CStage/CTitleStage L171050-171052 -> sub_5BAA90 0x005BAA90 L399099-399139",
+   "sub_5BA046 0x005BA046 L398605-398617 shows CCoupleProposeMsgDlg unless stage 13"
+  ],
+  "open_questions": [
+   "second string and trailing u8 semantics",
+   "sub_59EB02 auto-reject condition meaning"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 252,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "couple_propose_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "proved",
+    "evidence": "sub_5BBD3E 0x005BBD3E L400069; indexes slot arrays L400078-400086"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "proved",
+    "evidence": "L400070; 12=success/store L400075, else dialog sub_5BAE51 0x005BAE51 L399361 switch: 1 SystemChecking,3 CanNotPropose,4 InvalidID,5 CanNotProposeSelf,6/8 NotSameChennel,7 AlreadyCouple,9 CoupleRingNeeded,10 CanNotCoupleCouple,11 CanNotProposeCouple,13 SystemError,14 ProposeRejected,15 SystemError2,16 ChangeCoupleGrade"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "name_a",
+    "confidence": "inferred",
+    "evidence": "L400071 sub_698290; stored slot string on success L400085, dialog %s otherwise"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "name_b",
+    "confidence": "unknown",
+    "evidence": "L400073 sub_698290; stored second slot string on success L400086"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "couple_level_or_grade",
+    "confidence": "inferred",
+    "evidence": "only result==12: L400077, clamped 1..6 L400080-400083"
+   }
+  ],
+  "pairing": "result of couple proposal (send side propose request not in gapfill set; cf. recv251/send305)",
+  "evidence_refs": [
+   "CStage/CTitleStage L171053-171055 -> sub_5BBD3E 0x005BBD3E L400054-400119",
+   "stage-13 branch stores result+name instead of dialog L400100-400104"
+  ],
+  "open_questions": [
+   "result 2 is not in sub_5BAE51 switch (handled by recv253 shape); codes 0/17+ unmapped",
+   "name_a/name_b roles"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 253,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "couple_result_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "proved",
+    "evidence": "sub_5BBAA7 0x005BBAA7 L399927; indexes slot arrays L399935-399942"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "result_code",
+    "confidence": "inferred",
+    "evidence": "L399928; 2=clear slot (this[slot+2]=1, sub_5BA1CC 0x005BA1CC L398673-398679 clears name/level) L399931-399936, else same sub_5BAE51 dialog table as recv252 L399949"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "name",
+    "confidence": "inferred",
+    "evidence": "L399929 sub_698290; dialog/stored name L399942-399949"
+   }
+  ],
+  "pairing": "couple result/notice variant of recv252 (no second string/level)",
+  "evidence_refs": [
+   "CStage/CTitleStage L171056-171058 -> sub_5BBAA7 0x005BBAA7 L399912-399955"
+  ],
+  "open_questions": [
+   "why two result shapes (252 vs 253) and which request each answers",
+   "result 2 exact meaning beyond slot clear"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 254,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "couple_leave_notice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "proved",
+    "evidence": "sub_5BC155 0x005BC155 L400294; stage13: slot state=2 L400296, else sub_5BBB54 0x005BBB54 L399990 LeaveCouple2 dialog + slot clear"
+   }
+  ],
+  "pairing": "counterpart notice to send 306 leave_couple (inferred)",
+  "evidence_refs": [
+   "CStage/CTitleStage L171059-171061 -> sub_5BC155 0x005BC155 L400289-400299"
+  ],
+  "open_questions": [
+   "whether sender also receives 254 or only the partner"
+  ]
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 267,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "user_search_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "success_flag",
+    "confidence": "inferred",
+    "evidence": "CChatStage segment L159342: 0=DbErrOrNotExistId dialog, !=0=read count"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "result_count",
+    "confidence": "proved",
+    "evidence": "only success: L159345 sub_697580; 0=NoSearchResult dialog; >0=CGameIdListDlg + sub_465521"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "search_title_or_query",
+    "confidence": "unknown",
+    "evidence": "only count>0: sub_465521 0x00465521 L96511 sub_698290 stored dlg+1240; role not pinned"
+   },
+   {
+    "index": 3,
+    "type": "string[result_count]",
+    "name": "result_ids",
+    "confidence": "inferred",
+    "evidence": "sub_465521 L96520-96530 loop count strings stored dlg list (count clamped to 1024 L96509-96510); CGameIdListDlg shown L159350-159352"
+   }
+  ],
+  "pairing": "response to user-id search request (send side not in gapfill set)",
+  "evidence_refs": [
+   "CChatStage 0x004B0A63 segment L159342-159414 (phase-1 segment aggregated the dialog branches)",
+   "delegate sub_465521 0x00465521 L96495-96543 (count passed as argument, not read there)"
+  ],
+  "open_questions": [
+   "first string role (query echo vs title)",
+   "count>1024: client reads only 1024 strings, leaving cursor mid-packet (server must bound)"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 69,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "04-shop",
+  "name": "cache_miss_request_69",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "cache_key_id",
+    "confidence": "inferred",
+    "evidence": "sub_4A0321 0x004A0321 L144387-144389 send69 u32(a2) only on cache miss sub_49F796 L144384-144385, then insert sub_4A02E9 L144391; caller sub_4A0389 0x004A0389 L144409-144420 TTL 600000ms L144419"
+   }
+  ],
+  "pairing": "inferred response recv 65 (sub_4A03EB delegate fills same cache, key at obj+8 L144433)",
+  "evidence_refs": [
+   "caller sub_4A0321 0x004A0321 L144374-144395; cache lookup sub_4A0389 L144398-144423"
+  ],
+  "open_questions": [
+   "what entity the u32 key identifies (shop suggestion unproved)",
+   "recv65 pairing is cache-join inference, not proved"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 74,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "06-misc",
+  "name": "item_category_toggle_74",
+  "name_confidence": "inferred",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "category_or_slot",
+    "confidence": "unknown",
+    "evidence": "sub_5ED25A 0x005ED25A L444781 u8(a1); callers pass a byte field this[28166] L284032 / *(this+59876) L292170"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "enable_flag",
+    "confidence": "inferred",
+    "evidence": "L444782 u8(a2); 1 from item type-9 branch sub_44525F(obj+20)==9 L284032/L359084/L364209, 0 from shop-stage init L292170"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "caller sub_5ED25A 0x005ED25A L444773-444786; call sites L284032, L292170, L359084, L364209"
+  ],
+  "open_questions": [
+   "purpose of the toggle (premium/item activation guess only); first u8 domain unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 78,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "01-login",
+  "name": "same_channel_reselect_signal",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "stage transition: recv99 u16==11 triggers it (sub_4B9D81 L167562); also direct stage-11 entries sub_5AAA5C(...,11)+sub_5AA580 e.g. L159915",
+  "evidence_refs": [
+   "caller sub_5AA580 0x005AA580 L383662-383674: session state reset sub_5A77C7(j) L383668 then empty send78 L383669",
+   "many call sites (L159915, L160656, L161360, L167562, ...) all after stage-11 transition"
+  ],
+  "open_questions": [
+   "exact server expectation (channel reselect vs lobby re-entry) inferred from family01/06 joins"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 296,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "06-misc",
+  "name": "unknown_signal_296",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "caller sub_4A49D8 0x004A49D8 L148536-148547 empty send296; sole caller lobby init L181699 gated !sub_59DC48() && sub_59DC29(), next to send311 caller L181694"
+  ],
+  "open_questions": [
+   "purpose unknown; SMS cluster adjacency (297-300) is not evidence of function",
+   "gate functions sub_59DC48/sub_59DC29 meaning unknown"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 304,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "couple_message",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "proved",
+    "evidence": "sub_5BA82D 0x005BA82D L398993 u8(a2); stored name at this+15*slot+6 L398997"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "partner_name",
+    "confidence": "inferred",
+    "evidence": "L398994 str(a3); caller passes dlg name field this+356 L401479 and stores it per slot"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "message_text",
+    "confidence": "inferred",
+    "evidence": "L398995 str(a4); caller input text, InputCoupleMessage/CurseWarningCoupleMessage checks L401446-401487"
+   }
+  ],
+  "pairing": "couple message to partner slot; delivery side likely recv250/252 family (unproved)",
+  "evidence_refs": [
+   "caller sub_5BA82D 0x005BA82D L398985-399000; UI caller L401479"
+  ],
+  "open_questions": [
+   "whether partner_name is redundant routing or display name",
+   "receiving opcode for the message unproved"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 305,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "couple_proposal_response",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "proved",
+    "evidence": "sub_5B9FD6 0x005B9FD6 L398598 u8(a2); recv251 auto-reject passes its slot L399117"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "accept_flag",
+    "confidence": "proved",
+    "evidence": "L398599 u8(a3); CCoupleProposeMsgDlg button 10000->1, 10001->0 via sub_5BDD63 L401697/L401709-401716; auto-reject passes 0 L399117"
+   }
+  ],
+  "pairing": "answers recv 251 couple_proposal_incoming",
+  "evidence_refs": [
+   "caller sub_5B9FD6 0x005B9FD6 L398583-398603; dialog CCoupleProposeMsgDlg::sub_5BDD85 L401709-401716"
+  ],
+  "open_questions": [
+   "accept side effects on server (couple creation) not visible statically"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 306,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "05-chat",
+  "name": "leave_couple",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slot_index",
+    "confidence": "proved",
+    "evidence": "sub_5BA899 0x005BA899 L399028 u8(n2); slot cleared sub_5BA1CC L399072, name lookup sub_5BA251 L399048"
+   }
+  ],
+  "pairing": "counterpart notice recv 254 couple_leave_notice (inferred)",
+  "evidence_refs": [
+   "caller sub_5BA899 0x005BA899 L399002-399097 LeaveCouple message L399035; CoupleDivorce confirm caller L288339"
+  ],
+  "open_questions": [
+   "whether server replies to sender or only notifies partner (recv254)"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 311,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "06-misc",
+  "name": "unknown_signal_311",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "caller sub_4A4A0F 0x004A4A0F L148549-148564 empty send311 once-flag this+2491 L148555-148560; sole caller lobby init L181694 on dword_92DBEC"
+  ],
+  "open_questions": [
+   "purpose unknown; once-per-session lobby-init signal, adjacent send296 gate differs"
+  ]
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 323,
+  "channel": "tcp",
+  "family": "07-gapfill",
+  "suggested_family": "06-misc",
+  "name": "select_user_323",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "user_index",
+    "confidence": "inferred",
+    "evidence": "sub_4BAC7B 0x004BAC7B L168596 u8(v4); -1 opens CSelectUserDlg sub_4B9956 0x004B9956 L167342, stored j[1750] L168593, stage gates L168574-168590"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "global_flag",
+    "confidence": "unknown",
+    "evidence": "L168597 u8(dword_929C70[2]); global object field, meaning unknown"
+   }
+  ],
+  "pairing": "unknown (user selection in lobby/global-button flow)",
+  "evidence_refs": [
+   "caller sub_4BAC7B 0x004BAC7B L168561-168605; callers CGlobalButtonDlg case8 L100905, lobby L174267/L191805"
+  ],
+  "open_questions": [
+   "what selecting the user requests from server; dword_929C70[2] semantics",
+   "legacy-encoded dialog string L168580 undeciphered"
+  ]
+ }
+]

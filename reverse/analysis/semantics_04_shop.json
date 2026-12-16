@@ -1,0 +1,4691 @@
+[
+ {
+  "direction": "send",
+  "opcode": 21,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangeInviteGeneral",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "stageOrRoomId",
+    "confidence": "unknown",
+    "evidence": "CExchangeStage::sub_55AAF0 VA0x0055AAF0 L310624"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "targetOrRoomKey",
+    "confidence": "unknown",
+    "evidence": "L310626"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "targetUserId",
+    "confidence": "inferred",
+    "evidence": "L310628"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "flag0",
+    "confidence": "unknown",
+    "evidence": "L310630"
+   }
+  ],
+  "pairing": "recv73/114 (adjacent, general channel)",
+  "evidence_refs": [
+   "sub_55AAF0 L310624-L310630"
+  ],
+  "open_questions": [
+   "channel/field roles unproved; adjacent to game exchange"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 65,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ModifyMyInfo",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_5495CD VA0x005495CD L296030"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "profileTextA",
+    "confidence": "unknown",
+    "evidence": "L296036"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "profileTextB",
+    "confidence": "unknown",
+    "evidence": "L296040"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "flagNot4",
+    "confidence": "unknown",
+    "evidence": "L296041-L296042"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "profileTextC",
+    "confidence": "unknown",
+    "evidence": "L296044"
+   },
+   {
+    "index": 5,
+    "type": "u8",
+    "name": "publicFlag",
+    "confidence": "inferred",
+    "evidence": "L296045; cf recv71 Private/Male/Female"
+   },
+   {
+    "index": 6,
+    "type": "string",
+    "name": "profileTextD",
+    "confidence": "unknown",
+    "evidence": "L296047"
+   },
+   {
+    "index": 7,
+    "type": "u16",
+    "name": "reserved0",
+    "confidence": "unknown",
+    "evidence": "L296048"
+   },
+   {
+    "index": 8,
+    "type": "string",
+    "name": "profileTextE",
+    "confidence": "unknown",
+    "evidence": "L296050"
+   },
+   {
+    "index": 9,
+    "type": "u8",
+    "name": "flagE",
+    "confidence": "unknown",
+    "evidence": "L296051-L296052"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "IsModifyInfo L295999; sub_5495CD L296028-L296053"
+  ],
+  "open_questions": [
+   "exact profile field names"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 66,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserInfoQueryById",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "userId",
+    "confidence": "inferred",
+    "evidence": "multiple send sites phase-1 index"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "queryMode",
+    "confidence": "unknown",
+    "evidence": "phase-1 index"
+   }
+  ],
+  "pairing": "recv66/69/71 by mode (unproved)",
+  "evidence_refs": [
+   "docs/04 send index"
+  ],
+  "open_questions": [
+   "mode mapping; family boundary with profile/chat"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 68,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AvatarInfoQueryById",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "userId",
+    "confidence": "inferred",
+    "evidence": "sub_53DEEA VA0x0053DEEA L286680-L286682; sub_54ABB7 L296911"
+   }
+  ],
+  "pairing": "recv221 (inferred)",
+  "evidence_refs": [
+   "sub_53DEEA L286676-L286688"
+  ],
+  "open_questions": [
+   "which recv answers 68 vs 290/293"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 71,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AvatarOrUserInfoQuery",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "queryArg",
+    "confidence": "unknown",
+    "evidence": "sub_4A63C9 VA0x004A63C9 L150364-L150366"
+   }
+  ],
+  "pairing": "recv71 (numeric coincidence only)",
+  "evidence_refs": [
+   "sub_4A63C9 L150364"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 73,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "character_list_report",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "character_count",
+    "confidence": "proved",
+    "evidence": "0x004BABFF L168525"
+   },
+   {
+    "index": 1,
+    "type": "u8[]",
+    "name": "character_grade_or_id_x_count",
+    "confidence": "inferred",
+    "evidence": "sub_4879BC per character"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": "['sub_54728B L294058-L294065']; evidence/semantics-08-variants.md",
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 82,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "StageSessionAck",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "stageOrSessionId",
+    "confidence": "unknown",
+    "evidence": "sub_536E2E L280916-L280920"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "sessionKey",
+    "confidence": "unknown",
+    "evidence": "L280920"
+   }
+  ],
+  "pairing": "recv99 (inferred)",
+  "evidence_refs": [
+   "shop/market recv99 handlers L280916, L330264"
+  ],
+  "open_questions": [
+   "field roles; not shop-item data"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 89,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "CurrencyOrCharacterValueQuery",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "argA",
+    "confidence": "unknown",
+    "evidence": "chat/prepare send sites"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "argB",
+    "confidence": "unknown",
+    "evidence": "chat/prepare send sites"
+   }
+  ],
+  "pairing": "recv89 (inferred)",
+  "evidence_refs": [
+   "phase-1 send index"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 94,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangeInviteByName",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "userIdOrRoomName",
+    "confidence": "inferred",
+    "evidence": "sub_55AAF0 L310790-L310792"
+   }
+  ],
+  "pairing": "recv73/114/126",
+  "evidence_refs": [
+   "sub_55AAF0 L310790"
+  ],
+  "open_questions": [
+   "exact target namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 95,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangePutItem",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterOrSlotA",
+    "confidence": "unknown",
+    "evidence": "CExchangeStage::sub_557C57 VA0x00557C57 L308213-L308258"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "slotB",
+    "confidence": "unknown",
+    "evidence": "L308240s"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "slotC",
+    "confidence": "unknown",
+    "evidence": "category3 gate L308233"
+   },
+   {
+    "index": 3,
+    "type": "u16",
+    "name": "quantityOrItemIndex",
+    "confidence": "unknown",
+    "evidence": "L308250s"
+   }
+  ],
+  "pairing": "recv115/128",
+  "evidence_refs": [
+   "sub_557C57 L308213-L308258"
+  ],
+  "open_questions": [
+   "field roles"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 100,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "exchange_action",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "action",
+    "confidence": "inferred",
+    "evidence": "sub_558142 VA0x00558142 L308483-L308499"
+   },
+   {
+    "index": 1,
+    "type": "conditional:stockOffer",
+    "name": "offerBlobIfAction3",
+    "confidence": "unknown",
+    "evidence": "helper sub_55CF70 L308495"
+   }
+  ],
+  "pairing": "recv126/127",
+  "evidence_refs": "['sub_558142 L308483-L308499']; evidence/semantics-08-variants.md",
+  "open_questions": [
+   "action enum; sub_55CF70 layout not fully traced"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 101,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangeText",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "textOrUserId",
+    "confidence": "unknown",
+    "evidence": "sub_55B5B0 VA0x0055B5B0 L311056-L311071"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "sub_55B5B0 L311056"
+  ],
+  "open_questions": [
+   "chat/password/id?"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 103,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "SetMainCharacter",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "CMyPageDialog::sub_54467A L291908-L291913"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "value",
+    "confidence": "unknown",
+    "evidence": "sub_5ED23E L291910"
+   }
+  ],
+  "pairing": "recv103",
+  "evidence_refs": [
+   "sub_54467A L291908-L291913"
+  ],
+  "open_questions": [
+   "second value"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 106,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AvatarRefreshRequest",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "recv220/221 (guessed)",
+  "evidence_refs": [
+   "sub_49DC34 VA0x0049DC34 L141641-L141652; no direct caller in C export"
+  ],
+  "open_questions": [
+   "caller may be vtable; semantics unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 261,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "EnterShopServerRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "recv261",
+  "evidence_refs": [
+   "CLobbyStage::sub_4C99DC L181773-L181780"
+  ],
+  "open_questions": [
+   "empty payload proved at site; name inferred"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 269,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "CurrencyBalanceQuery",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "balanceKindOrRefreshFlag",
+    "confidence": "unknown",
+    "evidence": "sub_536555 L280326 flag1; sub_589DB9 L353391 flag0"
+   }
+  ],
+  "pairing": "recv198",
+  "evidence_refs": [
+   "sub_536555 L280326-L280329; sub_53885C L282367 retry"
+  ],
+  "open_questions": [
+   "flag 0/1 = cash/Lucci or refresh mode?"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 270,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BuyItem",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "shopItemId",
+    "confidence": "proved",
+    "evidence": "sub_58B130 VA0x0058B130 L354772-L354781; ShopItem+8"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "existingInventoryOrTargetId",
+    "confidence": "inferred",
+    "evidence": "sub_58AF54 L354659-L354681"
+   },
+   {
+    "index": 2,
+    "type": "conditional:u32",
+    "name": "periodChangerTargetId_cat38",
+    "confidence": "inferred",
+    "evidence": "sub_58EAEF L358044-L358047"
+   },
+   {
+    "index": 3,
+    "type": "conditional:string",
+    "name": "userTitle_cat36",
+    "confidence": "inferred",
+    "evidence": "sub_58C84B L356149-L356176"
+   }
+  ],
+  "pairing": "recv199",
+  "evidence_refs": [
+   "sub_58EAEF VA0x0058EAEF L358013-L358061"
+  ],
+  "open_questions": [
+   "second u32 exact namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 271,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "DeleteInventoryItem",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "inventoryKeyOrShopItemId",
+    "confidence": "inferred",
+    "evidence": "sub_58013E VA0x0058013E L342802"
+   },
+   {
+    "index": 1,
+    "type": "conditional:string",
+    "name": "nexonPass_feature26",
+    "confidence": "inferred",
+    "evidence": "L342804-L342805"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "itemOrSlotId",
+    "confidence": "unknown",
+    "evidence": "L342806"
+   }
+  ],
+  "pairing": "recv202",
+  "evidence_refs": [
+   "SureToDelete; sub_58013E L342599-L342810"
+  ],
+  "open_questions": [
+   "two u32 namespaces"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 273,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "SubmitEquipChanges",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "subtype_0_1_2_4",
+    "confidence": "proved",
+    "evidence": "sites L280148,L280204,L285380,L291898"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "L280210s"
+   },
+   {
+    "index": 2,
+    "type": "u16",
+    "name": "dirtyCount_backpatched",
+    "confidence": "proved",
+    "evidence": "sub_5816F4 VA0x005816F4 L344006-L344065"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u8",
+    "name": "equipSlotOrCategory_rec+84",
+    "confidence": "inferred",
+    "evidence": "L344030s"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32",
+    "name": "shopItemId_rec+0",
+    "confidence": "proved",
+    "evidence": "L344030s"
+   },
+   {
+    "index": 5,
+    "type": "conditional:u8",
+    "name": "characterCount_subtype1or4",
+    "confidence": "unknown",
+    "evidence": "L280221/L291917"
+   },
+   {
+    "index": 6,
+    "type": "conditional:u8",
+    "name": "tailFlag_1or0",
+    "confidence": "unknown",
+    "evidence": "L280223/L291924"
+   }
+  ],
+  "pairing": "no direct ack; recv194/196/220 refresh",
+  "evidence_refs": [
+   "sub_5816F4 L344006-L344065"
+  ],
+  "open_questions": [
+   "subtype enum names; tail"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 274,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "SetDecoSlotText",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_594F84 VA0x00594F84 L363370-L363401"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "decoSlot0to7",
+    "confidence": "proved",
+    "evidence": "loop 8 slots L363380s"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "shopItemIdOr0Clear",
+    "confidence": "inferred",
+    "evidence": "L363395"
+   },
+   {
+    "index": 3,
+    "type": "string",
+    "name": "customText",
+    "confidence": "inferred",
+    "evidence": "L363397"
+   }
+  ],
+  "pairing": "recv196",
+  "evidence_refs": [
+   "sub_594F84 L363370-L363401; sub_541682 L289436"
+  ],
+  "open_questions": [
+   "id namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 275,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "SetShopTextItems",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "CShopTextDlg::sub_48ED44 VA0x0048ED44 L129792-L129878"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "changedCount",
+    "confidence": "proved",
+    "evidence": "24 entries scanned L129820s"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "inventoryOrShopItemId",
+    "confidence": "inferred",
+    "evidence": "L129852"
+   },
+   {
+    "index": 3,
+    "type": "repeat:string",
+    "name": "text_rec+108",
+    "confidence": "inferred",
+    "evidence": "local write L129852-L129859"
+   }
+  ],
+  "pairing": "recv196/194 refresh (inferred)",
+  "evidence_refs": [
+   "sub_48ED44 L129792-L129878"
+  ],
+  "open_questions": [
+   "id namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 276,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "RequestFxstockTable",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [],
+  "pairing": "recv193",
+  "evidence_refs": [
+   "sub_594353 VA0x00594353 L362613-L362617"
+  ],
+  "open_questions": [
+   "empty proved; pairing via recv193 parser"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 277,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ShopOrderUnknown",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_589D78 VA0x00589D78 L353369-L353381"
+  ],
+  "open_questions": [
+   "semantics unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 278,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "RequestStringtable",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [],
+  "pairing": "recv200",
+  "evidence_refs": [
+   "sub_59449A VA0x0059449A L362675-L362679"
+  ],
+  "open_questions": [
+   "empty proved"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 279,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "PresentItem",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "shopItemId",
+    "confidence": "proved",
+    "evidence": "sub_52C5A2 VA0x0052C5A2 L272282-L272486"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "recipientId",
+    "confidence": "inferred",
+    "evidence": "CShopPresentDlg L272400s"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "messageOrSenderText",
+    "confidence": "unknown",
+    "evidence": "L272440s"
+   },
+   {
+    "index": 3,
+    "type": "conditional:string",
+    "name": "passwordOrMd5_feature1or64",
+    "confidence": "inferred",
+    "evidence": "MD5 transform L272454-L272467"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "phase_0init_1confirm",
+    "confidence": "proved",
+    "evidence": "confirm echo sub_58EBFE L358513-L358557"
+   }
+  ],
+  "pairing": "recv199 code4 then success; recv238",
+  "evidence_refs": [
+   "sub_52C5A2 L272282-L272486"
+  ],
+  "open_questions": [
+   "second string role"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 280,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UseOrPresentCoupon",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "couponSerial",
+    "confidence": "proved",
+    "evidence": "sub_492B09 L132716-L132803 validation/uppercase"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "recipientIdOrEmpty",
+    "confidence": "inferred",
+    "evidence": "sub_492CD9 L132840 self; sub_492E5C L132918 present"
+   }
+  ],
+  "pairing": "recv204",
+  "evidence_refs": [
+   "NoEmptyItemSlotForCoupon; CantPresentSelf"
+  ],
+  "open_questions": [
+   "serial format segments"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 281,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "RequestPackagemap",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [],
+  "pairing": "recv210",
+  "evidence_refs": [
+   "sub_5943FB VA0x005943FB L362644-L362648"
+  ],
+  "open_questions": [
+   "empty proved"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 282,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UnknownEmpty282",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_4DD5D3 VA0x004DD5D3 L197329-L197338"
+  ],
+  "open_questions": [
+   "semantics/caller unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 283,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ResellItemToShop",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "shopItemId",
+    "confidence": "proved",
+    "evidence": "sub_58BFE0 VA0x0058BFE0 L355696-L355830"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "inventoryOrTargetId",
+    "confidence": "unknown",
+    "evidence": "caller L342560"
+   }
+  ],
+  "pairing": "recv212",
+  "evidence_refs": [
+   "SureToSellThis; price/2 L355737-L355758"
+  ],
+  "open_questions": [
+   "second u32 namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 285,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "LeaveShopOrStopState",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_536DB3 L280881-L280902; sub_5B76C2 L396313"
+  ],
+  "open_questions": [
+   "exact semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 286,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "DeleteDcItem",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "itemOrInventoryId",
+    "confidence": "unknown",
+    "evidence": "sub_5B621F VA0x005B621F L395295-L395297"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "DeleteDC string; sub_5B621F L395182-L395311"
+  ],
+  "open_questions": [
+   "DC meaning; id namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 288,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ReportShopItemDynamicFields",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_53809C VA0x0053809C L281970-L282032"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "count",
+    "confidence": "proved",
+    "evidence": "L281990s"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "shopItemId_+8",
+    "confidence": "proved",
+    "evidence": "L282000s"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u32",
+    "name": "shopItemField+236",
+    "confidence": "unknown",
+    "evidence": "L282005"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32",
+    "name": "shopItemFlags+296",
+    "confidence": "inferred",
+    "evidence": "bit tests elsewhere"
+   }
+  ],
+  "pairing": "send337 UpdateFxItem follows",
+  "evidence_refs": [
+   "sub_53809C L281970-L282032"
+  ],
+  "open_questions": [
+   "server trust/authority; +236 meaning"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 289,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ProfileQueryByName",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "userName",
+    "confidence": "inferred",
+    "evidence": "sub_549904 VA0x00549904 L296327-L296336"
+   }
+  ],
+  "pairing": "recv71/221 (inferred)",
+  "evidence_refs": [
+   "sub_549904 L296327-L296336"
+  ],
+  "open_questions": [
+   "which recv"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 290,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AvatarQueryVariantA",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "userId",
+    "confidence": "inferred",
+    "evidence": "sub_53DEEA L286676-L286679"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_53DEEA L286674-L286691"
+  ],
+  "open_questions": [
+   "difference vs 68/293"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 292,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ModifyProfileDecoText",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_5495CD L296056-L296059"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "text",
+    "confidence": "unknown",
+    "evidence": "sub_53E0C4 L296058"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "sub_5495CD L296054-L296061"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 293,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AvatarQueryVariantB",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "userId",
+    "confidence": "inferred",
+    "evidence": "sub_53DEEA L286685-L286687"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_53DEEA L286683-L286688"
+  ],
+  "open_questions": [
+   "difference vs 68/290"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 295,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "InventoryAvatarRefresh",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_5365B3 L280336-L280349 after buy success"
+   }
+  ],
+  "pairing": "recv194/220 (inferred)",
+  "evidence_refs": [
+   "sub_5365B3 L280336"
+  ],
+  "open_questions": [
+   "exact refresh scope"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 303,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "EventDecoActivateOrRefresh",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "conditional:u8",
+    "name": "characterOrEventArg",
+    "confidence": "unknown",
+    "evidence": "sub_55195E L302416-L302418; empty site sub_5382EA L282268"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "MyInfo/EventDeco L302394; sub_5382EA L282268-L282275"
+  ],
+  "open_questions": [
+   "two contexts may differ"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 307,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "GachaponRoll",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "couponOrShopItemId",
+    "confidence": "inferred",
+    "evidence": "CGachaponDlg::sub_5C3330 VA0x005C3330 L406810-L406813"
+   }
+  ],
+  "pairing": "recv257",
+  "evidence_refs": [
+   "GachaponCouponNotFound; ItemBagLimitOver"
+  ],
+  "open_questions": [
+   "id namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 308,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BasketGachaponInfoRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "recv258/259",
+  "evidence_refs": [
+   "sub_5C2A43 L406194; sub_5BF559 L403324"
+  ],
+  "open_questions": [
+   "which recv"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 309,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BuyItemWithNexonPass_cat35",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "nexonPassCredential",
+    "confidence": "inferred",
+    "evidence": "sub_58B871 VA0x0058B871 L355196-L355230"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "shopItemId",
+    "confidence": "proved",
+    "evidence": "L355220"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "existingInventoryOrTargetId",
+    "confidence": "inferred",
+    "evidence": "L355225"
+   }
+  ],
+  "pairing": "recv199",
+  "evidence_refs": [
+   "sub_58EAEF L358028-L358037"
+  ],
+  "open_questions": [
+   "credential handling server-side unknown"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 310,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "GiftDeliveredAckOrRefresh",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_58EBFE L359785-L359790 near GiveDelivered"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "sub_58EBFE L359785"
+  ],
+  "open_questions": [
+   "ack vs refresh"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 312,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BasketBreakEgg",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_5C1CBD VA0x005C1CBD L405411-L405504"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "basketRecordField+8",
+    "confidence": "unknown",
+    "evidence": "L405480s"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "basketRecordField+4",
+    "confidence": "unknown",
+    "evidence": "L405480s"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "basketRecordField+0",
+    "confidence": "unknown",
+    "evidence": "L405480s"
+   },
+   {
+    "index": 4,
+    "type": "u32",
+    "name": "remainingCount_5minusType5",
+    "confidence": "inferred",
+    "evidence": "computed L405490s"
+   }
+  ],
+  "pairing": "recv258/259",
+  "evidence_refs": [
+   "BasketDlgNoHaveHammer/Basket strings"
+  ],
+  "open_questions": [
+   "basket record fields; client-reported remaining count trust"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 313,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BasketOpenRequest",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "recv258/259",
+  "evidence_refs": [
+   "CBasketDlg::sub_5C0C05 L404755-L404760"
+  ],
+  "open_questions": [
+   "empty proved at site"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 314,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BasketCharacterRefreshOrThrowAway",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_5C0C05 L404758-L404760"
+   }
+  ],
+  "pairing": "recv258/259",
+  "evidence_refs": [
+   "Shop/S_DlgBasketThrowAway UI"
+  ],
+  "open_questions": [
+   "exact semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 315,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BasketCompleteClaim",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "basketRecordId",
+    "confidence": "unknown",
+    "evidence": "sub_5BF4F8 L403307-L403320"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "L403315"
+   }
+  ],
+  "pairing": "recv258/259",
+  "evidence_refs": [
+   "sub_5BF4F8 L403307"
+  ],
+  "open_questions": [
+   "record id namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 316,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ShopServerConnectVariant",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "connectArg",
+    "confidence": "unknown",
+    "evidence": "sub_529AFB VA0x00529AFB L269452-L269455"
+   }
+  ],
+  "pairing": "recv261 (inferred)",
+  "evidence_refs": [
+   "sub_529AFB L269441-L269483"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 317,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ShopConnectionArg",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "arg",
+    "confidence": "unknown",
+    "evidence": "sub_529A40 VA0x00529A40 L269361-L269364"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_529A40 L269356-L269367"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 318,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ShopConnectConfirmEmpty",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [],
+  "pairing": "recv261 (inferred)",
+  "evidence_refs": [
+   "sub_529D8E L269647-L269654 when state2"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 321,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "EnterUserMarketOrList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "mode",
+    "confidence": "unknown",
+    "evidence": "CUserMarketStage::sub_5723F6 L330110-L330124"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "L330120"
+   }
+  ],
+  "pairing": "recv261/270/271/272",
+  "evidence_refs": [
+   "sub_5723F6 L330110"
+  ],
+  "open_questions": [
+   "mode enum"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 324,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketRefreshOwn",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_5722B3 L330053-L330067 dirty flag"
+   }
+  ],
+  "pairing": "recv272 (inferred)",
+  "evidence_refs": [
+   "sub_5722B3 L330053"
+  ],
+  "open_questions": [
+   "scope"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 325,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketListPage",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "categoryOrFilterA",
+    "confidence": "unknown",
+    "evidence": "sub_570B4D VA0x00570B4D L328975-L329040"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "categoryOrFilterB",
+    "confidence": "unknown",
+    "evidence": "L329010"
+   },
+   {
+    "index": 2,
+    "type": "u16",
+    "name": "pageOrSortKey",
+    "confidence": "unknown",
+    "evidence": "obj+22840 L329020"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "characterOrFilter",
+    "confidence": "unknown",
+    "evidence": "obj+22844 L329025"
+   }
+  ],
+  "pairing": "recv272",
+  "evidence_refs": [
+   "sub_570B4D L328975-L329040"
+  ],
+  "open_questions": [
+   "filter/page semantics"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 326,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketRegisterItem",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "shopItemOrInventoryId",
+    "confidence": "unknown",
+    "evidence": "sub_5753E3 VA0x005753E3 L332463-L332551"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "priceOrTicketId",
+    "confidence": "unknown",
+    "evidence": "UMConfirmUseMarketTicket"
+   }
+  ],
+  "pairing": "recv273",
+  "evidence_refs": [
+   "sub_5753E3 L332463-L332551"
+  ],
+  "open_questions": [
+   "field order/roles need UI trace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 327,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketStopSelling",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "marketListingId",
+    "confidence": "inferred",
+    "evidence": "sub_56EE29 VA0x0056EE29 L327391-L327451 UMConfirmStopSelling"
+   }
+  ],
+  "pairing": "recv274",
+  "evidence_refs": [
+   "sub_56EE29 L327391"
+  ],
+  "open_questions": [
+   "id namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 328,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketSearchText",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "searchText",
+    "confidence": "proved",
+    "evidence": "sub_56EF5B VA0x0056EF5B L327463-L327480"
+   },
+   {
+    "index": 1,
+    "type": "u16",
+    "name": "pageOrSortKey",
+    "confidence": "unknown",
+    "evidence": "L327475"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "characterOrFilter",
+    "confidence": "unknown",
+    "evidence": "L327478"
+   }
+  ],
+  "pairing": "recv275",
+  "evidence_refs": [
+   "sub_56EF5B L327463"
+  ],
+  "open_questions": [
+   "page/filter"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 329,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketChangeLucci",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_573F64 VA0x00573F64 L331550-L331592 CChangeLucciDlg"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "amount",
+    "confidence": "inferred",
+    "evidence": "L331580; UI balance compare"
+   }
+  ],
+  "pairing": "recv276",
+  "evidence_refs": [
+   "sub_573F64 L331550"
+  ],
+  "open_questions": [
+   "direction deposit/withdraw encoded where?"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 330,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketBuyListing",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "marketListingId",
+    "confidence": "inferred",
+    "evidence": "sub_577C7E VA0x00577C7E L334482-L334502 UMErrNotEnoughLucci"
+   }
+  ],
+  "pairing": "recv277",
+  "evidence_refs": [
+   "sub_577C7E L334482"
+  ],
+  "open_questions": [
+   "id namespace"
+  ]
+ },
+ {
+  "direction": "send",
+  "opcode": 337,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AdminChatCommand_UpdateFxItemSite",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "command_/sc",
+    "confidence": "proved",
+    "evidence": "sub_53809C after send288"
+   },
+   {
+    "index": 1,
+    "type": "string",
+    "name": "arg_UpdateFxItem",
+    "confidence": "proved",
+    "evidence": "sub_53809C L282030s"
+   }
+  ],
+  "pairing": "none; adjacent admin",
+  "evidence_refs": [
+   "sub_53809C L281970-L282032"
+  ],
+  "open_questions": [
+   "generic opcode also chat/kick; not core shop"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 14,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "SessionInitCurrencyAndTableVersions",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_4BB82A via CStage::sub_4BDBF5 VA0x004BDBF5 L170958"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "currencyFlag",
+    "confidence": "unknown",
+    "evidence": "setter sub_5ED2DC"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "currencyValue",
+    "confidence": "unknown",
+    "evidence": "setter sub_5ED2F2"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "lucciBalance",
+    "confidence": "inferred",
+    "evidence": "setter sub_5ED522 clamp>=0 L444985"
+   },
+   {
+    "index": 4,
+    "type": "u32",
+    "name": "fxstockVersion",
+    "confidence": "proved",
+    "evidence": "sub_594353 call"
+   },
+   {
+    "index": 5,
+    "type": "u32",
+    "name": "stringtableVersion",
+    "confidence": "proved",
+    "evidence": "sub_59449A call"
+   },
+   {
+    "index": 6,
+    "type": "u32",
+    "name": "packagemapVersion",
+    "confidence": "proved",
+    "evidence": "sub_5943FB call"
+   },
+   {
+    "index": 7,
+    "type": "string",
+    "name": "globalString_971D10",
+    "confidence": "unknown",
+    "evidence": "stored dword_971D10"
+   },
+   {
+    "index": 8,
+    "type": "conditional:u8",
+    "name": "hasExtra_feature23",
+    "confidence": "inferred",
+    "evidence": "sub_5B988A/sub_5B994E"
+   },
+   {
+    "index": 9,
+    "type": "tail:u32+repeat(u8,u32,string)",
+    "name": "titleDecoList",
+    "confidence": "inferred",
+    "evidence": "sub_5935DC VA0x005935DC L361918-L361956"
+   }
+  ],
+  "pairing": "triggers send276/278/281 on version mismatch",
+  "evidence_refs": [
+   "CStage::sub_4BDBF5 L170958; sub_546C6B L293720-L293740 same tail order"
+  ],
+  "open_questions": [
+   "wire order fx/string/package verified in 224 handler; currency fields"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 63,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "user_item_list_63",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "count",
+    "confidence": "proved",
+    "evidence": "docs/families/09"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "user_item_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 8"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u8",
+    "name": "category",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 20"
+   },
+   {
+    "index": 3,
+    "type": "repeat:string",
+    "name": "internal_item_path",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 32"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32 protected",
+    "name": "character_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 56"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u32 protected",
+    "name": "deco_code_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 68"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u32 protected",
+    "name": "deco_code_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 80"
+   },
+   {
+    "index": 7,
+    "type": "repeat:string",
+    "name": "name_string",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 92"
+   },
+   {
+    "index": 8,
+    "type": "repeat:u32",
+    "name": "unknown_u32_116",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 116"
+   },
+   {
+    "index": 9,
+    "type": "repeat:u8 plain",
+    "name": "unknown_u8_128",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 128"
+   },
+   {
+    "index": 10,
+    "type": "repeat:u8 conditional feature28",
+    "name": "feature28_u8",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 156"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_4B9654 L167127; sub_598BEC L366792-L366827"
+  ],
+  "open_questions": [
+   "record layout/semantics"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 71,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AvatarUserInfoResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "successOrHasUser",
+    "confidence": "proved",
+    "evidence": "sub_5403BB VA0x005403BB L288422-L288513"
+   },
+   {
+    "index": 1,
+    "type": "conditional:string",
+    "name": "userId",
+    "confidence": "inferred",
+    "evidence": "L288450s"
+   },
+   {
+    "index": 2,
+    "type": "conditional:u8",
+    "name": "characterIndexOrType",
+    "confidence": "unknown",
+    "evidence": "L288460"
+   },
+   {
+    "index": 3,
+    "type": "conditional:u32",
+    "name": "discardedOrId",
+    "confidence": "unknown",
+    "evidence": "L288465"
+   },
+   {
+    "index": 4,
+    "type": "conditional:string",
+    "name": "profileA",
+    "confidence": "unknown",
+    "evidence": "L288470"
+   },
+   {
+    "index": 5,
+    "type": "conditional:u16",
+    "name": "value",
+    "confidence": "unknown",
+    "evidence": "L288480"
+   },
+   {
+    "index": 6,
+    "type": "conditional:string",
+    "name": "profileB",
+    "confidence": "unknown",
+    "evidence": "L288490"
+   }
+  ],
+  "pairing": "send68/71/289 (inferred)",
+  "evidence_refs": [
+   "NotRegisteredId; sub_54D47F L298790-L298879"
+  ],
+  "open_questions": [
+   "field names"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 73,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "exchange_ask_result",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "resultOrState",
+    "confidence": "unknown",
+    "evidence": "exchange adjacent; phase-1 index"
+   }
+  ],
+  "pairing": "send94/21",
+  "evidence_refs": "['docs/04 recv73']; evidence/semantics-08-variants.md",
+  "open_questions": [
+   "layout not re-traced; boundary chat/lobby"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 89,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "CharacterCurrencyValueUpdate",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_4B992F L167321-L167330"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "value_div24Stored",
+    "confidence": "unknown",
+    "evidence": "setter sub_5ED327 L444855-L444861 stores a3 and a3/24"
+   }
+  ],
+  "pairing": "send89 (inferred)",
+  "evidence_refs": [
+   "sub_4B992F L167321; sub_5ED327 L444855"
+  ],
+  "open_questions": [
+   "value meaning (hours? WP?)"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 99,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ShopMarketStageTransition",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "stageOrSessionId",
+    "confidence": "unknown",
+    "evidence": "sub_536E2E L280916"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "sessionKey",
+    "confidence": "unknown",
+    "evidence": "echoed send82"
+   }
+  ],
+  "pairing": "send82",
+  "evidence_refs": [
+   "sub_536E2E L280916-L280920; sub_57271B L330264"
+  ],
+  "open_questions": [
+   "not shop semantics proper"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 103,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "MainCharacterResult_ShopContext",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "discarded",
+    "confidence": "proved",
+    "evidence": "sub_53660B L280352-L280376"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "characterId",
+    "confidence": "inferred",
+    "evidence": "compared to character list L280365"
+   }
+  ],
+  "pairing": "send103",
+  "evidence_refs": [
+   "sub_53660B L280352"
+  ],
+  "open_questions": [
+   "other stages read extra u8 ban/leave; context-dependent"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 104,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangePeerAvatarCode",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "slotOrUser",
+    "confidence": "unknown",
+    "evidence": "sub_5587CA VA0x005587CA L308790-L308850"
+   },
+   {
+    "index": 1,
+    "type": "bytes[3]",
+    "name": "avatarDecoCode",
+    "confidence": "unknown",
+    "evidence": "L308810s"
+   }
+  ],
+  "pairing": "send95 (inferred)",
+  "evidence_refs": [
+   "CExchangeStage::sub_55C714 VA0x0055C714 L311996"
+  ],
+  "open_questions": [
+   "bytes meaning"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 105,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangeState105",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "state",
+    "confidence": "unknown",
+    "evidence": "delegate sub_4B858E via sub_55C714 L311996"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_55C714 L311996-L312118"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 106,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangeSlotState",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "argA",
+    "confidence": "unknown",
+    "evidence": "sub_557D5E L308263-L308297"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "argB",
+    "confidence": "unknown",
+    "evidence": "L308280"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_557D5E L308263"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 114,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangePeerUserId",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "userId",
+    "confidence": "inferred",
+    "evidence": "sub_559947 L309620-L309646 len<=0x16 UI"
+   }
+  ],
+  "pairing": "send94",
+  "evidence_refs": [
+   "sub_559947 L309620"
+  ],
+  "open_questions": [
+   "exact role"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 115,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangeSlotItemState",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "a",
+    "confidence": "unknown",
+    "evidence": "sub_557A68 L308114-L308127"
+   },
+   {
+    "index": 1,
+    "type": "u8",
+    "name": "b",
+    "confidence": "unknown",
+    "evidence": "L308120"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "c",
+    "confidence": "unknown",
+    "evidence": "L308122"
+   },
+   {
+    "index": 3,
+    "type": "u8",
+    "name": "d",
+    "confidence": "unknown",
+    "evidence": "L308124"
+   },
+   {
+    "index": 4,
+    "type": "u16",
+    "name": "quantityOrIndex",
+    "confidence": "unknown",
+    "evidence": "L308126"
+   }
+  ],
+  "pairing": "send95",
+  "evidence_refs": [
+   "sub_557A68 L308114"
+  ],
+  "open_questions": [
+   "field roles"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 122,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "CharacterTitleDecoUpdate122",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "argA",
+    "confidence": "unknown",
+    "evidence": "sub_4BB3AE L168945-L168960"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "argB",
+    "confidence": "unknown",
+    "evidence": "L168952"
+   },
+   {
+    "index": 2,
+    "type": "string",
+    "name": "text",
+    "confidence": "unknown",
+    "evidence": "vtable+188 L168958"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_4BB3AE L168945"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 123,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "PerCharacterCurrencyFlagList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "count",
+    "confidence": "proved",
+    "evidence": "sub_4B956B VA0x004B956B L167063-L167084"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "L167080"
+   },
+   {
+    "index": 2,
+    "type": "repeat:i8",
+    "name": "flagValue",
+    "confidence": "inferred",
+    "evidence": "setter sub_5ED2DC L167082"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "sub_4B956B L167063-L167084"
+  ],
+  "open_questions": [
+   "flag meaning"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 126,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "exchange_state_with_prefix",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "prefixState",
+    "confidence": "inferred",
+    "evidence": "sub_55C14B L311708-L311715"
+   },
+   {
+    "index": 1,
+    "type": "conditional:u8",
+    "name": "resultOrState",
+    "confidence": "inferred",
+    "evidence": "shared sub_559DCC VA0x00559DCC L309884-L310463"
+   },
+   {
+    "index": 2,
+    "type": "conditional:string",
+    "name": "userId",
+    "confidence": "unknown",
+    "evidence": "sub_559DCC branches"
+   },
+   {
+    "index": 3,
+    "type": "conditional:stock",
+    "name": "stockContainer",
+    "confidence": "inferred",
+    "evidence": "sub_55D805 L313039-L313065"
+   },
+   {
+    "index": 4,
+    "type": "conditional:string+u32+u32",
+    "name": "lucciTaxLimitError",
+    "confidence": "unknown",
+    "evidence": "sub_559DCC branches"
+   }
+  ],
+  "pairing": "send100",
+  "evidence_refs": "['sub_55C14B L311708; sub_559DCC L309884']; evidence/semantics-08-variants.md",
+  "open_questions": [
+   "exact conditional layout by state"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 127,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "exchange_state",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "resultOrState",
+    "confidence": "inferred",
+    "evidence": "sub_559DCC L309884-L310463"
+   },
+   {
+    "index": 1,
+    "type": "conditional:string",
+    "name": "userId",
+    "confidence": "unknown",
+    "evidence": "branches"
+   },
+   {
+    "index": 2,
+    "type": "conditional:stock",
+    "name": "stockContainer",
+    "confidence": "inferred",
+    "evidence": "sub_55D805"
+   },
+   {
+    "index": 3,
+    "type": "conditional:string+u32+u32",
+    "name": "lucciTaxLimitError",
+    "confidence": "unknown",
+    "evidence": "branches"
+   }
+  ],
+  "pairing": "send100",
+  "evidence_refs": "['sub_559DCC L309884-L310463']; evidence/semantics-08-variants.md",
+  "open_questions": [
+   "exact conditional layout"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 128,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangePeerStock",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "userSlot",
+    "confidence": "inferred",
+    "evidence": "sub_5578FF L307996-L308002"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "stockTotal",
+    "confidence": "inferred",
+    "evidence": "sub_55D805 L313039"
+   },
+   {
+    "index": 2,
+    "type": "u8",
+    "name": "recordCount",
+    "confidence": "proved",
+    "evidence": "L313050"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u32",
+    "name": "amountOrId",
+    "confidence": "unknown",
+    "evidence": "L313055"
+   },
+   {
+    "index": 4,
+    "type": "repeat:bytes[16]",
+    "name": "systemtimeDate",
+    "confidence": "inferred",
+    "evidence": "CStockInfo ctor L411180"
+   }
+  ],
+  "pairing": "send95/100",
+  "evidence_refs": [
+   "sub_5578FF L307996; sub_55D805 L313039-L313065"
+  ],
+  "open_questions": [
+   "record fields"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 129,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangeSignal129",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_55C714 branch L312029"
+  ],
+  "open_questions": [
+   "empty in extraction; semantics unknown"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 130,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ExchangeIdentityCheckResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "success",
+    "confidence": "inferred",
+    "evidence": "sub_55B611 L311074-L311108; 0=SSNMismatched"
+   }
+  ],
+  "pairing": "send100 (inferred)",
+  "evidence_refs": [
+   "sub_55B611 L311074"
+  ],
+  "open_questions": [
+   "exact flow"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 186,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "CurrencyPairUpdate",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "valueA",
+    "confidence": "unknown",
+    "evidence": "sub_4B93FD L166972-L166981 setter sub_5ED36F"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "valueB",
+    "confidence": "unknown",
+    "evidence": "L166978"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "sub_4B93FD L166972; sub_5ED36F L444871"
+  ],
+  "open_questions": [
+   "Lucci/cash/balance/cap?"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 188,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "InventoryExpiryUpdate",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterCount",
+    "confidence": "proved",
+    "evidence": "sub_5953FE VA0x005953FE L363606-L363646"
+   },
+   {
+    "index": 1,
+    "type": "perChar:u32",
+    "name": "recordCount",
+    "confidence": "proved",
+    "evidence": "L363620"
+   },
+   {
+    "index": 2,
+    "type": "repeat:inventoryRecord",
+    "name": "fullRecord_dateOnlyCopied",
+    "confidence": "proved",
+    "evidence": "sub_594ECF; copy +148..163 L363632-L363639"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "sub_4B9DAB L167569; sub_5953FE L363606"
+  ],
+  "open_questions": [
+   "why full records for date only"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 193,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "FxstockTablePayload",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "record_count",
+    "confidence": "proved",
+    "evidence": "SmartStream count; docs/families/09"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "shop_item_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 8"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u8",
+    "name": "category",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 20"
+   },
+   {
+    "index": 3,
+    "type": "repeat:string",
+    "name": "display_name",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 32"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u16",
+    "name": "description_stringtable_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 80"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u16",
+    "name": "unknown_u16_92",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 92"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u32",
+    "name": "user_item_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 104"
+   },
+   {
+    "index": 7,
+    "type": "repeat:u32",
+    "name": "piece_count_or_amount",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 116"
+   },
+   {
+    "index": 8,
+    "type": "repeat:string",
+    "name": "internal_item_path",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 128"
+   },
+   {
+    "index": 9,
+    "type": "repeat:u32",
+    "name": "sale_price",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 152"
+   },
+   {
+    "index": 10,
+    "type": "repeat:u32",
+    "name": "list_price",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 164"
+   },
+   {
+    "index": 11,
+    "type": "repeat:u16",
+    "name": "level_or_grade_limit_value",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 176"
+   },
+   {
+    "index": 12,
+    "type": "repeat:u8",
+    "name": "limit_direction",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 188"
+   },
+   {
+    "index": 13,
+    "type": "repeat:u16",
+    "name": "unknown_u16_200",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 200"
+   },
+   {
+    "index": 14,
+    "type": "repeat:u16",
+    "name": "period_days",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 212"
+   },
+   {
+    "index": 15,
+    "type": "repeat:u16",
+    "name": "unknown_u16_224",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 224"
+   },
+   {
+    "index": 16,
+    "type": "repeat:i32",
+    "name": "display_z_order",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 236"
+   },
+   {
+    "index": 17,
+    "type": "repeat:u8",
+    "name": "sale_type_or_free_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 248"
+   },
+   {
+    "index": 18,
+    "type": "repeat:u8",
+    "name": "currency_type",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 260"
+   },
+   {
+    "index": 19,
+    "type": "repeat:u32 wire truncated to u8 setter",
+    "name": "purchasable_flag",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 272"
+   },
+   {
+    "index": 20,
+    "type": "repeat:u16",
+    "name": "unknown_u16_284",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 284"
+   },
+   {
+    "index": 21,
+    "type": "repeat:u32 bitfield",
+    "name": "flags",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 296"
+   }
+  ],
+  "pairing": "send276",
+  "evidence_refs": [
+   "dispatch CStage::sub_4BDBF5 L171105; fxstock.ini cache L362442"
+  ],
+  "open_questions": [
+   "ShopItem numeric columns"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 194,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "FullInventoryList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterCount",
+    "confidence": "proved",
+    "evidence": "sub_595272 VA0x00595272 L363527-L363604"
+   },
+   {
+    "index": 1,
+    "type": "perChar:u32",
+    "name": "recordCount_signedCheck",
+    "confidence": "proved",
+    "evidence": "L363545"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "user_item_id",
+    "confidence": "proved",
+    "evidence": "lookup sub_597E6F L363567; docs/families/09"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u8",
+    "name": "equipSlotOrCategory_+84",
+    "confidence": "inferred",
+    "evidence": "sub_594ECF L363342-L363368"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32",
+    "name": "quantity",
+    "confidence": "inferred",
+    "evidence": "L363350; docs/families/09"
+   },
+   {
+    "index": 5,
+    "type": "repeat:string",
+    "name": "customText_+108",
+    "confidence": "inferred",
+    "evidence": "L363353"
+   },
+   {
+    "index": 6,
+    "type": "repeat:bytes[8]",
+    "name": "oleDateExpiry_+144",
+    "confidence": "proved",
+    "evidence": "VariantTimeToSystemTime L363361-L363363"
+   },
+   {
+    "index": 7,
+    "type": "repeat:u32",
+    "name": "remaining_period_hours",
+    "confidence": "proved",
+    "evidence": "L363365; docs/families/09"
+   },
+   {
+    "index": 8,
+    "type": "repeat:u8",
+    "name": "state_flag",
+    "confidence": "proved",
+    "evidence": "L363367; docs/families/09"
+   }
+  ],
+  "pairing": "send273/295 refresh (inferred)",
+  "evidence_refs": [
+   "sub_595272 L363527; sub_594ECF L363342"
+  ],
+  "open_questions": [
+   "+96/+176/+200"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 196,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "EquippedDecoTextList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterCount",
+    "confidence": "proved",
+    "evidence": "sub_597040 VA0x00597040 L365137-L365189"
+   },
+   {
+    "index": 1,
+    "type": "perChar8:u32",
+    "name": "shopItemId",
+    "confidence": "proved",
+    "evidence": "8 slots L365155"
+   },
+   {
+    "index": 2,
+    "type": "perChar8:string",
+    "name": "customText",
+    "confidence": "inferred",
+    "evidence": "L365160"
+   }
+  ],
+  "pairing": "send274/275",
+  "evidence_refs": [
+   "sub_4B9649 L167121; sub_597040 L365137"
+  ],
+  "open_questions": [
+   "zero/unknown id clears slot"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 198,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "CurrencyBalanceResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "balanceOrValue",
+    "confidence": "inferred",
+    "evidence": "sub_53885C VA0x0053885C L282334-L282376 setter sub_5ED358"
+   },
+   {
+    "index": 1,
+    "type": "conditional:u8",
+    "name": "hasText_feature4",
+    "confidence": "inferred",
+    "evidence": "L282350"
+   },
+   {
+    "index": 2,
+    "type": "conditional:string",
+    "name": "text_feature4",
+    "confidence": "unknown",
+    "evidence": "L282355"
+   },
+   {
+    "index": 3,
+    "type": "conditional:u8",
+    "name": "status_elseRetryIf0",
+    "confidence": "inferred",
+    "evidence": "resend269 L282367-L282373"
+   }
+  ],
+  "pairing": "send269",
+  "evidence_refs": [
+   "CShopStageNew::sub_53C550 VA0x0053C550 L285310; sub_546BE3 L293680 MyPage variant"
+  ],
+  "open_questions": [
+   "which currency; feature4 tail"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 199,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BuyPresentResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "resultCode",
+    "confidence": "proved",
+    "evidence": "sub_58EBFE VA0x0058EBFE L358066-L359848"
+   },
+   {
+    "index": 1,
+    "type": "conditional:bytes[8]",
+    "name": "oleDateExpiry_success0_2_22",
+    "confidence": "proved",
+    "evidence": "L359061 VariantTimeToSystemTime"
+   },
+   {
+    "index": 2,
+    "type": "conditional:u32",
+    "name": "limit_code11_6",
+    "confidence": "inferred",
+    "evidence": "CantBuyExceed2/CantPresentExceed"
+   },
+   {
+    "index": 3,
+    "type": "conditional:u32+string+string",
+    "name": "presentConfirm_code4",
+    "confidence": "proved",
+    "evidence": "echo send279 flag1 L358513"
+   },
+   {
+    "index": 4,
+    "type": "conditional:string",
+    "name": "password_code4_feature1",
+    "confidence": "inferred",
+    "evidence": "L358540"
+   },
+   {
+    "index": 5,
+    "type": "conditional:u32",
+    "name": "shopItemId_code16_19",
+    "confidence": "inferred",
+    "evidence": "CannotPresentFor L358700s"
+   }
+  ],
+  "pairing": "send270/279/309",
+  "evidence_refs": [
+   "sub_5382EA L282059 resets cursor; sub_5493D8 L295871 MyPage; sub_5BEE4D L402833 basket"
+  ],
+  "open_questions": [
+   "codes enumerated in doc; server rules unknown"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 200,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "StringtablePayload",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "smartstream",
+    "name": "stringtable_u16count+u32id+string",
+    "confidence": "proved",
+    "evidence": "sub_4B95F7 VA0x004B95F7 L167101-L167112; sub_594136 L362483-L362541"
+   }
+  ],
+  "pairing": "send278",
+  "evidence_refs": [
+   "dispatch L171005; stringtable.ini L362530"
+  ],
+  "open_questions": [
+   "string id namespace"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 201,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "NexonPassExternalUrlResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "resultOrFlag",
+    "confidence": "unknown",
+    "evidence": "sub_58C8EA VA0x0058C8EA L356209"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "discardedA",
+    "confidence": "proved",
+    "evidence": "read+discard L356210"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "discardedB",
+    "confidence": "proved",
+    "evidence": "read+discard L356211"
+   }
+  ],
+  "pairing": "send309 (inferred)",
+  "evidence_refs": [
+   "URL %s?NXID=%s&CHID=CABB L356227; ShellExecute open L356236"
+  ],
+  "open_questions": [
+   "fields discarded; URL built from local data"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 202,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "DeleteItemResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "resultCode",
+    "confidence": "inferred",
+    "evidence": "sub_547038 VA0x00547038 L293933; SSN/NexonPass strings"
+   },
+   {
+    "index": 1,
+    "type": "conditional:u32",
+    "name": "deletedId_success",
+    "confidence": "inferred",
+    "evidence": "L293997 sub_583E41"
+   },
+   {
+    "index": 2,
+    "type": "conditional:u32",
+    "name": "discarded",
+    "confidence": "proved",
+    "evidence": "L293998"
+   }
+  ],
+  "pairing": "send271",
+  "evidence_refs": [
+   "ErrorWhileDeletingItems; sub_547038 L293912"
+  ],
+  "open_questions": [
+   "code mapping"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 203,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "GiftEventRewardNotices",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "groupCount",
+    "confidence": "inferred",
+    "evidence": "sub_5954D2 VA0x005954D2 L363648-L364823"
+   },
+   {
+    "index": 1,
+    "type": "perGroup:u8",
+    "name": "recordCount",
+    "confidence": "unknown",
+    "evidence": "complex loop L363700s"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u8",
+    "name": "giftType_200_201_203_204",
+    "confidence": "inferred",
+    "evidence": "L363800s"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u32",
+    "name": "shopItemId",
+    "confidence": "proved",
+    "evidence": "category100 Lucci/101 Exp/17 WP/9 premium"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32",
+    "name": "amountOrRelatedId",
+    "confidence": "unknown",
+    "evidence": "L363850"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u8",
+    "name": "flag",
+    "confidence": "unknown",
+    "evidence": "L363860"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u16",
+    "name": "value",
+    "confidence": "unknown",
+    "evidence": "L363865"
+   },
+   {
+    "index": 7,
+    "type": "repeat:string",
+    "name": "senderOrTextA",
+    "confidence": "unknown",
+    "evidence": "L363870"
+   },
+   {
+    "index": 8,
+    "type": "repeat:string",
+    "name": "senderOrTextB",
+    "confidence": "unknown",
+    "evidence": "L363875"
+   }
+  ],
+  "pairing": "send310 ack (inferred)",
+  "evidence_refs": [
+   "GivePresentTo/ReceiveGift/ReceivePremium strings"
+  ],
+  "open_questions": [
+   "group/record loop exact; field roles"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 204,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "CouponResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "resultCode",
+    "confidence": "proved",
+    "evidence": "sub_53A6F1 VA0x0053A6F1 L283810-L284520"
+   },
+   {
+    "index": 1,
+    "type": "conditional:u32",
+    "name": "prizeCount_successFeature8Code1",
+    "confidence": "inferred",
+    "evidence": "L284000s"
+   },
+   {
+    "index": 2,
+    "type": "conditional:bytes[8]",
+    "name": "oleDateExpiry",
+    "confidence": "proved",
+    "evidence": "VariantTimeToSystemTime"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u32",
+    "name": "prizeShopItemId",
+    "confidence": "proved",
+    "evidence": "UI prize name"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32",
+    "name": "amountOrRelated",
+    "confidence": "unknown",
+    "evidence": "UI quantity/each"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u32",
+    "name": "validDaysOrAmount",
+    "confidence": "inferred",
+    "evidence": "UI valid days"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u32",
+    "name": "unknown",
+    "confidence": "unknown",
+    "evidence": "L284100s"
+   },
+   {
+    "index": 7,
+    "type": "conditional:u16",
+    "name": "limit_CantPresentExceed",
+    "confidence": "inferred",
+    "evidence": "L284373"
+   }
+  ],
+  "pairing": "send280",
+  "evidence_refs": [
+   "UsedCoupon/ExpiredCoupon/WrongCouponNo etc strings"
+  ],
+  "open_questions": [
+   "exact error code mapping incomplete"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 210,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "PackagemapPayload",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "smartstream",
+    "name": "packagemap_u16count+4xu32",
+    "confidence": "proved",
+    "evidence": "sub_4B966A VA0x004B966A L167139-L167150; sub_59426D L362543-L362586"
+   }
+  ],
+  "pairing": "send281",
+  "evidence_refs": [
+   "dispatch L171020; packagemap.ini L362578; sub_5886A9 L351285"
+  ],
+  "open_questions": [
+   "3 trailing u32 roles"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 211,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "StockLucciContainerUpdate",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "stock",
+    "name": "containerA",
+    "confidence": "inferred",
+    "evidence": "sub_4B987B L167276; sub_55D805 L313039"
+   },
+   {
+    "index": 1,
+    "type": "stock",
+    "name": "containerB",
+    "confidence": "inferred",
+    "evidence": "delta computed L167290s"
+   },
+   {
+    "index": 2,
+    "type": "stock:u32",
+    "name": "totalOrBalance",
+    "confidence": "inferred",
+    "evidence": "signed compare/subtract"
+   },
+   {
+    "index": 3,
+    "type": "stock:u8",
+    "name": "recordCount",
+    "confidence": "proved",
+    "evidence": "sub_55D805"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32",
+    "name": "amountOrId",
+    "confidence": "unknown",
+    "evidence": "L313055"
+   },
+   {
+    "index": 5,
+    "type": "repeat:bytes[16]",
+    "name": "systemtimeDate",
+    "confidence": "inferred",
+    "evidence": "CStockInfo L411180"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "sub_4B987B L167276-L167307"
+  ],
+  "open_questions": [
+   "container A/B roles"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 212,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ResellItemResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "resultCode_0success_1fail_2close",
+    "confidence": "proved",
+    "evidence": "sub_546D3F VA0x00546D3F L293781-L293900"
+   },
+   {
+    "index": 1,
+    "type": "conditional:string",
+    "name": "itemName_success",
+    "confidence": "inferred",
+    "evidence": "L293845"
+   },
+   {
+    "index": 2,
+    "type": "conditional:u32",
+    "name": "deletedId",
+    "confidence": "inferred",
+    "evidence": "L293846 sub_583E41"
+   },
+   {
+    "index": 3,
+    "type": "conditional:u32",
+    "name": "discarded",
+    "confidence": "proved",
+    "evidence": "L293847"
+   },
+   {
+    "index": 4,
+    "type": "conditional:u32",
+    "name": "lucciAmountAdded",
+    "confidence": "proved",
+    "evidence": "L293848; balance+= L293855-L293856"
+   }
+  ],
+  "pairing": "send283",
+  "evidence_refs": [
+   "ResellItemSuccess/Fail/Close"
+  ],
+  "open_questions": [
+   "none major"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 214,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "QMarkCouponResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "resultOrType",
+    "confidence": "inferred",
+    "evidence": "sub_5396F0 VA0x005396F0 L283103"
+   },
+   {
+    "index": 1,
+    "type": "conditional:u32",
+    "name": "lucciAmount_type1",
+    "confidence": "proved",
+    "evidence": "balance+= L283111-L283116 QMarkSysMsgGetLucci"
+   },
+   {
+    "index": 2,
+    "type": "conditional:u32",
+    "name": "discarded_type1",
+    "confidence": "proved",
+    "evidence": "L283112"
+   },
+   {
+    "index": 3,
+    "type": "conditional:u32+u32+u32",
+    "name": "itemTriple_else",
+    "confidence": "unknown",
+    "evidence": "L283157-L283159; shopItem lookup L283160"
+   }
+  ],
+  "pairing": "none proved",
+  "evidence_refs": [
+   "sub_5396F0 L283071-L283199"
+  ],
+  "open_questions": [
+   "branch mapping/triple roles"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 215,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ShopComponentValue215",
+  "name_confidence": "unknown",
+  "semantic_confidence": "unknown",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "value",
+    "confidence": "unknown",
+    "evidence": "shop dispatch L285437-L285442 sub_58225F"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "CShopStageNew::sub_53C550 L285310"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 220,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AvatarFullInfoMyPage",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "deco_count",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 0"
+   },
+   {
+    "index": 1,
+    "type": "u8 repeat",
+    "name": "deco_slot",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 1"
+   },
+   {
+    "index": 2,
+    "type": "u16 repeat",
+    "name": "deco_code",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 2"
+   },
+   {
+    "index": 3,
+    "type": "u16",
+    "name": "unknown_u16",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 3"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "character_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 4"
+   },
+   {
+    "index": 5,
+    "type": "u16",
+    "name": "owned_or_equipped_count_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 5"
+   },
+   {
+    "index": 6,
+    "type": "u32 repeat",
+    "name": "user_item_id_a",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 6"
+   },
+   {
+    "index": 7,
+    "type": "u16",
+    "name": "count_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 7"
+   },
+   {
+    "index": 8,
+    "type": "u32 repeat",
+    "name": "user_item_id_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 8"
+   }
+  ],
+  "pairing": "send295/106 (inferred)",
+  "evidence_refs": [
+   "sub_5447F0 L291954-L291964"
+  ],
+  "open_questions": [
+   "avatar subfields; see doc"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 221,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AvatarFullInfoWithTail",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "deco_count",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 0"
+   },
+   {
+    "index": 1,
+    "type": "u8 repeat",
+    "name": "deco_slot",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 1"
+   },
+   {
+    "index": 2,
+    "type": "u16 repeat",
+    "name": "deco_code",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 2"
+   },
+   {
+    "index": 3,
+    "type": "u16",
+    "name": "unknown_u16",
+    "confidence": "unknown",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 3"
+   },
+   {
+    "index": 4,
+    "type": "u8",
+    "name": "character_id",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 4"
+   },
+   {
+    "index": 5,
+    "type": "u16",
+    "name": "owned_or_equipped_count_a",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 5"
+   },
+   {
+    "index": 6,
+    "type": "u32 repeat",
+    "name": "user_item_id_a",
+    "confidence": "proved",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 6"
+   },
+   {
+    "index": 7,
+    "type": "u16",
+    "name": "count_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 7"
+   },
+   {
+    "index": 8,
+    "type": "u32 repeat",
+    "name": "user_item_id_b",
+    "confidence": "inferred",
+    "evidence": "docs/families/09-structure-usage-joins.md offset 8"
+   },
+   {
+    "index": 9,
+    "type": "u32",
+    "name": "tailA",
+    "confidence": "unknown",
+    "evidence": "stored display"
+   },
+   {
+    "index": 10,
+    "type": "u32",
+    "name": "tailB",
+    "confidence": "unknown",
+    "evidence": "stored display"
+   }
+  ],
+  "pairing": "send68/289 (inferred)",
+  "evidence_refs": [
+   "sub_54055D L288514-L288542"
+  ],
+  "open_questions": [
+   "tail roles"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 222,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "AvatarFileNameString",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "filePathOrName",
+    "confidence": "inferred",
+    "evidence": "sub_53EC90 L287273-L287302 lookup/format"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_53EC90 L287273"
+  ],
+  "open_questions": [
+   "semantics"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 224,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "TableVersionsUpdate224",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "flagMust1",
+    "confidence": "proved",
+    "evidence": "sub_5493B7 L295864-L295867"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "fxstockVersion",
+    "confidence": "proved",
+    "evidence": "sub_546C6B L293720-L293721"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "stringtableVersion",
+    "confidence": "proved",
+    "evidence": "L293722-L293723"
+   },
+   {
+    "index": 3,
+    "type": "u32",
+    "name": "packagemapVersion",
+    "confidence": "proved",
+    "evidence": "L293724-L293725"
+   },
+   {
+    "index": 4,
+    "type": "string",
+    "name": "globalString_971D10",
+    "confidence": "unknown",
+    "evidence": "L293728-L293732"
+   },
+   {
+    "index": 5,
+    "type": "conditional:u8",
+    "name": "hasExtra_feature23",
+    "confidence": "inferred",
+    "evidence": "L293735"
+   },
+   {
+    "index": 6,
+    "type": "tail:titleList",
+    "name": "titleDecoList",
+    "confidence": "inferred",
+    "evidence": "sub_5935DC L293740"
+   }
+  ],
+  "pairing": "triggers send276/278/281",
+  "evidence_refs": [
+   "sub_546C6B VA0x00546C6B L293708-L293743"
+  ],
+  "open_questions": [
+   "same tail as recv14 minus currency"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 238,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "GiftDeliveredBuyResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "senderOrMessage",
+    "confidence": "unknown",
+    "evidence": "sub_537B1C VA0x00537B1C L281651-L281695"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "shopItemId",
+    "confidence": "inferred",
+    "evidence": "L281665"
+   },
+   {
+    "index": 2,
+    "type": "bytes[8]",
+    "name": "dateOrOpaque",
+    "confidence": "unknown",
+    "evidence": "L281670"
+   },
+   {
+    "index": 3,
+    "type": "buyResult",
+    "name": "shared199Body",
+    "confidence": "proved",
+    "evidence": "sub_58EBFE call L281680"
+   }
+  ],
+  "pairing": "send279; then send310",
+  "evidence_refs": [
+   "GiveDelivered flow"
+  ],
+  "open_questions": [
+   "prefix roles; date conversion in shared parser"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 248,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "CharacterStockLikeList248",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterIndex",
+    "confidence": "inferred",
+    "evidence": "sub_552332 L302877-L302905"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "perCharacterValue",
+    "confidence": "unknown",
+    "evidence": "stored"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "recordCount",
+    "confidence": "proved",
+    "evidence": "L302890"
+   },
+   {
+    "index": 3,
+    "type": "repeat:bytes[28]",
+    "name": "opaqueRecord",
+    "confidence": "unknown",
+    "evidence": "sub_5C649C L409637-L409656 sorted sub_5C58AA"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_4B9DB6 L167575; sub_552332 L302877"
+  ],
+  "open_questions": [
+   "record layout"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 255,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "GachaponPrizeResultShop",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "success",
+    "confidence": "proved",
+    "evidence": "sub_53BBD8 VA0x0053BBD8 L284891-L285035"
+   },
+   {
+    "index": 1,
+    "type": "conditional:u32",
+    "name": "consumedCouponOrItemId",
+    "confidence": "inferred",
+    "evidence": "L284930"
+   },
+   {
+    "index": 2,
+    "type": "conditional:string",
+    "name": "prizeNameOrMessage",
+    "confidence": "unknown",
+    "evidence": "L284940"
+   },
+   {
+    "index": 3,
+    "type": "conditional:smartstream",
+    "name": "dynamicShopItemRecord",
+    "confidence": "proved",
+    "evidence": "sub_5915C1 L360107-L360151 synthetic id"
+   },
+   {
+    "index": 4,
+    "type": "repeat4:u32",
+    "name": "prizeShopItemId",
+    "confidence": "inferred",
+    "evidence": "exactly 4 pairs"
+   },
+   {
+    "index": 5,
+    "type": "repeat4:u32",
+    "name": "amountOrCount",
+    "confidence": "unknown",
+    "evidence": "4 pairs"
+   }
+  ],
+  "pairing": "send307/270",
+  "evidence_refs": [
+   "ErrorBuying else branch"
+  ],
+  "open_questions": [
+   "pair roles"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 257,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "GachaponPrizeResultBasket",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "success",
+    "confidence": "proved",
+    "evidence": "sub_5C23DB VA0x005C23DB L405798-L405910"
+   },
+   {
+    "index": 1,
+    "type": "conditional:u32",
+    "name": "consumedCouponOrItemId",
+    "confidence": "inferred",
+    "evidence": "L405820"
+   },
+   {
+    "index": 2,
+    "type": "conditional:string",
+    "name": "prizeNameOrMessage",
+    "confidence": "unknown",
+    "evidence": "L405825"
+   },
+   {
+    "index": 3,
+    "type": "conditional:smartstream",
+    "name": "dynamicShopItemRecord",
+    "confidence": "proved",
+    "evidence": "sub_5915C1"
+   },
+   {
+    "index": 4,
+    "type": "conditional:i32",
+    "name": "pairCountPlusOne",
+    "confidence": "proved",
+    "evidence": "read u32 minus1 L405837"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u32",
+    "name": "prizeShopItemId",
+    "confidence": "inferred",
+    "evidence": "pairs"
+   },
+   {
+    "index": 6,
+    "type": "repeat:u32",
+    "name": "amountOrCount",
+    "confidence": "unknown",
+    "evidence": "pairs"
+   }
+  ],
+  "pairing": "send307",
+  "evidence_refs": [
+   "sub_5C279C L406000 secondary dispatch"
+  ],
+  "open_questions": [
+   "pair roles; count-1 encoding"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 258,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BasketInfoList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i32",
+    "name": "count_signed",
+    "confidence": "proved",
+    "evidence": "sub_5C261E VA0x005C261E L405915-L405995; 0=ErrorBasketInfoEmpty"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "fieldA",
+    "confidence": "unknown",
+    "evidence": "L405950"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "fieldB",
+    "confidence": "unknown",
+    "evidence": "L405955"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u32",
+    "name": "fieldC",
+    "confidence": "unknown",
+    "evidence": "L405960"
+   },
+   {
+    "index": 4,
+    "type": "repeat:string",
+    "name": "name",
+    "confidence": "inferred",
+    "evidence": "L405965"
+   }
+  ],
+  "pairing": "send308/313",
+  "evidence_refs": [
+   "sub_5C261E L405915"
+  ],
+  "open_questions": [
+   "record fields"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 259,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "BasketEggPrizeList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i32",
+    "name": "count_signed",
+    "confidence": "proved",
+    "evidence": "sub_5C0289 VA0x005C0289 L404173-L404198"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "itemOrBasketId",
+    "confidence": "unknown",
+    "evidence": "L404185"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "countOrState",
+    "confidence": "unknown",
+    "evidence": "L404190"
+   }
+  ],
+  "pairing": "send308/312/315",
+  "evidence_refs": [
+   "sub_5C0289 L404173"
+  ],
+  "open_questions": [
+   "field roles"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 261,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "ShopServerConnectResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "success",
+    "confidence": "proved",
+    "evidence": "sub_52A129 VA0x0052A129 L269817; 0=CannotConnectToShopServer L269833"
+   }
+  ],
+  "pairing": "send261/316/318",
+  "evidence_refs": [
+   "sub_4B9E08 L167597; sub_52A129 L269806-L269859"
+  ],
+  "open_questions": [
+   "success side-effects state machine"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 262,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "TitleDecoStringList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "count",
+    "confidence": "proved",
+    "evidence": "sub_5935DC VA0x005935DC L361918-L361956"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u8",
+    "name": "index_noBoundsCheck",
+    "confidence": "proved",
+    "evidence": "28*index into 12-entry array"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "id",
+    "confidence": "unknown",
+    "evidence": "L361940"
+   },
+   {
+    "index": 3,
+    "type": "repeat:string",
+    "name": "text",
+    "confidence": "inferred",
+    "evidence": "L361945"
+   }
+  ],
+  "pairing": "send292 (inferred)",
+  "evidence_refs": [
+   "sub_54466F L291888; sub_5935DC L361918"
+  ],
+  "open_questions": [
+   "index domain; robustness"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 268,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "PerCharacterInventoryTriples",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "characterCount",
+    "confidence": "proved",
+    "evidence": "sub_4B9E20 VA0x004B9E20 L167603-L167622"
+   },
+   {
+    "index": 1,
+    "type": "perChar:i32",
+    "name": "recordCount_signed",
+    "confidence": "proved",
+    "evidence": "sub_5832DB VA0x005832DB L345838"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "fieldA",
+    "confidence": "unknown",
+    "evidence": "L345844 sub_582E93"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u32",
+    "name": "fieldB",
+    "confidence": "unknown",
+    "evidence": "L345845"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32",
+    "name": "fieldC",
+    "confidence": "unknown",
+    "evidence": "L345846"
+   }
+  ],
+  "pairing": "unknown",
+  "evidence_refs": [
+   "sub_5832DB L345831-L345853 stride69976"
+  ],
+  "open_questions": [
+   "triple semantics"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 269,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketConnectFail",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u8",
+    "name": "flag",
+    "confidence": "unknown",
+    "evidence": "sub_4BC642 VA0x004BC642 L169904; UMCannotConnectToUserMarket"
+   }
+  ],
+  "pairing": "send321",
+  "evidence_refs": [
+   "sub_4BC642 L169892-L169935"
+  ],
+  "open_questions": [
+   "flag values"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 270,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketValueA",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "balanceOrCountA",
+    "confidence": "unknown",
+    "evidence": "sub_5725C0 L330211-L330217 stage+34322"
+   }
+  ],
+  "pairing": "send321",
+  "evidence_refs": [
+   "CUserMarketStage::sub_574380 VA0x00574380 L331698"
+  ],
+  "open_questions": [
+   "meaning"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 271,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketValueB",
+  "name_confidence": "unknown",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u32",
+    "name": "balanceOrCountB",
+    "confidence": "unknown",
+    "evidence": "sub_5725A4 L330202-L330208 stage+34319"
+   }
+  ],
+  "pairing": "send321",
+  "evidence_refs": [
+   "sub_574380 L331698"
+  ],
+  "open_questions": [
+   "meaning"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 272,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketListingList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "count",
+    "confidence": "proved",
+    "evidence": "sub_570D2A VA0x00570D2A L329088-L329145"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "listingId",
+    "confidence": "inferred",
+    "evidence": "L329110"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "shopItemId",
+    "confidence": "proved",
+    "evidence": "lookup filters invalid"
+   },
+   {
+    "index": 3,
+    "type": "repeat:string",
+    "name": "sellerName",
+    "confidence": "inferred",
+    "evidence": "L329120"
+   },
+   {
+    "index": 4,
+    "type": "repeat:u32",
+    "name": "price",
+    "confidence": "inferred",
+    "evidence": "L329125"
+   },
+   {
+    "index": 5,
+    "type": "repeat:u16",
+    "name": "quantityOrRemainingDays",
+    "confidence": "unknown",
+    "evidence": "L329130"
+   }
+  ],
+  "pairing": "send321/325",
+  "evidence_refs": [
+   "sub_57226C L330023; sub_570D2A L329088"
+  ],
+  "open_questions": [
+   "last u16"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 273,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketRegisterResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i16",
+    "name": "resultCode_negativeErrors",
+    "confidence": "proved",
+    "evidence": "sub_5734F0 VA0x005734F0 L330972-L331076; error table sub_572AB2 L330443"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "shopItemId",
+    "confidence": "inferred",
+    "evidence": "L331000"
+   }
+  ],
+  "pairing": "send326",
+  "evidence_refs": [
+   "UMSuccessRegisterItemToMarket; refresh send325"
+  ],
+  "open_questions": [
+   "id namespace"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 274,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketStopSellingResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "proved",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i16",
+    "name": "resultCode",
+    "confidence": "proved",
+    "evidence": "sub_5736F5 VA0x005736F5 L331075-L331158"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "shopItemId",
+    "confidence": "inferred",
+    "evidence": "L331100"
+   }
+  ],
+  "pairing": "send327",
+  "evidence_refs": [
+   "UMSuccessStopSelling"
+  ],
+  "open_questions": [
+   "id namespace"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 275,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketSearchList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "u16",
+    "name": "count",
+    "confidence": "proved",
+    "evidence": "sub_570E5B VA0x00570E5B L329145-L329235"
+   },
+   {
+    "index": 1,
+    "type": "repeat:record",
+    "name": "sameAs272",
+    "confidence": "inferred",
+    "evidence": "listing/shopItem/seller/price/u16"
+   }
+  ],
+  "pairing": "send328",
+  "evidence_refs": [
+   "UMItemNotFound empty"
+  ],
+  "open_questions": [
+   "last u16"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 276,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketChangeLucciResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i16",
+    "name": "resultCode",
+    "confidence": "proved",
+    "evidence": "sub_57388F VA0x0057388F L331171-L331228"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "amountOrBalanceA",
+    "confidence": "unknown",
+    "evidence": "L331200"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "amountOrBalanceB",
+    "confidence": "unknown",
+    "evidence": "L331205"
+   }
+  ],
+  "pairing": "send329",
+  "evidence_refs": [
+   "UMSuccessChageLucci [sic]"
+  ],
+  "open_questions": [
+   "A/B roles"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 277,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketBuyResult",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i16",
+    "name": "resultCode",
+    "confidence": "proved",
+    "evidence": "sub_573991 VA0x00573991 L331228-L331355"
+   },
+   {
+    "index": 1,
+    "type": "u32",
+    "name": "shopItemId",
+    "confidence": "inferred",
+    "evidence": "L331260"
+   },
+   {
+    "index": 2,
+    "type": "u32",
+    "name": "amountOrInventoryId",
+    "confidence": "unknown",
+    "evidence": "L331265"
+   },
+   {
+    "index": 3,
+    "type": "bytes[8]",
+    "name": "oleDateExpiry",
+    "confidence": "proved",
+    "evidence": "VariantTimeToSystemTime"
+   }
+  ],
+  "pairing": "send330",
+  "evidence_refs": [
+   "UMSuccessBuyItem"
+  ],
+  "open_questions": [
+   "second u32"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 278,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketItemsExpiredNotice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "sellerOrMessage",
+    "confidence": "unknown",
+    "evidence": "sub_539A17 VA0x00539A17 L283211-L283351"
+   },
+   {
+    "index": 1,
+    "type": "i32",
+    "name": "count_signed",
+    "confidence": "proved",
+    "evidence": "L283240"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "shopItemId",
+    "confidence": "inferred",
+    "evidence": "marks rec+200=0 L283252-L283255"
+   }
+  ],
+  "pairing": "async",
+  "evidence_refs": [
+   "UMItemExpired1/2"
+  ],
+  "open_questions": [
+   "string role"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 279,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketItemsSoldNotice",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "string",
+    "name": "buyerOrMessage",
+    "confidence": "unknown",
+    "evidence": "sub_539C8B VA0x00539C8B L283356-L283462"
+   },
+   {
+    "index": 1,
+    "type": "i32",
+    "name": "count_signed",
+    "confidence": "proved",
+    "evidence": "L283390"
+   },
+   {
+    "index": 2,
+    "type": "repeat:u32",
+    "name": "shopItemId",
+    "confidence": "inferred",
+    "evidence": "sub_5947BB update"
+   },
+   {
+    "index": 3,
+    "type": "repeat:u32",
+    "name": "priceOrAmount",
+    "confidence": "inferred",
+    "evidence": "L283410"
+   }
+  ],
+  "pairing": "async",
+  "evidence_refs": [
+   "UMItemSold1"
+  ],
+  "open_questions": [
+   "string role"
+  ]
+ },
+ {
+  "direction": "recv",
+  "opcode": 280,
+  "channel": "game",
+  "family": "04-shop",
+  "name": "UserMarketCleanupIdList",
+  "name_confidence": "inferred",
+  "semantic_confidence": "inferred",
+  "fields": [
+   {
+    "index": 0,
+    "type": "i32",
+    "name": "count_signed",
+    "confidence": "proved",
+    "evidence": "sub_572277 VA0x00572277 L330029-L330048"
+   },
+   {
+    "index": 1,
+    "type": "repeat:u32",
+    "name": "shopItemOrListingId",
+    "confidence": "unknown",
+    "evidence": "sub_5981AE remove/mark"
+   }
+  ],
+  "pairing": "async",
+  "evidence_refs": [
+   "sub_572277 L330029"
+  ],
+  "open_questions": [
+   "id namespace"
+  ]
+ }
+]

@@ -1,0 +1,3474 @@
+[
+ {
+  "direction": "recv_tcp",
+  "opcode": 0,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "CStage vtable+180 -> CShopConnectionMan sub_52A23C",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 1,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "bootstrap sub_5A1E40 cache download (189 also CStage resync)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 2,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "bootstrap sub_5A1E40 cache download (189 also CStage resync)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 4,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 5,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 6,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 7,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/session stage signal",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 9,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "time-sync stub / crash-dump request (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 10,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "channel/server list to connect stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 11,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 12,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "handler stages=['CLoginStage', 'CLoginStageChina', 'CSelectServerStage', 'CStage/CTitleStage']; strings=[]",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 13,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat stage message/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 14,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "time-sync stub / crash-dump request (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 15,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/session stage signal",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 16,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 17,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 18,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 19,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat stage message/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 20,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "CGuildLib delegate",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 21,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat stage message/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 22,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 23,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat stage message/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 24,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat stage message/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 25,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/session stage signal",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 26,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 27,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 28,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat stage message/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 29,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/session stage signal",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 31,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 32,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/session stage signal",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 33,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 34,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "handler stages=['CExchangeStage']; strings=['NCBlackByFail', 'NCBlockByParentAuthen', 'NCBlockByWarning']",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 40,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "Client_NoticeMsg in LoginStageChina; notice boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 41,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 42,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 43,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 44,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 45,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 46,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 48,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop-server connect result (CannotConnectToShopServer)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 49,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat stage message/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 50,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 52,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 53,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "bootstrap sub_5A1E40 cache download (189 also CStage resync)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 55,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 57,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 58,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 59,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 60,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 61,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 62,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "Login/SelectServer stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 63,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "residual cross-stage; shop boundary (see misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 65,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "CGuildLib delegate",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 66,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "user-info/shop data delegate",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 67,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/session stage signal",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 69,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "user-info/shop data delegate",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 71,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "secondary sub_54055D user-location/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 73,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "exchange/social ask in chat stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 75,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 76,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 77,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 78,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "user-info/shop data delegate",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 79,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 80,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 81,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 82,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 83,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 84,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 85,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 86,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 87,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 88,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 89,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 93,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 99,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 102,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "vtable+328 slot/accessory packet object in session stages",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 103,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 104,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 105,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 106,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 107,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 108,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 109,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 110,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 111,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 112,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 113,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 114,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 115,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 116,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 117,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 118,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 119,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 120,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "event/grade notice (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 121,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "handler stages=['CChattingStage']; strings=[]",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 122,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 123,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "system/event/permission/session (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 124,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 125,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 126,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 127,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 128,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 129,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 130,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 131,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "CEvent2004Component activity name match",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 133,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 134,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 135,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 136,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 137,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 138,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 139,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 140,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 141,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 142,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 144,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 145,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 146,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 148,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 149,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 150,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "component delegate (Event2004/StageClear/Survival/RabbitCatch/Bula); 131 misc boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 151,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 152,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "component delegate (Event2004/StageClear/Survival/RabbitCatch/Bula); 131 misc boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 153,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 154,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 155,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "component delegate (Event2004/StageClear/Survival/RabbitCatch/Bula); 131 misc boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 156,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 157,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 158,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 159,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "component delegate (Event2004/StageClear/Survival/RabbitCatch/Bula); 131 misc boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 160,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "component delegate (Event2004/StageClear/Survival/RabbitCatch/Bula); 131 misc boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 161,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "component delegate (Event2004/StageClear/Survival/RabbitCatch/Bula); 131 misc boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 164,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 165,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 166,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 167,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 168,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 169,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 170,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 171,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 173,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 174,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 175,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 176,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 177,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 178,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "component delegate (Event2004/StageClear/Survival/RabbitCatch/Bula); 131 misc boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 179,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "component delegate (Event2004/StageClear/Survival/RabbitCatch/Bula); 131 misc boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 180,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 181,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 182,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 184,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 185,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 186,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "global value residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 187,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 188,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "user-data residual; shop/lobby boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 189,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "01-login",
+  "basis": "bootstrap sub_5A1E40 cache download (189 also CStage resync)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 190,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "handler stages=['CGameStage']; strings=[]",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 191,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 193,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "compressed data sync residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 194,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "user-data residual; shop/lobby boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 196,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "user-data residual; shop/lobby boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 197,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "residual cross-stage; shop boundary (see misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 198,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop stage/secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 199,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop stage/secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 200,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "compressed data sync residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 201,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop stage/secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 202,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop stage/secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 203,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "event gift/NXClub/mail/quest (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 204,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop stage/secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 205,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "compressed data sync residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 206,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "compressed data sync residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 207,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 210,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "compressed data sync residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 211,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "compressed data sync residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 212,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop stage/secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 213,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "event gift/NXClub/mail/quest (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 214,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop stage/secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 215,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop stage/secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 220,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop stage/secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 221,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "secondary sub_54055D user-location/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 222,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "secondary sub_54055D user-location/social",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 224,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "residual cross-stage; shop boundary (see misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 226,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 227,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 228,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 229,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 230,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 231,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 232,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "global value residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 233,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 234,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 235,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "global value residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 237,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "global value residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 238,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "handler stages=['CShopStageNew']; strings=['AddRemainingDays', 'CannotPresentFor', 'CannotPresentForLevel']",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 239,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room stage handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 240,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "user-data residual; shop/lobby boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 241,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "event/grade notice (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 242,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 243,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 244,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 245,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 246,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "event gift/NXClub/mail/quest (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 248,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "event gift/NXClub/mail/quest (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 249,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 250,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 251,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 252,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 253,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 254,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 255,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 256,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "user-data residual; shop/lobby boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 257,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 258,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 259,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 260,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "global value residual (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 261,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "shop-server connect result (CannotConnectToShopServer)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 262,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "residual cross-stage; shop boundary (see misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 263,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 264,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 265,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 266,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "03-ingame",
+  "basis": "component delegate (Event2004/StageClear/Survival/RabbitCatch/Bula); 131 misc boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 267,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "05-chat",
+  "basis": "chat/mail/couple/social secondary handler",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 268,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "user-data residual; shop/lobby boundary",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 269,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 270,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 271,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 272,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 273,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 274,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 275,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 276,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 277,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 278,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 279,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 280,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "04-shop",
+  "basis": "UserMarket/shop stage",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 281,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 282,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 283,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 284,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 286,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 287,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 288,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 289,
+  "mechanism": "dispatch_first_read_i16",
+  "suggested_family": "06-misc",
+  "basis": "restrict/hack/anti-cheat/system (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 70,
+  "mechanism": "rtti_handler_registration",
+  "suggested_family": "02-lobby",
+  "basis": "RTTI PUserInfoResult user-info",
+  "confidence": "proved"
+ },
+ {
+  "direction": "recv_tcp",
+  "opcode": 183,
+  "mechanism": "rtti_handler_registration",
+  "suggested_family": "03-ingame",
+  "basis": "RTTI PTimebombServer typed handler",
+  "confidence": "proved"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 2,
+  "mechanism": "CSendPacketBase_ctor_2@00695D70",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 6,
+  "mechanism": "CSendPacketBase_ctor_2@00695D70",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 11,
+  "mechanism": "CSendPacketBase_ctor_2@00695D70",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 31,
+  "mechanism": "CSendPacketBase_ctor_2@00695D70",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 33,
+  "mechanism": "CSendPacket_ctor_1@0057B5F4",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 0,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 3,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 4,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 5,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 6,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 7,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 8,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 9,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "post-login session register; recv75/76 pairing",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 10,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 12,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "unknown",
+  "basis": "caller class/string insufficient",
+  "confidence": "unknown"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 13,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 14,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 16,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 20,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 21,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 22,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 27,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 28,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 29,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 32,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "unknown",
+  "basis": "caller class/string insufficient",
+  "confidence": "unknown"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 34,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 35,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 36,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 37,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 38,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 44,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 46,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 47,
+  "mechanism": "CSendPacket_ctor_2@0057B628",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 64,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 65,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 66,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 67,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 68,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 69,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 70,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 71,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 72,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 73,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 74,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 75,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 76,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 77,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 78,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 79,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 80,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "01-login",
+  "basis": "channel/connect caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 81,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 82,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 83,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 84,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 86,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 87,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 88,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 89,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 90,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 91,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 92,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 93,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 94,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 95,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 96,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 97,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 98,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 99,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 100,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 101,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 103,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "unknown",
+  "basis": "caller class/string insufficient",
+  "confidence": "unknown"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 104,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 105,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 106,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 109,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 113,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 114,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 115,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 116,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 117,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 118,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 121,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 122,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 123,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 125,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 126,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 127,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 128,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 129,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 130,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 131,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 132,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 133,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 135,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 136,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 137,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 138,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 139,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 140,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 141,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 143,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 144,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 145,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 146,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "RTTI PTimebombClient",
+  "confidence": "proved"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 147,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 148,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 149,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 150,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 153,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 261,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 269,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 271,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 273,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 274,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 275,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 276,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 277,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 278,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 279,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 280,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 281,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 282,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 283,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 284,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 285,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 286,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 288,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 289,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 290,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 294,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "02-lobby",
+  "basis": "lobby/prepare/room caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 296,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 297,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 298,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 299,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 300,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 301,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "01-login",
+  "basis": "login/connect/select-server caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 302,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 303,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 304,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 305,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 306,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 307,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 308,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 310,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 311,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 312,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 313,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 315,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 316,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 317,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 318,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 320,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 321,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 322,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 323,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 324,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 325,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 326,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 327,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 328,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 329,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 330,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 332,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 333,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 337,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 338,
+  "mechanism": "CSendPacket_ctor_3@0057B65B",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 16,
+  "mechanism": "setter_sub_57B68E",
+  "suggested_family": "05-chat",
+  "basis": "chat/guild/social caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 40,
+  "mechanism": "setter_sub_57B68E",
+  "suggested_family": "06-misc",
+  "basis": "crash/time/permission/quest/event/challenge (misc json)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 68,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 107,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 108,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 110,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 111,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 112,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 119,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 120,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 134,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 142,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "03-ingame",
+  "basis": "game stage/component caller",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 270,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 292,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 293,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 295,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 309,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_tcp",
+  "opcode": 314,
+  "mechanism": "setter_sub_57B69C",
+  "suggested_family": "04-shop",
+  "basis": "shop/market/basket/gachapon caller or secondary shop manager",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_udp",
+  "opcode": 2,
+  "mechanism": "CSendPacketUDP_ctor_1@0057B6FA",
+  "suggested_family": "03-ingame",
+  "basis": "UDP peer game sync (docs/04 §6)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_udp",
+  "opcode": 4,
+  "mechanism": "CSendPacketUDP_ctor_1@0057B6FA",
+  "suggested_family": "03-ingame",
+  "basis": "UDP peer game sync (docs/04 §6)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_udp",
+  "opcode": 0,
+  "mechanism": "setter_sub_57B72D_udp",
+  "suggested_family": "03-ingame",
+  "basis": "UDP peer game sync (docs/04 §6)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_udp",
+  "opcode": 1,
+  "mechanism": "setter_sub_57B72D_udp",
+  "suggested_family": "03-ingame",
+  "basis": "UDP peer game sync (docs/04 §6)",
+  "confidence": "inferred"
+ },
+ {
+  "direction": "send_udp",
+  "opcode": 3,
+  "mechanism": "setter_sub_57B72D_udp",
+  "suggested_family": "03-ingame",
+  "basis": "UDP peer game sync (docs/04 §6)",
+  "confidence": "inferred"
+ }
+]
