@@ -1,0 +1,2044 @@
+{
+ "classes": [
+  {
+   "bases": "CAIData: CAIMapData, CObject",
+   "first_line": 234375,
+   "first_va": "0x00505DB9",
+   "mentions": 2,
+   "name": "CAIData"
+  },
+  {
+   "bases": "CAIMapData: CObject",
+   "first_line": 231287,
+   "first_va": "0x00501DD8",
+   "mentions": 3,
+   "name": "CAIMapData"
+  },
+  {
+   "bases": "CAIPlayerData: CObject",
+   "first_line": 232061,
+   "first_va": "0x00502B4E",
+   "mentions": 3,
+   "name": "CAIPlayerData"
+  },
+  {
+   "bases": "CAvatarContextGame: CObject, TSingleton<class CAvatarContextGame>",
+   "first_line": 375829,
+   "first_va": "0x005A1D49",
+   "mentions": 3,
+   "name": "CAvatarContextGame"
+  },
+  {
+   "bases": "CAvatarContextMyInfo: CObject, TSingleton<class CAvatarContextMyInfo>",
+   "first_line": 366967,
+   "first_va": "0x00598EB7",
+   "mentions": 2,
+   "name": "CAvatarContextMyInfo"
+  },
+  {
+   "bases": "CAvatarMan: CObject",
+   "first_line": 63461,
+   "first_va": "0x00440CB4",
+   "mentions": 3,
+   "name": "CAvatarMan"
+  },
+  {
+   "bases": "CBomberAttr: CObject, TSingleton<class CBomberAttr>",
+   "first_line": 409777,
+   "first_va": "0x005C66C1",
+   "mentions": 3,
+   "name": "CBomberAttr"
+  },
+  {
+   "bases": "CBomberAttrEvent: CGameEvent, CObject",
+   "first_line": 445965,
+   "first_va": "0x005EE7A0",
+   "mentions": 6,
+   "name": "CBomberAttrEvent"
+  },
+  {
+   "bases": "CBomberAttrViewer: CObject",
+   "first_line": 184621,
+   "first_va": "0x004CDF8A",
+   "mentions": 3,
+   "name": "CBomberAttrViewer"
+  },
+  {
+   "bases": "CChannelCache: CObject, TSingleton<class CChannelCache>",
+   "first_line": 422187,
+   "first_va": "0x005D3CA7",
+   "mentions": 3,
+   "name": "CChannelCache"
+  },
+  {
+   "bases": "CChannelInfo: CObject, TSingleton<class CChannelInfo>",
+   "first_line": 422617,
+   "first_va": "0x005D43E9",
+   "mentions": 2,
+   "name": "CChannelInfo"
+  },
+  {
+   "bases": "CCtrlButtonWithImage: CCtrlButton, CCtrlWnd, CWnd, CNamedObject, CObject",
+   "first_line": 608155,
+   "first_va": "0x006AB5F0",
+   "mentions": 4,
+   "name": "CCtrlButtonWithImage"
+  },
+  {
+   "bases": "CCtrlImage: CCtrlWnd, CWnd, CNamedObject, CObject",
+   "first_line": 614817,
+   "first_va": "0x006B9CC0",
+   "mentions": 6,
+   "name": "CCtrlImage"
+  },
+  {
+   "bases": "CData: CNamedObject, CObject",
+   "first_line": 565365,
+   "first_va": "0x00672E10",
+   "mentions": 4,
+   "name": "CData"
+  },
+  {
+   "bases": "CDataFile: CObject",
+   "first_line": 565298,
+   "first_va": "0x00672CA0",
+   "mentions": 4,
+   "name": "CDataFile"
+  },
+  {
+   "bases": "CDataI16: CData, CNamedObject, CObject",
+   "first_line": 570123,
+   "first_va": "0x00678450",
+   "mentions": 3,
+   "name": "CDataI16"
+  },
+  {
+   "bases": "CDataI16Alpha: CDataI16, CData, CNamedObject, CObject",
+   "first_line": 367131,
+   "first_va": "0x0059921E",
+   "mentions": 16,
+   "name": "CDataI16Alpha"
+  },
+  {
+   "bases": "CDataI16Avatar: CDataI16, CData, CNamedObject, CObject",
+   "first_line": 367532,
+   "first_va": "0x00599755",
+   "mentions": 3,
+   "name": "CDataI16Avatar"
+  },
+  {
+   "bases": "CDataI16Character: CDataI16, CData, CNamedObject, CObject",
+   "first_line": 367923,
+   "first_va": "0x00599DEF",
+   "mentions": 5,
+   "name": "CDataI16Character"
+  },
+  {
+   "bases": "CDataI16Dyn: CDataI16, CData, CNamedObject, CObject",
+   "first_line": 368413,
+   "first_va": "0x0059A4B0",
+   "mentions": 16,
+   "name": "CDataI16Dyn"
+  },
+  {
+   "bases": "CDataI16Item: CDataI16, CData, CNamedObject, CObject",
+   "first_line": 368713,
+   "first_va": "0x0059A8C9",
+   "mentions": 5,
+   "name": "CDataI16Item"
+  },
+  {
+   "bases": "CDataI16ResizableCollection: CObject",
+   "first_line": 429902,
+   "first_va": "0x005DC961",
+   "mentions": 3,
+   "name": "CDataI16ResizableCollection"
+  },
+  {
+   "bases": "CDataI16Shadow: CDataI16, CData, CNamedObject, CObject",
+   "first_line": 369484,
+   "first_va": "0x0059B3E2",
+   "mentions": 5,
+   "name": "CDataI16Shadow"
+  },
+  {
+   "bases": "CDataJpg: CData, CNamedObject, CObject",
+   "first_line": 587915,
+   "first_va": "0x0068DF30",
+   "mentions": 6,
+   "name": "CDataJpg"
+  },
+  {
+   "bases": "CDynamicMapMan: CObject, TSingleton<class CDynamicMapMan>",
+   "first_line": 199326,
+   "first_va": "0x004DFA24",
+   "mentions": 3,
+   "name": "CDynamicMapMan"
+  },
+  {
+   "bases": "CFixedItemAttr: CObject",
+   "first_line": 348748,
+   "first_va": "0x00585A9C",
+   "mentions": 3,
+   "name": "CFixedItemAttr"
+  },
+  {
+   "bases": "CFontMan: CObject",
+   "first_line": 567100,
+   "first_va": "0x00674EF0",
+   "mentions": 8,
+   "name": "CFontMan"
+  },
+  {
+   "bases": "CFreeBonusMapEvent: CGameEvent, CObject",
+   "first_line": 447533,
+   "first_va": "0x005EFF52",
+   "mentions": 6,
+   "name": "CFreeBonusMapEvent"
+  },
+  {
+   "bases": "CFxApp: CApp, CNamedObject, CObject, TSingleton<class CFxApp>",
+   "first_line": 375981,
+   "first_va": "0x005A2133",
+   "mentions": 6,
+   "name": "CFxApp"
+  },
+  {
+   "bases": "CFxContext: CObject, TSingleton<class CFxContext>",
+   "first_line": 381498,
+   "first_va": "0x005A7C61",
+   "mentions": 3,
+   "name": "CFxContext"
+  },
+  {
+   "bases": "CFxFontReal: CObject",
+   "first_line": 567045,
+   "first_va": "0x00674E50",
+   "mentions": 3,
+   "name": "CFxFontReal"
+  },
+  {
+   "bases": "CFxImageLib: CImageLib, CObject",
+   "first_line": 369662,
+   "first_va": "0x0059B638",
+   "mentions": 4,
+   "name": "CFxImageLib"
+  },
+  {
+   "bases": "CFxMessage: CObject, TSingleton<class CFxMessage>",
+   "first_line": 382226,
+   "first_va": "0x005A8F5B",
+   "mentions": 3,
+   "name": "CFxMessage"
+  },
+  {
+   "bases": "CFxWin32Exception: CWin32Exception, CException, CNamedObject, CObject",
+   "first_line": 381902,
+   "first_va": "0x005A8814",
+   "mentions": 4,
+   "name": "CFxWin32Exception"
+  },
+  {
+   "bases": "CGDIDataI16: CData, CNamedObject, CObject",
+   "first_line": 568652,
+   "first_va": "0x00676AF0",
+   "mentions": 5,
+   "name": "CGDIDataI16"
+  },
+  {
+   "bases": "CGDIDataJpg: CData, CNamedObject, CObject",
+   "first_line": 568921,
+   "first_va": "0x00676F70",
+   "mentions": 5,
+   "name": "CGDIDataJpg"
+  },
+  {
+   "bases": "CGOAvatar: CGameObject, CObject",
+   "first_line": 63480,
+   "first_va": "0x00440D04",
+   "mentions": 5,
+   "name": "CGOAvatar"
+  },
+  {
+   "bases": "CGOBonusStageObject: CGameObject, CObject",
+   "first_line": 76532,
+   "first_va": "0x0045116C",
+   "mentions": 4,
+   "name": "CGOBonusStageObject"
+  },
+  {
+   "bases": "CGOItem: CGameObject, CObject",
+   "first_line": 82610,
+   "first_va": "0x00457C5E",
+   "mentions": 6,
+   "name": "CGOItem"
+  },
+  {
+   "bases": "CGOItemBird: CGameObject, CObject",
+   "first_line": 83285,
+   "first_va": "0x0045875B",
+   "mentions": 6,
+   "name": "CGOItemBird"
+  },
+  {
+   "bases": "CGOItemBox: CGameObject, CObject",
+   "first_line": 84094,
+   "first_va": "0x0045937A",
+   "mentions": 5,
+   "name": "CGOItemBox"
+  },
+  {
+   "bases": "CGONpcObject: CSyncGameObject, CGameObject, CObject, CScriptObject, CNpcTrigger; subobject: CNpcTrigger at +0x78",
+   "first_line": 85201,
+   "first_va": "0x0045A69A",
+   "mentions": 42,
+   "name": "CGONpcObject"
+  },
+  {
+   "bases": "CGOSOSItemBird: CGOItemBird, CGameObject, CObject",
+   "first_line": 88282,
+   "first_va": "0x0045D50E",
+   "mentions": 3,
+   "name": "CGOSOSItemBird"
+  },
+  {
+   "bases": "CGOTAvatar: CGameObjectTemplate, CNamedObject, CObject",
+   "first_line": 94630,
+   "first_va": "0x004634EE",
+   "mentions": 3,
+   "name": "CGOTAvatar"
+  },
+  {
+   "bases": "CGameMap: CObject",
+   "first_line": 206204,
+   "first_va": "0x004E6547",
+   "mentions": 3,
+   "name": "CGameMap"
+  },
+  {
+   "bases": "CGameMapInfoList: CObject, TSingleton<class CGameMapInfoList>",
+   "first_line": 207885,
+   "first_va": "0x004E8464",
+   "mentions": 3,
+   "name": "CGameMapInfoList"
+  },
+  {
+   "bases": "CGameObject: CObject",
+   "first_line": 63218,
+   "first_va": "0x004408DF",
+   "mentions": 4,
+   "name": "CGameObject"
+  },
+  {
+   "bases": "CGameObjectTemplate: CNamedObject, CObject",
+   "first_line": 89853,
+   "first_va": "0x0045EC28",
+   "mentions": 21,
+   "name": "CGameObjectTemplate"
+  },
+  {
+   "bases": "CGameObjectTemplateLib: CObject, TSingleton<class CGameObjectTemplateLib>",
+   "first_line": 93257,
+   "first_va": "0x00461BA5",
+   "mentions": 3,
+   "name": "CGameObjectTemplateLib"
+  },
+  {
+   "bases": "CGameSlotForShop: CGameSlot, CObject",
+   "first_line": 139961,
+   "first_va": "0x0049BFE1",
+   "mentions": 3,
+   "name": "CGameSlotForShop"
+  },
+  {
+   "bases": "CGatherSameEmotionItemFunc: CObject, FunctionObject2<int,unsigned int,class ShopItem *>; subobject: FunctionObject2<int,unsigned int,class ShopItem *> at +0x8",
+   "first_line": 270035,
+   "first_va": "0x0052A44D",
+   "mentions": 5,
+   "name": "CGatherSameEmotionItemFunc"
+  },
+  {
+   "bases": "CGoldenFlagMapEvent: CGameEvent, CObject",
+   "first_line": 446292,
+   "first_va": "0x005EECA8",
+   "mentions": 6,
+   "name": "CGoldenFlagMapEvent"
+  },
+  {
+   "bases": "CGradeIconDrawer: CObject",
+   "first_line": 391409,
+   "first_va": "0x005B2E9E",
+   "mentions": 3,
+   "name": "CGradeIconDrawer"
+  },
+  {
+   "bases": "CGradeIconEffector: CObject",
+   "first_line": 391498,
+   "first_va": "0x005B2FCA",
+   "mentions": 3,
+   "name": "CGradeIconEffector"
+  },
+  {
+   "bases": "CGradeIconTab: CObject",
+   "first_line": 391883,
+   "first_va": "0x005B3501",
+   "mentions": 3,
+   "name": "CGradeIconTab"
+  },
+  {
+   "bases": "CISmartStream: CObject",
+   "first_line": 597267,
+   "first_va": "0x006983F0",
+   "mentions": 7,
+   "name": "CISmartStream"
+  },
+  {
+   "bases": "CIconMan: CObject",
+   "first_line": 339420,
+   "first_va": "0x0057C4F6",
+   "mentions": 3,
+   "name": "CIconMan"
+  },
+  {
+   "bases": "CImageLib: CObject",
+   "first_line": 557078,
+   "first_va": "0x0066A210",
+   "mentions": 4,
+   "name": "CImageLib"
+  },
+  {
+   "bases": "CInventoryWndStrategyItemPeriodChange: CInventoryWndStrategy, CObject",
+   "first_line": 341883,
+   "first_va": "0x0057F293",
+   "mentions": 3,
+   "name": "CInventoryWndStrategyItemPeriodChange"
+  },
+  {
+   "bases": "CItemAttr: CObject",
+   "first_line": 210418,
+   "first_va": "0x004EA861",
+   "mentions": 4,
+   "name": "CItemAttr"
+  },
+  {
+   "bases": "CItemBoxOwner: CObject",
+   "first_line": 159515,
+   "first_va": "0x004B1109",
+   "mentions": 3,
+   "name": "CItemBoxOwner"
+  },
+  {
+   "bases": "CItemEvent: CGameEvent, CObject",
+   "first_line": 446432,
+   "first_va": "0x005EEE7E",
+   "mentions": 9,
+   "name": "CItemEvent"
+  },
+  {
+   "bases": "CItemInventoryNew: CObject",
+   "first_line": 346525,
+   "first_va": "0x005838D2",
+   "mentions": 4,
+   "name": "CItemInventoryNew"
+  },
+  {
+   "bases": "CItemMan: CObject",
+   "first_line": 348771,
+   "first_va": "0x00585B13",
+   "mentions": 3,
+   "name": "CItemMan"
+  },
+  {
+   "bases": "CItemPeriodChangerDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 124187,
+   "first_va": "0x00487910",
+   "mentions": 9,
+   "name": "CItemPeriodChangerDlg"
+  },
+  {
+   "bases": "CItemResourceMan: CObject, TSingleton<class CItemResourceMan>",
+   "first_line": 350356,
+   "first_va": "0x005876EA",
+   "mentions": 3,
+   "name": "CItemResourceMan"
+  },
+  {
+   "bases": "CItemWnd: CObject",
+   "first_line": 290474,
+   "first_va": "0x00542C39",
+   "mentions": 3,
+   "name": "CItemWnd"
+  },
+  {
+   "bases": "CLevelIconDrawer: CObject",
+   "first_line": 392637,
+   "first_va": "0x005B4098",
+   "mentions": 3,
+   "name": "CLevelIconDrawer"
+  },
+  {
+   "bases": "CLevelIconEffector: CObject",
+   "first_line": 392730,
+   "first_va": "0x005B41F1",
+   "mentions": 3,
+   "name": "CLevelIconEffector"
+  },
+  {
+   "bases": "CMapAction: CObject",
+   "first_line": 266408,
+   "first_va": "0x00526EC9",
+   "mentions": 3,
+   "name": "CMapAction"
+  },
+  {
+   "bases": "CMapActionAirplane: CMapAction, CObject",
+   "first_line": 240634,
+   "first_va": "0x0050CD9B",
+   "mentions": 7,
+   "name": "CMapActionAirplane"
+  },
+  {
+   "bases": "CMapActionAttack: CMapAction, CObject",
+   "first_line": 256964,
+   "first_va": "0x0051D80E",
+   "mentions": 8,
+   "name": "CMapActionAttack"
+  },
+  {
+   "bases": "CMapActionBomb: CMapAction, CObject",
+   "first_line": 240673,
+   "first_va": "0x0050CE38",
+   "mentions": 4,
+   "name": "CMapActionBomb"
+  },
+  {
+   "bases": "CMapActionBomberBomb: CMapAction, CObject",
+   "first_line": 257420,
+   "first_va": "0x0051E0BF",
+   "mentions": 5,
+   "name": "CMapActionBomberBomb"
+  },
+  {
+   "bases": "CMapActionCreateScriptObj: CMapAction, CObject",
+   "first_line": 257477,
+   "first_va": "0x0051E17C",
+   "mentions": 5,
+   "name": "CMapActionCreateScriptObj"
+  },
+  {
+   "bases": "CMapActionGround: CMapAction, CObject",
+   "first_line": 240737,
+   "first_va": "0x0050CF12",
+   "mentions": 4,
+   "name": "CMapActionGround"
+  },
+  {
+   "bases": "CMapActionMove: CMapAction, CObject",
+   "first_line": 258035,
+   "first_va": "0x0051E988",
+   "mentions": 7,
+   "name": "CMapActionMove"
+  },
+  {
+   "bases": "CMapActionMp3: CMapAction, CObject",
+   "first_line": 240822,
+   "first_va": "0x0050D064",
+   "mentions": 4,
+   "name": "CMapActionMp3"
+  },
+  {
+   "bases": "CMapActionObjAnim: CMapAction, CObject",
+   "first_line": 258442,
+   "first_va": "0x0051F0ED",
+   "mentions": 6,
+   "name": "CMapActionObjAnim"
+  },
+  {
+   "bases": "CMapActionObjState: CMapAction, CObject",
+   "first_line": 258711,
+   "first_va": "0x0051F524",
+   "mentions": 6,
+   "name": "CMapActionObjState"
+  },
+  {
+   "bases": "CMapActionPattern: CMapAction, CObject",
+   "first_line": 259035,
+   "first_va": "0x0051FAC5",
+   "mentions": 8,
+   "name": "CMapActionPattern"
+  },
+  {
+   "bases": "CMapActionRabbitAppear: CMapAction, CObject",
+   "first_line": 265510,
+   "first_va": "0x005260D5",
+   "mentions": 5,
+   "name": "CMapActionRabbitAppear"
+  },
+  {
+   "bases": "CMapActionRabbitCreate: CMapAction, CObject",
+   "first_line": 265617,
+   "first_va": "0x0052623F",
+   "mentions": 4,
+   "name": "CMapActionRabbitCreate"
+  },
+  {
+   "bases": "CMapActionRabbitDisappear: CMapAction, CObject",
+   "first_line": 265731,
+   "first_va": "0x00526451",
+   "mentions": 5,
+   "name": "CMapActionRabbitDisappear"
+  },
+  {
+   "bases": "CMapActionRabbitSuicide: CMapAction, CObject",
+   "first_line": 265800,
+   "first_va": "0x00526524",
+   "mentions": 5,
+   "name": "CMapActionRabbitSuicide"
+  },
+  {
+   "bases": "CMapActionRabbitTransfer: CMapAction, CObject",
+   "first_line": 265869,
+   "first_va": "0x0052660E",
+   "mentions": 5,
+   "name": "CMapActionRabbitTransfer"
+  },
+  {
+   "bases": "CMapActionRabbitWait: CMapAction, CObject",
+   "first_line": 266049,
+   "first_va": "0x005268E4",
+   "mentions": 5,
+   "name": "CMapActionRabbitWait"
+  },
+  {
+   "bases": "CMapActionSay: CMapAction, CObject",
+   "first_line": 259376,
+   "first_va": "0x0051FFA0",
+   "mentions": 6,
+   "name": "CMapActionSay"
+  },
+  {
+   "bases": "CMapActionState: CMapAction, CObject",
+   "first_line": 240873,
+   "first_va": "0x0050D113",
+   "mentions": 4,
+   "name": "CMapActionState"
+  },
+  {
+   "bases": "CMapActionTurn: CMapAction, CObject",
+   "first_line": 259661,
+   "first_va": "0x00520476",
+   "mentions": 6,
+   "name": "CMapActionTurn"
+  },
+  {
+   "bases": "CMapActionUseItem: CMapAction, CObject",
+   "first_line": 259765,
+   "first_va": "0x005205F7",
+   "mentions": 5,
+   "name": "CMapActionUseItem"
+  },
+  {
+   "bases": "CMapActionUserWait: CMapAction, CObject",
+   "first_line": 259845,
+   "first_va": "0x0052071E",
+   "mentions": 5,
+   "name": "CMapActionUserWait"
+  },
+  {
+   "bases": "CMapActionWait: CMapAction, CObject",
+   "first_line": 259909,
+   "first_va": "0x00520814",
+   "mentions": 8,
+   "name": "CMapActionWait"
+  },
+  {
+   "bases": "CMapActionWave: CMapAction, CObject",
+   "first_line": 240955,
+   "first_va": "0x0050D241",
+   "mentions": 4,
+   "name": "CMapActionWave"
+  },
+  {
+   "bases": "CMapObjToTileInfo: CObject, TSingleton<class CMapObjToTileInfo>",
+   "first_line": 410809,
+   "first_va": "0x005C771B",
+   "mentions": 3,
+   "name": "CMapObjToTileInfo"
+  },
+  {
+   "bases": "CMapScript: CObject",
+   "first_line": 220279,
+   "first_va": "0x004F6B74",
+   "mentions": 10,
+   "name": "CMapScript"
+  },
+  {
+   "bases": "CMapScriptRabbitCatch: CMapScript, CObject",
+   "first_line": 262898,
+   "first_va": "0x00523676",
+   "mentions": 8,
+   "name": "CMapScriptRabbitCatch"
+  },
+  {
+   "bases": "CMapScriptSprinkler: CMapScript, CObject",
+   "first_line": 239770,
+   "first_va": "0x0050C000",
+   "mentions": 8,
+   "name": "CMapScriptSprinkler"
+  },
+  {
+   "bases": "CMapScriptStageClear: CMapScript, CObject",
+   "first_line": 241006,
+   "first_va": "0x0050D2F2",
+   "mentions": 9,
+   "name": "CMapScriptStageClear"
+  },
+  {
+   "bases": "CMapScriptStageClear2: CMapScriptStageClear, CMapScript, CObject",
+   "first_line": 241833,
+   "first_va": "0x0050DE41",
+   "mentions": 5,
+   "name": "CMapScriptStageClear2"
+  },
+  {
+   "bases": "CMapSelectDialog: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 122316,
+   "first_va": "0x00485365",
+   "mentions": 12,
+   "name": "CMapSelectDialog"
+  },
+  {
+   "bases": "CMemoryMappedFile: CObject",
+   "first_line": 565266,
+   "first_va": "0x00672C50",
+   "mentions": 4,
+   "name": "CMemoryMappedFile"
+  },
+  {
+   "bases": "CMiniMapWnd: CObject",
+   "first_line": 268696,
+   "first_va": "0x00528F83",
+   "mentions": 6,
+   "name": "CMiniMapWnd"
+  },
+  {
+   "bases": "CMiniMapWndForShop: CMiniMapWnd, CObject",
+   "first_line": 269197,
+   "first_va": "0x00529802",
+   "mentions": 4,
+   "name": "CMiniMapWndForShop"
+  },
+  {
+   "bases": "CMultiServer: CObject, TSingleton<class CMultiServer>",
+   "first_line": 424384,
+   "first_va": "0x005D5EAD",
+   "mentions": 3,
+   "name": "CMultiServer"
+  },
+  {
+   "bases": "CNMAvatarFullInfo: CNMAvatarItemInfo, CNMSerializable",
+   "first_line": 3942,
+   "first_va": "0x0040486B",
+   "mentions": 8,
+   "name": "CNMAvatarFullInfo"
+  },
+  {
+   "bases": "CNMAvatarItemInfo: CNMSerializable",
+   "first_line": 3909,
+   "first_va": "0x004047FF",
+   "mentions": 9,
+   "name": "CNMAvatarItemInfo"
+  },
+  {
+   "bases": "CNMCustomNotifyData: CNMSerializable",
+   "first_line": 5305,
+   "first_va": "0x00406B13",
+   "mentions": 7,
+   "name": "CNMCustomNotifyData"
+  },
+  {
+   "bases": "CNMGameListData: CNMSerializable",
+   "first_line": 16268,
+   "first_va": "0x0040F3E8",
+   "mentions": 7,
+   "name": "CNMGameListData"
+  },
+  {
+   "bases": "CNMGetUserDataListFunc: CNMFunc, CNMSerializable",
+   "first_line": 7166,
+   "first_va": "0x004082FE",
+   "mentions": 8,
+   "name": "CNMGetUserDataListFunc"
+  },
+  {
+   "bases": "CNMInitClientObjectFunc: CNMFunc, CNMSerializable",
+   "first_line": 6880,
+   "first_va": "0x00407F53",
+   "mentions": 8,
+   "name": "CNMInitClientObjectFunc"
+  },
+  {
+   "bases": "CNMMessageData: CNMSerializable",
+   "first_line": 5130,
+   "first_va": "0x004065CF",
+   "mentions": 7,
+   "name": "CNMMessageData"
+  },
+  {
+   "bases": "CNMRequestNewFriendData: CNMSerializable",
+   "first_line": 5160,
+   "first_va": "0x00406685",
+   "mentions": 7,
+   "name": "CNMRequestNewFriendData"
+  },
+  {
+   "bases": "CNMRequestSessionData: CNMSerializable",
+   "first_line": 5220,
+   "first_va": "0x00406875",
+   "mentions": 6,
+   "name": "CNMRequestSessionData"
+  },
+  {
+   "bases": "CNamedObject: CObject",
+   "first_line": 93591,
+   "first_va": "0x00462263",
+   "mentions": 4,
+   "name": "CNamedObject"
+  },
+  {
+   "bases": "COSmartStream: CObject",
+   "first_line": 597483,
+   "first_va": "0x00698760",
+   "mentions": 5,
+   "name": "COSmartStream"
+  },
+  {
+   "bases": "CPackSysMan: CObject",
+   "first_line": 566107,
+   "first_va": "0x00673B50",
+   "mentions": 3,
+   "name": "CPackSysMan"
+  },
+  {
+   "bases": "CPacketCipherDegreeSelectorBase: CObject",
+   "first_line": 52852,
+   "first_va": "0x00436763",
+   "mentions": 3,
+   "name": "CPacketCipherDegreeSelectorBase"
+  },
+  {
+   "bases": "CPacketHeaderConverter: CObject",
+   "first_line": 598839,
+   "first_va": "0x0069A0B0",
+   "mentions": 3,
+   "name": "CPacketHeaderConverter"
+  },
+  {
+   "bases": "CPacketSocket: CSocket, CObject",
+   "first_line": 598402,
+   "first_va": "0x00699890",
+   "mentions": 6,
+   "name": "CPacketSocket"
+  },
+  {
+   "bases": "CReceivedPacketBase: CMemBlock, CObject",
+   "first_line": 594808,
+   "first_va": "0x00695850",
+   "mentions": 3,
+   "name": "CReceivedPacketBase"
+  },
+  {
+   "bases": "CReceivedPacketConnect: CMemBlock, CObject",
+   "first_line": 594982,
+   "first_va": "0x00695AA0",
+   "mentions": 3,
+   "name": "CReceivedPacketConnect"
+  },
+  {
+   "bases": "CRegisterItemDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 332364,
+   "first_va": "0x005751B7",
+   "mentions": 11,
+   "name": "CRegisterItemDlg"
+  },
+  {
+   "bases": "CScriptObject: CNpcTrigger",
+   "first_line": 266624,
+   "first_va": "0x00527205",
+   "mentions": 6,
+   "name": "CScriptObject"
+  },
+  {
+   "bases": "CSendPacket: CSendPacketBase, CMemBlock, CObject",
+   "first_line": 338393,
+   "first_va": "0x0057B5A4",
+   "mentions": 29,
+   "name": "CSendPacket"
+  },
+  {
+   "bases": "CSendPacketBase: CMemBlock, CObject",
+   "first_line": 594621,
+   "first_va": "0x00695570",
+   "mentions": 5,
+   "name": "CSendPacketBase"
+  },
+  {
+   "bases": "CSendPacketConnect: CMemBlock, CObject",
+   "first_line": 594842,
+   "first_va": "0x006958E0",
+   "mentions": 22,
+   "name": "CSendPacketConnect"
+  },
+  {
+   "bases": "CSendPacketUDP: CSendPacketBase, CMemBlock, CObject",
+   "first_line": 338454,
+   "first_va": "0x0057B6AA",
+   "mentions": 6,
+   "name": "CSendPacketUDP"
+  },
+  {
+   "bases": "CSetPlayerOnPreparePacket: CSetPlayerPacket, CObject, CSlotAccessoryPacket; subobject: CObject at +0x2c",
+   "first_line": 53645,
+   "first_va": "0x004376E4",
+   "mentions": 3,
+   "name": "CSetPlayerOnPreparePacket"
+  },
+  {
+   "bases": "CSetPlayerPacket: CObject",
+   "first_line": 53483,
+   "first_va": "0x00437337",
+   "mentions": 2,
+   "name": "CSetPlayerPacket"
+  },
+  {
+   "bases": "CShopBuyDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 126118,
+   "first_va": "0x0048A166",
+   "mentions": 7,
+   "name": "CShopBuyDlg"
+  },
+  {
+   "bases": "CShopConnectionMan: CObject, TSingleton<class CShopConnectionMan>",
+   "first_line": 269561,
+   "first_va": "0x00529CC1",
+   "mentions": 3,
+   "name": "CShopConnectionMan"
+  },
+  {
+   "bases": "CShopContext: CObject",
+   "first_line": 281777,
+   "first_va": "0x00537D49",
+   "mentions": 2,
+   "name": "CShopContext"
+  },
+  {
+   "bases": "CShopCouponDlg: CDialogWnd, CWnd, CNamedObject, CObject, TSingleton<class CShopCouponDlg>",
+   "first_line": 126184,
+   "first_va": "0x0048A2C5",
+   "mentions": 10,
+   "name": "CShopCouponDlg"
+  },
+  {
+   "bases": "CShopCouponPresentDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 126194,
+   "first_va": "0x0048A2F0",
+   "mentions": 9,
+   "name": "CShopCouponPresentDlg"
+  },
+  {
+   "bases": "CShopInventoryPopupDlg: CShopPopupDlg, CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 126302,
+   "first_va": "0x0048A4F0",
+   "mentions": 6,
+   "name": "CShopInventoryPopupDlg"
+  },
+  {
+   "bases": "CShopItemMan: CObject, TSingleton<class CShopItemMan>, TIteratable2<class stlp_std::map<unsigned int,class ShopItem *,struct stlp_std::less<unsigned int>,class stlp_std::allocator<struct stlp_std::pair<unsigned int const,class ShopItem *>>>,unsigned int,class ShopItem *>; subobject: TIteratable2<class stlp_std::map<unsigned int,class ShopItem *,struct stlp_std::less<unsigned int>,class stlp_std::allocator<struct stlp_std::pair<unsigned int const,class ShopItem *>>>,unsigned int,class ShopItem *> at +0x8",
+   "first_line": 361871,
+   "first_va": "0x005934D0",
+   "mentions": 4,
+   "name": "CShopItemMan"
+  },
+  {
+   "bases": "CShopNexonPassCheckDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 126398,
+   "first_va": "0x0048A64F",
+   "mentions": 9,
+   "name": "CShopNexonPassCheckDlg"
+  },
+  {
+   "bases": "CShopOrderMan: CObject, TSingleton<class CShopOrderMan>",
+   "first_line": 269987,
+   "first_va": "0x0052A38E",
+   "mentions": 3,
+   "name": "CShopOrderMan"
+  },
+  {
+   "bases": "CShopPopupDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 126283,
+   "first_va": "0x0048A49A",
+   "mentions": 4,
+   "name": "CShopPopupDlg"
+  },
+  {
+   "bases": "CShopPresentDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 126146,
+   "first_va": "0x0048A1D7",
+   "mentions": 9,
+   "name": "CShopPresentDlg"
+  },
+  {
+   "bases": "CShopSearchDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 126425,
+   "first_va": "0x0048A6E0",
+   "mentions": 10,
+   "name": "CShopSearchDlg"
+  },
+  {
+   "bases": "CShopSlotWnd: CObject",
+   "first_line": 278937,
+   "first_va": "0x00534DBD",
+   "mentions": 3,
+   "name": "CShopSlotWnd"
+  },
+  {
+   "bases": "CShopStageNew: CChatStage, CStage, CDialogWnd, CWnd, CNamedObject, CObject, CGameServerPacketHandler<class PUserInfoResult>, CServerPacketHandler<class PUserInfoResult,enum enGameServerPacket>, CPacketHandler<class PUserInfoResult,enum enGameServerPacket>",
+   "first_line": 279514,
+   "first_va": "0x00535AA0",
+   "mentions": 21,
+   "name": "CShopStageNew"
+  },
+  {
+   "bases": "CShopTextDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 126215,
+   "first_va": "0x0048A391",
+   "mentions": 8,
+   "name": "CShopTextDlg"
+  },
+  {
+   "bases": "CShopUserTitleDlg: CDialogWnd, CWnd, CNamedObject, CObject",
+   "first_line": 126461,
+   "first_va": "0x0048A783",
+   "mentions": 10,
+   "name": "CShopUserTitleDlg"
+  },
+  {
+   "bases": "CSlotAccessoryPacket: CObject",
+   "first_line": 53548,
+   "first_va": "0x00437484",
+   "mentions": 2,
+   "name": "CSlotAccessoryPacket"
+  },
+  {
+   "bases": "CSlotViewerStrategyAvatar: CSlotViewerStrategy, CObject",
+   "first_line": 305725,
+   "first_va": "0x00554F5E",
+   "mentions": 5,
+   "name": "CSlotViewerStrategyAvatar"
+  },
+  {
+   "bases": "CSoundMan: CObject",
+   "first_line": 557395,
+   "first_va": "0x0066A890",
+   "mentions": 3,
+   "name": "CSoundMan"
+  },
+  {
+   "bases": "CStringMan: CObject, TSingleton<class CStringMan>",
+   "first_line": 419068,
+   "first_va": "0x005CFDF9",
+   "mentions": 3,
+   "name": "CStringMan"
+  },
+  {
+   "bases": "CSyncGameObject: CGameObject, CObject",
+   "first_line": 338537,
+   "first_va": "0x0057B7AE",
+   "mentions": 2,
+   "name": "CSyncGameObject"
+  },
+  {
+   "bases": "CSyncObject: CObject",
+   "first_line": 601681,
+   "first_va": "0x0069DE90",
+   "mentions": 3,
+   "name": "CSyncObject"
+  },
+  {
+   "bases": "CUserItemMan: CObject, TSingleton<class CUserItemMan>",
+   "first_line": 366662,
+   "first_va": "0x0059894D",
+   "mentions": 3,
+   "name": "CUserItemMan"
+  },
+  {
+   "bases": "CUserMap: CObject, TSingleton<class CUserMap>",
+   "first_line": 148685,
+   "first_va": "0x004A4D6E",
+   "mentions": 3,
+   "name": "CUserMap"
+  },
+  {
+   "bases": "CWDAAgent: CObject, CHttpDownModuleCallback, TSingleton<class CWDAAgent>; subobject: CHttpDownModuleCallback at +0x8",
+   "first_line": 429178,
+   "first_va": "0x005DBC03",
+   "mentions": 4,
+   "name": "CWDAAgent"
+  },
+  {
+   "bases": "CWDAImg: CObject",
+   "first_line": 429750,
+   "first_va": "0x005DC6CB",
+   "mentions": 4,
+   "name": "CWDAImg"
+  },
+  {
+   "bases": "SharedMap: CObject",
+   "first_line": 390302,
+   "first_va": "0x005B19F4",
+   "mentions": 3,
+   "name": "SharedMap"
+  },
+  {
+   "bases": "ShopItem: CObject",
+   "first_line": 351654,
+   "first_va": "0x00588B24",
+   "mentions": 3,
+   "name": "ShopItem"
+  },
+  {
+   "bases": "TiXmlAttribute: TiXmlBase",
+   "first_line": 663743,
+   "first_va": "0x0070ACAD",
+   "mentions": 5,
+   "name": "TiXmlAttribute"
+  },
+  {
+   "bases": "TiXmlComment: TiXmlNode, TiXmlBase",
+   "first_line": 663557,
+   "first_va": "0x0070AA50",
+   "mentions": 10,
+   "name": "TiXmlComment"
+  },
+  {
+   "bases": "TiXmlDeclaration: TiXmlNode, TiXmlBase",
+   "first_line": 663601,
+   "first_va": "0x0070AAC8",
+   "mentions": 12,
+   "name": "TiXmlDeclaration"
+  },
+  {
+   "bases": "TiXmlDocument: TiXmlNode, TiXmlBase",
+   "first_line": 103272,
+   "first_va": "0x0046D8DC",
+   "mentions": 21,
+   "name": "TiXmlDocument"
+  },
+  {
+   "bases": "TiXmlElement: TiXmlNode, TiXmlBase",
+   "first_line": 663454,
+   "first_va": "0x0070A8A4",
+   "mentions": 10,
+   "name": "TiXmlElement"
+  },
+  {
+   "bases": "TiXmlNode: TiXmlBase",
+   "first_line": 663911,
+   "first_va": "0x0070AEDD",
+   "mentions": 5,
+   "name": "TiXmlNode"
+  },
+  {
+   "bases": "TiXmlText: TiXmlNode, TiXmlBase",
+   "first_line": 663594,
+   "first_va": "0x0070AAB9",
+   "mentions": 9,
+   "name": "TiXmlText"
+  },
+  {
+   "bases": "TiXmlUnknown: TiXmlNode, TiXmlBase",
+   "first_line": 663608,
+   "first_va": "0x0070AAD7",
+   "mentions": 9,
+   "name": "TiXmlUnknown"
+  },
+  {
+   "bases": "UserItem: CObject",
+   "first_line": 365192,
+   "first_va": "0x00597140",
+   "mentions": 3,
+   "name": "UserItem"
+  },
+  {
+   "bases": "cDataPacket: CObject",
+   "first_line": 594566,
+   "first_va": "0x00695470",
+   "mentions": 3,
+   "name": "cDataPacket"
+  }
+ ],
+ "csv_rows": 1954,
+ "exe_string_extension_counts": {
+  ".dat": 2,
+  ".fft": 4,
+  ".i16": 2,
+  ".idd": 3,
+  ".idx": 2,
+  ".ini": 6,
+  ".jpg": 3,
+  ".lst": 3,
+  ".lua": 2,
+  ".mp3": 1,
+  ".pak": 1,
+  ".ssd": 9,
+  ".wav": 1,
+  ".xml": 5
+ },
+ "key_functions": [
+  {
+   "line_end": 376965,
+   "line_start": 376929,
+   "role": "attach Fx/CharTE/EmoTE packs",
+   "signature": "int sub_5A3257()",
+   "va": "0x005A3257"
+  },
+  {
+   "line_end": 428258,
+   "line_start": 428194,
+   "role": "pack .idx+.idd -> .pak (PACK0001)",
+   "signature": "int __cdecl sub_5DAAB1(LPCSTR lpString2, int a2)",
+   "va": "0x005DAAB1"
+  },
+  {
+   "line_end": 428321,
+   "line_start": 428259,
+   "role": "unpack .pak -> .idx+.idd",
+   "signature": "int __cdecl sub_5DACA8(LPCSTR lpString2, int a2)",
+   "va": "0x005DACA8"
+  },
+  {
+   "line_end": 428372,
+   "line_start": 428322,
+   "role": "read .pak raw sizes",
+   "signature": "int __cdecl sub_5DAE90(LPCSTR lpString2, int a2, _DWORD *a3)",
+   "va": "0x005DAE90"
+  },
+  {
+   "line_end": 429500,
+   "line_start": 429387,
+   "role": "WDA: unpack-if-needed + attach pack + ObjectTable reload",
+   "signature": "void __thiscall sub_5DBFA4(_DWORD *this, char *****FileName, int a3, int a4, int a5, int a6, int *a7)",
+   "va": "0x005DBFA4"
+  },
+  {
+   "line_end": 429595,
+   "line_start": 429501,
+   "role": "WDA: local pack or HTTP download",
+   "signature": "void __thiscall sub_5DC2C5(int this, char *a2, int a3)",
+   "va": "0x005DC2C5"
+  },
+  {
+   "line_end": 429710,
+   "line_start": 429668,
+   "role": "WDA: logical name -> .pak request",
+   "signature": "void __thiscall sub_5DC57C(void *this, char *a2, int a3)",
+   "va": "0x005DC57C"
+  },
+  {
+   "line_end": 557311,
+   "line_start": 557232,
+   "role": "CImageLib::GetI16 (cache)",
+   "signature": "unsigned int __thiscall sub_66A4D0(_DWORD *this, char *a2, int a3, int a4, int a5)",
+   "va": "0x0066A4D0"
+  },
+  {
+   "line_end": 557393,
+   "line_start": 557312,
+   "role": "CImageLib::GetJpg (cache)",
+   "signature": "_DWORD *__thiscall sub_66A6A0(_DWORD *this, char *a2, int a3)",
+   "va": "0x0066A6A0"
+  },
+  {
+   "line_end": 557450,
+   "line_start": 557394,
+   "role": "CSoundMan ctor (Miles/AIL)",
+   "signature": "int __thiscall CSoundMan::possible_ctor_or_dtor(int this, int a2, int a3)",
+   "va": "0x0066A890"
+  },
+  {
+   "line_end": 557797,
+   "line_start": 557732,
+   "role": "CSoundMan::PlayWaveById",
+   "signature": "int __thiscall sub_66AF20(int this, int Rects_1, int a3, int Rects_2)",
+   "va": "0x0066AF20"
+  },
+  {
+   "line_end": 557954,
+   "line_start": 557892,
+   "role": "CSoundMan::PlayMp3ByName",
+   "signature": "int __thiscall sub_66B360(int this, int a2, int Rects_1)",
+   "va": "0x0066B360"
+  },
+  {
+   "line_end": 566734,
+   "line_start": 566617,
+   "role": "CData::Load (raw/_mm-zlib/XOR+CRC)",
+   "signature": "int __thiscall CData::sub_674590(size_t *this, char *MultiServer_CAStage)",
+   "va": "0x00674590"
+  },
+  {
+   "line_end": 567033,
+   "line_start": 566784,
+   "role": "CPackSysMan::AttachPack (.idd mmap + .idx parse)",
+   "signature": "int __thiscall sub_6749C0(int this, LPCSTR lpString2, unsigned int n0x5B201FC)",
+   "va": "0x006749C0"
+  },
+  {
+   "line_end": 565891,
+   "line_start": 565823,
+   "role": "CPackSysMan::FindEntry (reverse pack order, binary search)",
+   "signature": "int __thiscall sub_673520(_DWORD *this, unsigned __int8 *MultiServer_CAStage, void *dst, int a4)",
+   "va": "0x00673520"
+  },
+  {
+   "line_end": 565967,
+   "line_start": 565949,
+   "role": "CDataFile::Open(logical name)",
+   "signature": "int __thiscall sub_673750(_DWORD *this, unsigned __int8 *MultiServer_CAStage)",
+   "va": "0x00673750"
+  },
+  {
+   "line_end": 565599,
+   "line_start": 565539,
+   "role": "idx XOR-chain decrypt",
+   "signature": "int __cdecl sub_673110(char *lpValueName, unsigned int *a2, unsigned int FileSize, unsigned int n0x5B201FC)",
+   "va": "0x00673110"
+  },
+  {
+   "line_end": 565666,
+   "line_start": 565600,
+   "role": "entry XOR-chain decrypt (mask)",
+   "signature": "unsigned int __cdecl sub_6731A0(char *a1, unsigned int *a2, unsigned int a3, unsigned int MaskId)",
+   "va": "0x006731A0"
+  },
+  {
+   "line_end": 570339,
+   "line_start": 570203,
+   "role": "CDataI16::Load",
+   "signature": "char *__thiscall CDataI16::sub_678590(int this, char *MultiServer_CAStage, int a3, int a4, int a5)",
+   "va": "0x00678590"
+  },
+  {
+   "line_end": 367386,
+   "line_start": 367229,
+   "role": "CDataI16Alpha::Load",
+   "signature": "int __thiscall sub_599344(_DWORD *this, char *src_1, int a3, int a4)",
+   "va": "0x00599344"
+  },
+  {
+   "line_end": 368411,
+   "line_start": 368148,
+   "role": "CDataI16Character::Load (LayerStatic/LayerAdjust)",
+   "signature": "int __thiscall CDataI16Character::sub_59A093(int this, char *a2)",
+   "va": "0x0059A093"
+  },
+  {
+   "line_end": 597695,
+   "line_start": 597654,
+   "role": "SmartStream save file (ssi1)",
+   "signature": "int __cdecl sub_6989C0(LPCSTR lpFileName, int a2)",
+   "va": "0x006989C0"
+  },
+  {
+   "line_end": 598262,
+   "line_start": 598226,
+   "role": "SmartStream load file (ssi1)",
+   "signature": "int __cdecl sub_699410(LPCSTR lpFileName, int a2)",
+   "va": "0x00699410"
+  },
+  {
+   "line_end": 362482,
+   "line_start": 362410,
+   "role": "fxstock.ini payload -> ShopItem list",
+   "signature": "BOOL __thiscall sub_593FF6(int this, _DWORD *a2)",
+   "va": "0x00593FF6"
+  },
+  {
+   "line_end": 362542,
+   "line_start": 362483,
+   "role": "stringtable.ini payload -> id/string map",
+   "signature": "void __thiscall sub_594136(_DWORD *this, _DWORD *a2)",
+   "va": "0x00594136"
+  },
+  {
+   "line_end": 362587,
+   "line_start": 362543,
+   "role": "packagemap.ini payload -> PackageMap list",
+   "signature": "BOOL __thiscall sub_59426D(_DWORD *this, _DWORD *a2)",
+   "va": "0x0059426D"
+  },
+  {
+   "line_end": 351211,
+   "line_start": 350995,
+   "role": "Attr/ItemAttr parse",
+   "signature": "void __thiscall sub_588213(int this)",
+   "va": "0x00588213"
+  },
+  {
+   "line_end": 410007,
+   "line_start": 409874,
+   "role": "Attr/BomberAttr parse",
+   "signature": "void __thiscall sub_5C6920(_DWORD *this)",
+   "va": "0x005C6920"
+  },
+  {
+   "line_end": 208137,
+   "line_start": 207952,
+   "role": "CGameMapInfoList build from Map/* entries",
+   "signature": "void __thiscall sub_4E8597(void ***this)",
+   "va": "0x004E8597"
+  },
+  {
+   "line_end": 199623,
+   "line_start": 199509,
+   "role": "CDynamicMapMan stream parse (fxdynmapinfo.ssd)",
+   "signature": "int __thiscall sub_4DFE20(int *this, _DWORD *a2)",
+   "va": "0x004DFE20"
+  }
+ ],
+ "logical_prefix_counts": {
+  "Attr/": 2,
+  "AvatarDeco/": 1,
+  "BombDeco/": 2,
+  "CharDeco/": 2,
+  "Character/": 3,
+  "Effect/": 19,
+  "Etc/": 80,
+  "Game/": 79,
+  "IDDeco/": 2,
+  "Icon/": 13,
+  "Item/": 118,
+  "Ladder/": 5,
+  "Level/": 2,
+  "Map/": 2,
+  "Mp3/": 5,
+  "ObjectTable/": 5,
+  "Prepare/": 19,
+  "Shadow/": 1,
+  "Shop/": 126,
+  "Slot/": 1,
+  "Theme/": 3,
+  "Tutorial/": 35,
+  "Wave/": 145,
+  "mapscript/": 99,
+  "xml/": 1
+ },
+ "pack_attach_sites": [
+  {
+   "base": "\"Fx\"",
+   "idx_key": "0x719CAB30",
+   "line": 376948,
+   "va": "0x005A3257"
+  },
+  {
+   "base": "\"CharTE\"",
+   "idx_key": "0x5B201FC",
+   "line": 376954,
+   "va": "0x005A3257"
+  },
+  {
+   "base": "\"EmoTE\"",
+   "idx_key": "0x5B201FC",
+   "line": 376955,
+   "va": "0x005A3257"
+  },
+  {
+   "base": "String2_4",
+   "idx_key": "0x5B201FC",
+   "line": 429459,
+   "va": "0x005DBFA4"
+  }
+ ],
+ "sources": {
+  "c_export": "/home/hatch/workspace/user/files/CA.exe_0_y06j.c",
+  "c_lines": 714339,
+  "c_sha256": "cd755adf45ab49706eb11da0b0a08d0a9a9f0e6fa8612c66d6b42c9fe9976a7e",
+  "exe": "/home/hatch/workspace/user/files/CA.exe",
+  "exe_sha256": "8f137d31f95ca8db0d68eac308b81cf91b20a867089fa2471b1aad110095bb55",
+  "functions": 28788
+ },
+ "wave_id_table": [
+  {
+   "id": 0,
+   "logical_name": "Wave/BomberWalk"
+  },
+  {
+   "id": 1,
+   "logical_name": "Wave/BombExplode"
+  },
+  {
+   "id": 2,
+   "logical_name": "Wave/BombIgnite"
+  },
+  {
+   "id": 3,
+   "logical_name": "Wave/BlockDown"
+  },
+  {
+   "id": 4,
+   "logical_name": "Wave/ButtonDown_0"
+  },
+  {
+   "id": 5,
+   "logical_name": "Wave/ButtonDown_1"
+  },
+  {
+   "id": 6,
+   "logical_name": "Wave/ButtonDown_2"
+  },
+  {
+   "id": 7,
+   "logical_name": "Wave/Close"
+  },
+  {
+   "id": 8,
+   "logical_name": "Wave/Connect"
+  },
+  {
+   "id": 9,
+   "logical_name": "Wave/Draw"
+  },
+  {
+   "id": 10,
+   "logical_name": "Wave/GameStart_0"
+  },
+  {
+   "id": 11,
+   "logical_name": "Wave/GameStart_1"
+  },
+  {
+   "id": 12,
+   "logical_name": "Wave/ItemShip00"
+  },
+  {
+   "id": 13,
+   "logical_name": "Wave/ItemShip01"
+  },
+  {
+   "id": 14,
+   "logical_name": "Wave/Lose"
+  },
+  {
+   "id": 15,
+   "logical_name": "Wave/MouseMove_0"
+  },
+  {
+   "id": 16,
+   "logical_name": "Wave/MouseMove_1"
+  },
+  {
+   "id": 17,
+   "logical_name": "Wave/MouseMove_2"
+  },
+  {
+   "id": 18,
+   "logical_name": "Wave/TimerExpired_0"
+  },
+  {
+   "id": 19,
+   "logical_name": "Wave/TimerExpired_1"
+  },
+  {
+   "id": 20,
+   "logical_name": "Wave/TimerGo"
+  },
+  {
+   "id": 21,
+   "logical_name": "Wave/Title"
+  },
+  {
+   "id": 22,
+   "logical_name": "Wave/Win"
+  },
+  {
+   "id": 23,
+   "logical_name": "Wave/ItemEaten"
+  },
+  {
+   "id": 24,
+   "logical_name": "Wave/ItemPop"
+  },
+  {
+   "id": 25,
+   "logical_name": "Wave/MineSet"
+  },
+  {
+   "id": 26,
+   "logical_name": "Wave/LockedIn"
+  },
+  {
+   "id": 27,
+   "logical_name": "Wave/Release"
+  },
+  {
+   "id": 28,
+   "logical_name": "Wave/Die"
+  },
+  {
+   "id": 29,
+   "logical_name": "Wave/ScreenShot"
+  },
+  {
+   "id": 30,
+   "logical_name": "Wave/UseMotor"
+  },
+  {
+   "id": 31,
+   "logical_name": "Wave/Banana"
+  },
+  {
+   "id": 32,
+   "logical_name": "Wave/Spring"
+  },
+  {
+   "id": 33,
+   "logical_name": "Wave/SpringShort"
+  },
+  {
+   "id": 34,
+   "logical_name": "Wave/Drill"
+  },
+  {
+   "id": 35,
+   "logical_name": "Wave/Ghost"
+  },
+  {
+   "id": 36,
+   "logical_name": "Wave/Bat"
+  },
+  {
+   "id": 37,
+   "logical_name": "Wave/GhostTrans"
+  },
+  {
+   "id": 38,
+   "logical_name": "Wave/Flash"
+  },
+  {
+   "id": 39,
+   "logical_name": "Wave/RallyPoint"
+  },
+  {
+   "id": 40,
+   "logical_name": "Wave/BonusStageEffect"
+  },
+  {
+   "id": 41,
+   "logical_name": "Wave/BonusStageVocal"
+  },
+  {
+   "id": 42,
+   "logical_name": "Wave/Refuel"
+  },
+  {
+   "id": 43,
+   "logical_name": "Wave/KartMove"
+  },
+  {
+   "id": 44,
+   "logical_name": "Wave/KartAccel"
+  },
+  {
+   "id": 45,
+   "logical_name": "Wave/KartNitro"
+  },
+  {
+   "id": 46,
+   "logical_name": "Wave/HurryUp"
+  },
+  {
+   "id": 47,
+   "logical_name": "Wave/FuelWarning"
+  },
+  {
+   "id": 48,
+   "logical_name": "Wave/BulaGhostWarning2"
+  },
+  {
+   "id": 49,
+   "logical_name": "Wave/BulaTookHouse"
+  },
+  {
+   "id": 50,
+   "logical_name": "Wave/BulaMummyCreate"
+  },
+  {
+   "id": 51,
+   "logical_name": "Wave/BulaMummyDie"
+  },
+  {
+   "id": 52,
+   "logical_name": "Wave/BulaBatCreate"
+  },
+  {
+   "id": 53,
+   "logical_name": "Wave/BulaBatDie"
+  },
+  {
+   "id": 54,
+   "logical_name": "Wave/SuperMan"
+  },
+  {
+   "id": 55,
+   "logical_name": "Wave/GreenDevil"
+  },
+  {
+   "id": 56,
+   "logical_name": "Wave/TankFire"
+  },
+  {
+   "id": 57,
+   "logical_name": "Wave/Ending"
+  },
+  {
+   "id": 58,
+   "logical_name": "Wave/La"
+  },
+  {
+   "id": 59,
+   "logical_name": "Wave/real_Timpani_Roll"
+  },
+  {
+   "id": 60,
+   "logical_name": "Wave/brass"
+  },
+  {
+   "id": 61,
+   "logical_name": "Wave/Revive"
+  },
+  {
+   "id": 62,
+   "logical_name": "Wave/HedgehogRebirth"
+  },
+  {
+   "id": 63,
+   "logical_name": "Wave/HedgehogStruggle"
+  },
+  {
+   "id": 64,
+   "logical_name": "Wave/Count1"
+  },
+  {
+   "id": 65,
+   "logical_name": "Wave/Count2"
+  },
+  {
+   "id": 66,
+   "logical_name": "Wave/Count3"
+  },
+  {
+   "id": 67,
+   "logical_name": "Wave/TimebombRoulette"
+  },
+  {
+   "id": 68,
+   "logical_name": "Wave/TimebombExplode"
+  },
+  {
+   "id": 69,
+   "logical_name": "Wave/TimebombCaution"
+  },
+  {
+   "id": 70,
+   "logical_name": "Wave/TimebombTouch"
+  },
+  {
+   "id": 71,
+   "logical_name": "Wave/ShieldOn"
+  },
+  {
+   "id": 72,
+   "logical_name": "Wave/ShieldFlash"
+  },
+  {
+   "id": 73,
+   "logical_name": "Wave/SOSItem"
+  },
+  {
+   "id": 74,
+   "logical_name": "Wave/Dash"
+  },
+  {
+   "id": 75,
+   "logical_name": "Wave/SprinklerBomb"
+  },
+  {
+   "id": 76,
+   "logical_name": "Wave/SpitOutLucci"
+  },
+  {
+   "id": 77,
+   "logical_name": "Wave/CoupleNiddle"
+  },
+  {
+   "id": 78,
+   "logical_name": "Wave/AutoLoadCpNiddle"
+  },
+  {
+   "id": 79,
+   "logical_name": "Wave/CoupleCongratulate"
+  },
+  {
+   "id": 80,
+   "logical_name": "Wave/GachaponReset"
+  },
+  {
+   "id": 81,
+   "logical_name": "Wave/GachaponChoice"
+  },
+  {
+   "id": 82,
+   "logical_name": "Wave/GachaponRotation"
+  },
+  {
+   "id": 83,
+   "logical_name": "Wave/GachaponMouseOver"
+  },
+  {
+   "id": 84,
+   "logical_name": "Wave/MonsterDie"
+  },
+  {
+   "id": 85,
+   "logical_name": "Wave/MonsterDamage"
+  },
+  {
+   "id": 86,
+   "logical_name": "Wave/MonsterAnger"
+  },
+  {
+   "id": 87,
+   "logical_name": "Wave/MonsterPrepareAttack"
+  },
+  {
+   "id": 88,
+   "logical_name": "Wave/MonsterLockIn"
+  },
+  {
+   "id": 89,
+   "logical_name": "Wave/MonsterMove"
+  },
+  {
+   "id": 90,
+   "logical_name": "Wave/MonsterHurrah"
+  },
+  {
+   "id": 91,
+   "logical_name": "Wave/NpcDie"
+  },
+  {
+   "id": 92,
+   "logical_name": "Wave/M_P_NpcDie"
+  },
+  {
+   "id": 93,
+   "logical_name": "Wave/M_P_NpcLockIn"
+  },
+  {
+   "id": 94,
+   "logical_name": "Wave/M_P_NpcRelease"
+  },
+  {
+   "id": 95,
+   "logical_name": "Wave/M_P_NpcEggIn"
+  },
+  {
+   "id": 96,
+   "logical_name": "Wave/M_P_NpcEggBreak"
+  },
+  {
+   "id": 97,
+   "logical_name": "Wave/M_PenguinMove"
+  },
+  {
+   "id": 98,
+   "logical_name": "Wave/M_PenguinMonsterDamage"
+  },
+  {
+   "id": 99,
+   "logical_name": "Wave/M_PenguinMonsterAnger"
+  },
+  {
+   "id": 100,
+   "logical_name": "Wave/M_PenguinLockIn"
+  },
+  {
+   "id": 101,
+   "logical_name": "Wave/M_PenguinDie"
+  },
+  {
+   "id": 102,
+   "logical_name": "Wave/M_PenguinHurrah"
+  },
+  {
+   "id": 103,
+   "logical_name": "Wave/M_PenguinCreateEgg"
+  },
+  {
+   "id": 104,
+   "logical_name": "Wave/M_SealMove"
+  },
+  {
+   "id": 105,
+   "logical_name": "Wave/M_SealMonsterDamage"
+  },
+  {
+   "id": 106,
+   "logical_name": "Wave/M_SealMonsterAnger"
+  },
+  {
+   "id": 107,
+   "logical_name": "Wave/M_SealLockIn"
+  },
+  {
+   "id": 108,
+   "logical_name": "Wave/M_SealDie"
+  },
+  {
+   "id": 109,
+   "logical_name": "Wave/M_SealHurrah"
+  },
+  {
+   "id": 110,
+   "logical_name": "Wave/M_SealRoll"
+  },
+  {
+   "id": 111,
+   "logical_name": "Wave/M_SealBomb"
+  },
+  {
+   "id": 112,
+   "logical_name": "Wave/M_S_NpcDie"
+  },
+  {
+   "id": 113,
+   "logical_name": "Wave/M_S_NpcAnger"
+  },
+  {
+   "id": 114,
+   "logical_name": "Wave/M_S_NpcAnger2"
+  },
+  {
+   "id": 115,
+   "logical_name": "Wave/RabbitAppear01"
+  },
+  {
+   "id": 116,
+   "logical_name": "Wave/RabbitAppear02"
+  },
+  {
+   "id": 117,
+   "logical_name": "Wave/RabbitAppear03"
+  },
+  {
+   "id": 118,
+   "logical_name": "Wave/RabbitDisappear"
+  },
+  {
+   "id": 119,
+   "logical_name": "Wave/RabbitDie01"
+  },
+  {
+   "id": 120,
+   "logical_name": "Wave/RabbitDie02"
+  },
+  {
+   "id": 121,
+   "logical_name": "Wave/RabbitDie03"
+  },
+  {
+   "id": 122,
+   "logical_name": "Wave/GoldRabbitAppear"
+  },
+  {
+   "id": 123,
+   "logical_name": "Wave/GoldRabbitLockin"
+  },
+  {
+   "id": 124,
+   "logical_name": "Wave/GoldRabbitDie"
+  },
+  {
+   "id": 125,
+   "logical_name": "Wave/SmallBird"
+  },
+  {
+   "id": 126,
+   "logical_name": "Wave/GameReady"
+  },
+  {
+   "id": 127,
+   "logical_name": "Wave/BasketEggCreate"
+  },
+  {
+   "id": 128,
+   "logical_name": "Wave/BasketEggMouseOver"
+  },
+  {
+   "id": 129,
+   "logical_name": "Wave/BasketEggClick"
+  },
+  {
+   "id": 130,
+   "logical_name": "Wave/BasketEggBreaking"
+  },
+  {
+   "id": 131,
+   "logical_name": "Wave/BasketDisplayItem"
+  },
+  {
+   "id": 132,
+   "logical_name": "Wave/BasketEggDisappear"
+  },
+  {
+   "id": 133,
+   "logical_name": "Wave/SJNeedle1"
+  },
+  {
+   "id": 134,
+   "logical_name": "Wave/SJNeedle2"
+  },
+  {
+   "id": 135,
+   "logical_name": "Wave/SJNeedle3"
+  },
+  {
+   "id": 136,
+   "logical_name": "Wave/SJNeedle4"
+  },
+  {
+   "id": 137,
+   "logical_name": "Wave/SJNeedle5"
+  },
+  {
+   "id": 138,
+   "logical_name": "Wave/SJNeedle6"
+  },
+  {
+   "id": 139,
+   "logical_name": "Wave/SJNeedle7"
+  },
+  {
+   "id": 140,
+   "logical_name": "Wave/Release_Coke"
+  },
+  {
+   "id": 141,
+   "logical_name": "Wave/RescueCoinUse"
+  },
+  {
+   "id": 142,
+   "logical_name": "Wave/Resurrection"
+  }
+ ]
+}
